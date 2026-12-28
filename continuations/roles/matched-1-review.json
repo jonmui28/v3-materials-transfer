@@ -1,0 +1,240 @@
+{
+  "trace": {
+    "historical": true,
+    "role_id": "results_analysis_reviewer",
+    "status": "valid",
+    "id": "results_analysis_reviewer",
+    "version": 7,
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "input_schema": "research-analysis-review-input.v1",
+    "output_schema": "research-analysis-review.v1",
+    "role_sha256": "22bbb8a39ce1d3d2b8a3025b2f44bea6b9ce5759c0cbd1266a5c475692bbc758",
+    "web_search": "disabled",
+    "input_sha256": "75ae4dba7350c66330b95d2365a52782aea09395392e606b3dcc77fa5279381e",
+    "exit_code": 0
+  },
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "The 50-label budget is exhausted. Would you authorize a separate budget of 300 control releases for ten independently seeded uniform continuations from the exact B1+B2 training set and remaining pool? Each would add three batches of ten, match the recorded preprocessing, forest settings and refit schedule, and score the same 1,108 holdout compounds for comparison with the completed tree-spread run. Evaluate the experiment now completed, especially whether the last three batches explain most of the original margin.",
+      "remaining_measurements": 0,
+      "actions": [],
+      "context": {
+        "scientific_goal": {
+          "target": "Formation-energy MAE on the same 1108 held-out structures at label 50. Use weights of one per material.",
+          "unit": "eV/atom",
+          "criterion": "Compare the locked tree disagreement path against mean MAE of matched uniform continuations. Negative active minus control favors spread. Characterize its contribution to the parent margin."
+        },
+        "limits": "The 300 authorized control releases were consumed. No unspent budget. This is a direct computation from archived DFT values. Report only what this design tests. You may suggest a future check, without running it.",
+        "reporting": "Give at most four findings. Quantify the matched effect, its scale relative to the original result, seed sensitivity, strongest counterexample and conditional limits. Separate why this trajectory worked from whether it improved. Include major budget changes. Group breakdown is descriptive. No model retraining is pending."
+      },
+      "evidence": [
+        {
+          "id": "parent",
+          "kind": "comparison",
+          "details": {
+            "unmatched": [
+              {
+                "budget": 0,
+                "mae": 0.3658270227839016,
+                "random": 0.3658270227839016
+              },
+              {
+                "budget": 10,
+                "mae": 0.2098910081708436,
+                "random": 0.3358443304804909
+              },
+              {
+                "budget": 20,
+                "mae": 0.17121024976998397,
+                "random": 0.2989970628097931
+              },
+              {
+                "budget": 30,
+                "mae": 0.16046993524973222,
+                "random": 0.27921109915120945
+              },
+              {
+                "budget": 40,
+                "mae": 0.14424267414605635,
+                "random": 0.27129563052306704
+              },
+              {
+                "budget": 50,
+                "mae": 0.14021188941605314,
+                "random": 0.2549776463448745
+              }
+            ],
+            "test_n": 1108,
+            "description": "Active sequence blend, distance and then individual tree spread versus ten uniform seeds from the outset."
+          }
+        },
+        {
+          "id": "matched",
+          "kind": "comparison",
+          "details": {
+            "unit": "eV/atom",
+            "test_n": 1108,
+            "initial_ids": 20,
+            "total_control_releases": 300,
+            "distinct_control_ids": 289,
+            "overlap_with_tree_run": 0,
+            "curve": [
+              {
+                "labels": 20,
+                "study_mae": 0.17121024976998397,
+                "control_mean": 0.17121024976998395,
+                "control_min": 0.17121024976998397,
+                "control_max": 0.17121024976998397,
+                "study_minus_mean": 2.7755575615628914e-17
+              },
+              {
+                "labels": 30,
+                "study_mae": 0.16046993524973222,
+                "control_mean": 0.16740073371111794,
+                "control_min": 0.15599122184946543,
+                "control_max": 0.18226354759280797,
+                "study_minus_mean": -0.006930798461385723
+              },
+              {
+                "labels": 40,
+                "study_mae": 0.14424267414605635,
+                "control_mean": 0.1631663893510014,
+                "control_min": 0.15413385743733882,
+                "control_max": 0.16980676425100796,
+                "study_minus_mean": -0.01892371520494504
+              },
+              {
+                "labels": 50,
+                "study_mae": 0.14021188941605314,
+                "control_mean": 0.1598484448994778,
+                "control_min": 0.14699225117820464,
+                "control_max": 0.1660062735069737,
+                "study_minus_mean": -0.01963655548342466
+              }
+            ],
+            "all_control_maes": [
+              0.1610657627430943,
+              0.15456409567413484,
+              0.16104341528396082,
+              0.1527541701343314,
+              0.14699225117820464,
+              0.1649885109509007,
+              0.1638424912972996,
+              0.16308065760303594,
+              0.1660062735069737,
+              0.1641468206228422
+            ],
+            "differences": [
+              -0.020853873327041167,
+              -0.014352206258081701,
+              -0.02083152586790768,
+              -0.01254228071827826,
+              -0.006780361762151493,
+              -0.024776621534847554,
+              -0.023630601881246466,
+              -0.022868768186982802,
+              -0.025794384090920552,
+              -0.02393493120678905
+            ],
+            "study_wins": 10,
+            "conditional_sd": 0.006286311290329765,
+            "conditional_se": 0.001987906175827407,
+            "tree_gain": 0.03099836035393083,
+            "uniform_gain": 0.01136180487050617,
+            "matched_advantage": 0.019636555483424672,
+            "pct_lower": 12.284483277753065,
+            "earlier_end_to_end_advantage": 0.11476575692882138,
+            "ratio_of_margins": 0.1711011717162587,
+            "post_hoc_energy_groups": {
+              "nonpositive": {
+                "count": 486,
+                "shared20": 0.06035445148691201,
+                "active50": 0.06135273897105991,
+                "random50": 0.05773443886874892
+              },
+              "low_positive": {
+                "count": 446,
+                "shared20": 0.13011129260950252,
+                "active50": 0.1375689678295312,
+                "random50": 0.1145098970867593
+              },
+              "above_half": {
+                "count": 176,
+                "shared20": 0.581471913742414,
+                "active50": 0.364668083415232,
+                "random50": 0.5567143497597432
+              }
+            }
+          }
+        },
+        {
+          "id": "check",
+          "kind": "diagnostic",
+          "details": {
+            "audit": "Every arm reproduces the original ordered first 20 and per-material forecasts through 20 to absolute tolerance 1e-12. Same regression model, seeds, refits, descriptor processing and candidate eligibility. Original tree trajectory rescored exactly within 1e-12. Controls draw uniform without replacement within each seed. Old holdout reused. Controls share IDs by chance. One split, one active path. Independent controller verified raw curves."
+          }
+        }
+      ]
+    },
+    "analysis": {
+      "evidence_sufficiency": "adequate",
+      "findings": [
+        {
+          "claim": "The last three batches account for 17.11% of the original 50-label margin under the specified comparison, well below half. On the same 1,108 held-out structures, with one vote per material, the locked tree-spread path had formation-energy MAE of 0.140212 eV/atom versus 0.159848 for the mean of ten matched uniform continuations. Active minus control was −0.019637 eV/atom, or 12.28% lower. The original margin against uniform sampling from the outset was 0.114766 eV/atom.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "matched",
+            "parent",
+            "check"
+          ]
+        },
+        {
+          "claim": "The original active path already led uniform-from-outset sampling by 0.125953 eV/atom at label 10 and 0.127787 at label 20. For the continuation comparison, every arm reproduced the same ordered first 20 labels and forecasts, with MAE of 0.171210 eV/atom. Each then added three batches of ten from the same eligible pool under matched preprocessing, forest settings, model seeds and refits. The tree path’s lead over the control mean reached 0.006931 eV/atom at label 30, 0.018924 at 40 and 0.019637 at 50. Most of the matched lead accumulated in the second continuation batch. Across all three, MAE fell by 0.030998 eV/atom for the tree path and 0.011362 on average for uniform. The ten controls used all 300 authorized releases.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "parent",
+            "matched",
+            "check"
+          ]
+        },
+        {
+          "claim": "The tree path beat all ten uniform seeds at label 50. Its closest competitor reached 0.146992 eV/atom, leaving a 0.006780 eV/atom lead. The lead against individual seeds ranged from 0.006780 to 0.025794 eV/atom. Control MAE had a between-seed SD of 0.006286 eV/atom and a conditional SE of 0.001988 eV/atom for the mean. The lead was less consistent at label 30, when the best uniform continuation reached 0.155991 eV/atom against the tree path’s 0.160470.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "matched"
+          ]
+        },
+        {
+          "claim": "The post hoc group breakdown locates the endpoint advantage in the 176 compounds with energy above 0.5 eV/atom. Their tree and mean uniform MAEs were 0.364668 and 0.556714 eV/atom, respectively. Uniform had lower MAE in both larger groups. The strongest reversal was among the 446 low-positive compounds, where tree MAE exceeded uniform by 0.023059 eV/atom. The excess was 0.003618 eV/atom among the 486 nonpositive compounds. With equal material weights, the high-energy group’s gain outweighed both losses.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "matched"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "The seed SE describes uncertainty from sampling uniform continuations, conditional on one starting set, one split, one reused holdout and one locked tree path. Performance across other starts, splits or active paths remains unresolved. [matched, check]",
+        "The 17.11% ratio compares two observed margins. Assigning the remainder causally to either of the first two batches would require comparisons that vary those batches separately. [parent, matched]",
+        "The audit reports independent verification of raw curves and reproduction of the original forecasts within 1e−12. No analysis script was supplied for inspecting exception handling or determining which errors the calculation could silently swallow. [check]"
+      ],
+      "competing_explanations": [
+        "Tree disagreement may have selected labels especially informative for predicting the high-energy compounds. The post hoc errors show where the gain occurred, but the record supplies no direct test of that selection mechanism. [matched, check]",
+        "The particular labels on this single tree path may have been unusually favorable for the reused holdout. The ten uniform seeds measure uniform-path variability, while variation across tree paths and holdouts remains unmeasured. [matched, check]"
+      ]
+    }
+  },
+  "answer": {
+    "verdict": "accept",
+    "issues": [],
+    "requested_changes": [],
+    "unresolved_questions": [
+      "The matched lead was 0.019637 eV/atom, or 17.11% of the original 0.114766 eV/atom margin. The last three batches therefore explain less than half under the specified comparison. How much each of the first two batches contributed remains open because neither was varied separately. [matched, parent]",
+      "Would the lead persist across other starting sets, tree paths or holdouts? The tree path beat all ten uniform continuations, but the reported SE of 0.001988 eV/atom measures only variation in the control mean with the starting set, tree path and holdout fixed. [matched, check]",
+      "Why did the tree path reduce error for the 176 compounds above 0.5 eV/atom? Their gain outweighed the losses in both other groups, but the post hoc errors cannot establish which selected labels produced that gain. [matched]"
+    ]
+  }
+}
