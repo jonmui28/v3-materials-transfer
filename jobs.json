@@ -1,0 +1,115 @@
+{
+  "mp-score-101": {
+    "job": "196693",
+    "outputs": {
+      "scores.json": "f11ecc06d2a5b3fb613449b317bd3b0e49d418c451ea06ed7be4a3e1ce277694",
+      "locked.npz": "1aace9ea4c0eae4e21e39368f70b2a454db796cfcfc950b562468820b79c555c"
+    }
+  },
+  "mp-score-102": {
+    "job": "196692",
+    "outputs": {
+      "scores.json": "f251f566b016647d9b2a268754fe31c24af9c78e66d3a9ce3984c83975bfc5db",
+      "locked.npz": "0eb6d85190470525ec760d6a2f6b92247d1db794ff1acf13f8193cb0eda3f23b"
+    }
+  },
+  "mp-score-103": {
+    "job": "196691",
+    "outputs": {
+      "scores.json": "3940a04439e76fa76e6b40261fb94c2066a306fc6ae62290c70d7ba01e6bf738",
+      "locked.npz": "9182b0dd1a37a5a7f966b28b0441c25c76b4489175c18ebda48020bf960d90a4"
+    }
+  },
+  "mp-score-104": {
+    "job": "196698",
+    "outputs": {
+      "scores.json": "98394f747924f330871944c394e12491a0617a9308a6152a90e03ff6088ea267",
+      "locked.npz": "09c112fc10e0df76217b65d0fb47c8616145cd1737ca91bd3862bd5ff22ac8c8"
+    }
+  },
+  "mp-score-105": {
+    "job": "196697",
+    "outputs": {
+      "scores.json": "c35e5028a48e433b7671cff345ac5df4a8c5b936f405e12dfb7f083726f4fd1f",
+      "locked.npz": "ebb8a94375512e291192008668f7659742d371a977e245c004c44f2d2b1a1d62"
+    }
+  },
+  "mp-score-106": {
+    "job": "196699",
+    "outputs": {
+      "scores.json": "2fb5d5eff4862c2eed08a4c53a33f717091fd2c0db3e434dd48b116e73f34e1e",
+      "locked.npz": "a5ea72f3a0139e64684e78b77b1f0213754daa75b642bff8205af5fac568e940"
+    }
+  },
+  "mp-score-107": {
+    "job": "196701",
+    "outputs": {
+      "scores.json": "398b5c3330a8ce97472f3977de44dad834e7833fd41e4ceb7fc6eb06e597030c",
+      "locked.npz": "2d0517f3cd31b63afa6901594bf54366b3c478a25069716d38176d5886dd6ff2"
+    }
+  },
+  "mp-score-108": {
+    "job": "196702",
+    "outputs": {
+      "scores.json": "8542572657b7f91960b4876523be5b33f18e0e6a514f2393686c89fab5de7f26",
+      "locked.npz": "cbaf05a2155eacba928139cb581250c32e5b4b96283f37d9dfc06b332aa3e759"
+    }
+  },
+  "mp-score-109": {
+    "job": "196703",
+    "outputs": {
+      "scores.json": "9fb736f22baaaacce4603684500f261671d9134de11fe44f3621b172a426b3e0",
+      "locked.npz": "cc69710381a257858715d986de241bb6133cd1d9692f4c9d99907b70685e2f6d"
+    }
+  },
+  "mp-score-110": {
+    "job": "196704",
+    "outputs": {
+      "scores.json": "438b59bbd88a269d2ac5fb51587b9a1b929b0e63e9ca9226bed1a85fe28ba53c",
+      "locked.npz": "ad54a19c6fd16f4957882878f05fbdced4c6d7248cbf7c9f89ab8c65441b4e5a"
+    }
+  },
+  "mp-score-study": {
+    "job": "196700",
+    "outputs": {
+      "scores.json": "77343e0322a408b12746a4b6bae5a68cad3b3c8e58071f49832838042d8178da",
+      "locked.npz": "2d2ad9bf5c468ded16d0c7e112d2ea12bc19a74a15ed5662fc491cba95f712d6"
+    }
+  },
+  "transfer-wave-1": {
+    "job": "196679",
+    "outputs": {
+      "pool.npz": "910f8c96fea57417855d6402ca2de8e72eceed795f18d41e03e027c192a786c8",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f",
+      "nearest.npy": "80ba15d4e84f6caf10ece515f03c2e9ff0826ee61ed3947c2bc0df6d42e63904"
+    }
+  },
+  "transfer-wave-2": {
+    "job": "196690",
+    "outputs": {
+      "pool.npz": "c071b154f560bda3abe345d2eaf253de8032f0fd0267e3c7885ed239f6b33b8f",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "transfer-wave-3": {
+    "job": "196694",
+    "outputs": {
+      "pool.npz": "655fad7017529e7be2cb3c83f1da0410766b904d21e067f78ae7615b267c8f25",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "transfer-wave-4": {
+    "job": "196695",
+    "outputs": {
+      "pool.npz": "e869a3c99cbf13f757dd5254875dd7cfc7404f171352a527122a68d1e46e6afd",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "transfer-wave-5": {
+    "job": "196696",
+    "outputs": {
+      "pool.npz": "031502fb75144ad590732dabadb0664d738ceb90ee3f48845b426c96e1617454",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  }
+}

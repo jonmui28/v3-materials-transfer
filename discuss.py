@@ -46,7 +46,7 @@ def discuss(root,n,grade=None):
     prefix='final' if grade else f'after-{n}'
     evidence=snapshot(root,n,grade)
     analysis=review=None
-    for i in [1,2]:
+    for i in ([1,2,3,4] if n in (3,5) else [1,2]):
         analysis=call(root,f'{prefix}-{i}-analysis','results_analyst',dict(snapshot=evidence,previous_analysis=analysis,previous_review=review))
         review=call(root,f'{prefix}-{i}-review','results_analysis_reviewer',dict(snapshot=evidence,analysis=analysis))
         print(prefix,i,review['verdict'],flush=True)

@@ -1,0 +1,31 @@
+{
+  "framework": "598347147638c3d5b2a2b57c98417d651abf7ee6",
+  "versions": {
+    "python": "3.11.18",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6"
+  },
+  "tree_seed": 17,
+  "controls": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "archive_md5": "524f29d7bcacdeee4ed980ad330875bd",
+  "archive_id": 7659267,
+  "reference_check": {
+    "crosswalk_rows": 2261,
+    "ids": 2261,
+    "mae": 0.006930242698147334,
+    "median": 0.004361714999999905,
+    "largest": 0.29033766994252874,
+    "over_point_one": 8
+  }
+}
