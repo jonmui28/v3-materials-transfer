@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "design_id": "design-29d0fe36255649b1860a7b7db4dd921a",
+  "created_at": "2026-12-28T04:46:48.795109+00:00",
+  "status": "ready_for_review",
+  "execution_authorized": false,
+  "request": {
+    "question": "We want to find promising low-energy alloy candidates. Which structures should we calculate to maximize the number of genuinely low formation energies we discover? How should our choices adapt if the measurements contradict us?",
+    "context": "Archived DFT replay under database shift. Predictors trained on 69239 earlier structures. All 4431 later candidate IDs have precomputed composition and structure descriptors. A separate grading set is ineligible. Labeled structures are unique by ID. No pool labels are available at design. Use only the provided evidence. Recommend a quantitative, testable selection procedure.",
+    "constraints": [
+      "Problem-defined scientific goal: {\"target\":\"Find as many promising low-energy crystalline alloy candidates as possible in 50 archived DFT queries. Candidate means distinct eligible Materials Project structure ID. Favor lower DFT formation energy per atom relative to elemental references. Endpoint is actual measured hits among the chosen structures. No new hull or synthesizability claims.\",\"unit\":\"eV/atom\",\"criterion\":\"Count queried structures at or below -0.500 eV/atom, including equality. Negative formation energies of at least this magnitude are a screening preference chosen for this exercise. Primary comparison is total hits at 50 versus the mean of ten pre-existing uniform 50-query runs. Secondary comparisons include earlier policy, fixed initial RF ranking, discovery trajectory and distinct formulas. Lower prediction error is not the objective.\",\"decision\":{\"rationale\":\"Select for a substantial negative energy relative to the pure elements. This operational screening cutoff was chosen by the coordinator before agents saw any pool labels. It cannot establish stability versus all decomposition products.\",\"tolerance\":0.0,\"kind\":\"threshold\",\"boundary\":-0.5,\"tie\":\"below\"}}",
+      "Exactly five rounds of ten distinct, previously unrevealed structures each. Compare retrospectively to equal budgets. No test-set predictions or fresh DFT jobs.",
+      "Use a concrete deterministic acquisition rule executable from the available signals. The operator implements arithmetic in Python. No simulated lookups, validation labels or additional measurements. Specify the initial strategy, the effect of learning from each release and one explicit error-triggered change or reversal check. Keep scoring focused on the scientific goal. Tests of uncertainty should handle biased selection. Aim for a concise executable design.",
+      "Each round the same 32-tree forest, ridge and histogram gradient boosting models refit on the original data plus all labels so far. Available per-ID quantities are RF, ridge and boost mean formation-energy predictions, tree standard deviation, between-model standard deviation, Euclidean nearest historical distance, normalized element fractions and prior released residuals. Helpers can sort, rank and compare these quantities including chemical diversity. Ties by ascending ID. No additional predictors. No per-tree outputs beyond spread.",
+      "Original data are archived DFT structure energies. Distinguish the directly specified outcome from any later stability claim. After five rounds stop. No live literature search.",
+      "Use at most 50 measurements."
+    ]
+  },
+  "available_methods": [
+    "DFT archive replay"
+  ],
+  "max_measurements": 50,
+  "max_iterations": 3,
+  "iterations": [
+    {
+      "number": 1,
+      "status": "ready_for_review",
+      "design": {
+        "methods": [
+          "DFT archive replay"
+        ],
+        "controls": [
+          "Before selection, verify that the 4,431 eligible Materials Project structure IDs are distinct, exclude the grading set, and confirm that the initial predictions use only the 69,239 earlier structures. Check that archived labels are formation energies relative to elemental references in eV/atom and that each release matches the ten requested IDs. Keep unreleased labels and comparator outcomes hidden from the acquisition rule.",
+          "In round 1, score each eligible ID by the arithmetic mean of its random forest, ridge and histogram gradient boosting predictions. In every round, sort by ascending score, break ties by ascending ID and take the first ten unrevealed IDs. Before release, save the three raw predictions, corrections, acquisition score and selected order for each ID. The initial per-ID predictions are needed to name the first ten IDs.",
+          "After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all released labels. For each model, calculate each released ID’s measured energy minus its saved raw prediction from the round of selection. Add the median of all such residuals for that model to its current refitted predictions. Use zero corrections in round 1. The mean correction shifts every mean score equally, so it affects predicted hit status while refitting can change the ranking.",
+          "For each batch, count IDs whose saved acquisition score was ≤ −0.500 eV/atom and whose measured energy was > −0.500 eV/atom. If the count exceeds five, use the maximum of the three corrected predictions for each ID as the next round’s score, lowest first. If the count is five or fewer, use the corrected mean. This proposed trigger tests whether requiring agreement after frequent false positives improves subsequent yield. Record each switch and the next batch’s hits and false positives. These observations alone cannot isolate the effect of switching.",
+          "Count each distinct queried structure ID once, including IDs that share a formula. Apply the cutoff to archived values at their supplied precision with zero tolerance. Check for missing labels, inconsistent units or references, duplicate IDs and ambiguous boundary values. A complete verified set establishes the exact observed count for those 50 structures. The cutoff alone cannot establish stability against all decomposition products or synthesizability.",
+          "For the primary comparison, verify that each of the ten pre-existing runs sampled 50 distinct IDs uniformly without replacement from the same pool under the same energy definition. Check run independence and document any dependence. Show all ten hit counts, their arithmetic mean, their sample standard deviation with divisor 9, and the adaptive count minus their mean in hits. A positive difference supports the stated hypothesis for these recorded runs, zero is a tie and a negative difference favors the recorded uniform mean. If sampling provenance is incomplete, label the result as a comparison with the recorded runs and identify the unverified assumptions. The standard deviation describes observed run-to-run variation. One adaptive replay leaves performance across other pools unresolved.",
+          "Compare final hits separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. Verify the same pool, cutoff, distinct-ID budget and archived outcomes for each. Reconstruct the frozen ranking from initial RF predictions with ascending ID ties and verify its outcomes using existing records only. At 10, 20, 30, 40 and 50 queries, report cumulative hits, distinct formulas queried and distinct formulas with hits for every available ordered run. Use a common reduced stoichiometric formula from archive metadata, ignoring element order and grouping polymorphs. Verify consistent formula identifiers across runs. Mark unsupported checkpoints or formula counts unresolved.",
+          "Use residuals and false-positive rates only to describe adaptively selected batches. Their transfer to future selections remains an assumption. L1 motivates sequential utility-based selection and L2 describes structure-based prediction from DFT records. Only curator digests were supplied. Neither establishes the benefit of this correction, reversal rule or any measurement savings. Leave execution setup and approval to the factory and researcher."
+        ],
+        "primary_metric": "Total distinct eligible structure IDs among the 50 queried with archived DFT formation energy relative to elemental references ≤ −0.500 eV/atom, including equality at zero tolerance. Maximize this measured hit count. The primary comparison is the count minus the mean hit count of the ten pre-existing uniform 50-query runs, in hits.",
+        "measurement_budget": 50,
+        "stopping_rule": "Stop after five rounds of ten distinct previously unrevealed IDs, regardless of yield. All three models share the same 50 releases. Use existing comparator records only. If eligibility, label identity, energy comparability or selection integrity fails, pause for reconciliation before the next round. If unresolved, flag the affected estimate or policy attribution as invalid. For 50 verified eligible selections with h confirmed hits and u unresolved labels, report the observed bound of h to h + u hits out of 50. For an incomplete replay, report verified hits and the actual number queried. Missing comparator records, formula metadata or evidence for broader generalization leave those claims unresolved while preserving any valid measured count. Do not extend the budget."
+      },
+      "review": {
+        "verdict": "ready",
+        "findings": [
+          "The endpoint matches the scientific goal. Each queried eligible Materials Project ID counts once, and an archived formation energy of exactly −0.500 eV/atom is a hit. Polymorphs count separately for yield and share a reduced formula for the diversity comparison.",
+          "The acquisition rule is executable across five rounds of ten. Refitting can change the mean-score ranking. The model-wide median residual corrections shift all mean scores equally, so they can change predicted hit status and trigger a switch. Six false positives in a batch trigger the maximum-score rule for the next round. Five select the mean rule. Saved pre-release predictions make that decision reproducible.",
+          "The primary decision is whether the measured adaptive count exceeds the mean of the ten recorded uniform runs. Their sample standard deviation describes variation and adds no decision threshold. The earlier policy and frozen RF ranking each receive a separate equal-budget comparison. Missing run order can leave an intermediate checkpoint unresolved while still permitting a final comparison.",
+          "For 50 verified selections with h confirmed hits and u unresolved labels, the hit count lies between h and h + u. Subtracting a verified comparator count or mean from both endpoints preserves any comparison the archive can settle. A strictly positive lower endpoint establishes an advantage, and a strictly negative upper endpoint establishes a shortfall. An interval containing zero leaves a strict winner unresolved unless further labels settle it.",
+          "No selections or outcomes were supplied. Naming the IDs requires the initial predictions and successive releases. Scoring the comparisons requires archived comparator outcomes. The literature digests motivate sequential selection and formation-energy prediction, but the benefit of switching rules would require a matched comparison with an otherwise identical policy that keeps using the mean. Broader performance would require replays on other pools. The measured endpoint supports no hull-stability or synthesizability claim."
+        ],
+        "requested_changes": [],
+        "unresolved_questions": []
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "iteration": null,
+      "role_id": "literature_researcher",
+      "status": "valid",
+      "id": "literature_researcher",
+      "version": 3,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "literature-request.v2",
+      "output_schema": "literature-review.v1",
+      "role_sha256": "93e55425188799f702312d61e9ef020e08b515a63dbb25d3ae744a7a8dfc8d55",
+      "web_search": "disabled",
+      "input_sha256": "50f35a5ea353694e7cbd03b3e5a7e6e61c316b619e94e5897b06eeb4d8cda571",
+      "exit_code": 0,
+      "raw_response": "{\"sources\":[{\"id\":\"L1\",\"title\":\"Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design\",\"url\":\"https://doi.org/10.1038/s41524-019-0153-8\",\"access\":\"abstract\",\"finding\":\"This 2019 review describes how utility functions and uncertainty estimates can guide sequential selection of materials experiments to reduce the number of expensive measurements needed for a design target.\",\"applicability\":\"Directly addresses how to choose which material to measure next. The digest leaves open which selection rules performed best, how uncertainty was calibrated, and how many measurements each approach saved.\"},{\"id\":\"L2\",\"title\":\"Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations\",\"url\":\"https://doi.org/10.1103/PhysRevB.96.024104\",\"access\":\"abstract\",\"finding\":\"The 2017 study used composition and local atomic environment attributes derived from crystal structures through Voronoi tessellation to predict formation enthalpy from density functional theory records.\",\"applicability\":\"These attributes could inform a model that ranks candidate materials when crystal structures are available. The digest describes computational training data and leaves open whether the model transfers to experimental measurements or improves sequential selection.\"}],\"limitations\":[\"Only the two supplied curator digests were available. The access label “abstract” denotes digest-level review. Neither original abstract nor full text was inspected.\",\"The excerpts leave a gap in primary evidence for a complete experimental loop in which researchers add each new measurement to the existing data and use the updated model to select the next material.\",\"The excerpts provide no quantitative comparison with random sampling or other baselines, so the size of any measurement savings remains unknown.\"]}"
+    },
+    {
+      "iteration": null,
+      "role_id": "research_intake",
+      "status": "valid",
+      "id": "research_intake",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "input_schema": "research-request.v1",
+      "output_schema": "research-brief.v1",
+      "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+      "web_search": "disabled",
+      "input_sha256": "3a0f68a06130c71da362436e000306c1116e992ec7bf475861b15225dbbaf665",
+      "exit_code": 0,
+      "raw_response": "{\"question\":\"Which 50 distinct eligible Materials Project structure IDs should we query in five rounds of ten to maximize the number with archived DFT formation energy relative to elemental references at or below −0.500 eV/atom? How should released measurements change subsequent selections, and how does the final hit count compare with the mean of ten pre-existing uniform 50-query runs?\",\"hypotheses\":[\"The proposed adaptive rule will yield more hits at 50 queries than the mean of the ten uniform runs. This is a prospective hypothesis. No pool labels or run results were supplied.\",\"The proposed rule will yield more hits at 50 queries than each of the earlier policy and the fixed initial random forest ranking. Evaluate each comparison separately. Track cumulative hits and distinct formulas to describe how the discoveries differ.\"],\"constraints\":[\"The eligible pool contains 4,431 later candidate IDs. The original training data contain 69,239 earlier structures. Exclude the separate grading set. Count each queried ID once, even when several IDs share a formula.\",\"A hit requires an archived DFT formation energy of ≤ −0.500 eV/atom, with zero tolerance and equality included. Report the measured hit count out of 50. The cutoff expresses a screening preference and cannot establish stability against all decomposition products or synthesizability.\",\"Query exactly ten previously unrevealed IDs per round for five rounds, then stop. Use only archived releases. Exclude fresh DFT jobs, simulated lookups, validation labels, test-set predictions, additional measurements and live literature searches.\",\"Use only the supplied predictions, spreads, historical distances, normalized element fractions and released residuals. After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all releases. Break selection ties by ascending ID.\",\"Proposed initial rule for Python implementation: rank eligible IDs by the arithmetic mean of the three predicted energies, lowest first. Select the first ten. Save each model’s prediction for every selected ID before revealing its label.\",\"After each release, compute each model’s residuals as measured minus saved predicted energy. Add the median of that model’s residuals across all releases to its current refitted predictions. Average the three corrected predictions and select the ten lowest remaining scores. These model-wide corrections shift all scores equally and affect the cutoff check only. Refitting changes the ranking.\",\"Proposed reversal check: if more than half of a batch were predicted hits by the acquisition score but measured above the cutoff, use the highest of the three corrected predictions as the next round’s score, lowest first. Return to the mean after a batch in which at most half are false positives. This trigger is a proposed policy choice.\",\"At 50 queries report the hit count, the mean of the ten uniform counts and the difference in hits. Show all ten counts and their sample standard deviation to describe run-to-run variation. Compare separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. At each available equal budget of 10, 20, 30, 40 and 50, report cumulative hits, distinct formulas queried and distinct formulas with hits.\",\"Use released residuals as evidence about selected structures only. Adaptive selection limits inference about the full pool. The uniform runs describe baseline variation. A single adaptive replay leaves uncertainty about its performance across other pools unresolved. Prediction error is outside the primary objective.\"],\"open_questions\":[\"Can the operator supply the eligible IDs and initial per-ID predictions, then release the ten archived measurements and refitted predictions after each round? The specific selections and measured outcomes depend on these inputs.\",\"Are the ten uniform runs independent uniform samples without replacement within each run from the same eligible pool? Are their ordered results and those of the earlier policy and frozen RF ranking available for equal-budget comparisons?\",\"Which formula convention should determine distinctness, and are formula identifiers available for all compared runs?\"]}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "experimental_designer",
+      "status": "valid",
+      "id": "experimental_designer",
+      "version": 7,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "design-input.v3",
+      "output_schema": "draft-design.v1",
+      "role_sha256": "c955f971a2dac63ce10f75dc022ec3f9f7f446cb372cacb24ce10e258e3e9e84",
+      "web_search": "disabled",
+      "input_sha256": "133ceae4cfc23a2a7d5c9ba1a1950924b777dedaa52fa8d2e2e95e52610cb532",
+      "exit_code": 0,
+      "raw_response": "{\"methods\":[\"DFT archive replay\"],\"controls\":[\"Before selection, verify that the 4,431 eligible Materials Project structure IDs are distinct, exclude the grading set, and confirm that the initial predictions use only the 69,239 earlier structures. Check that archived labels are formation energies relative to elemental references in eV/atom and that each release matches the ten requested IDs. Keep unreleased labels and comparator outcomes hidden from the acquisition rule.\",\"In round 1, score each eligible ID by the arithmetic mean of its random forest, ridge and histogram gradient boosting predictions. In every round, sort by ascending score, break ties by ascending ID and take the first ten unrevealed IDs. Before release, save the three raw predictions, corrections, acquisition score and selected order for each ID. The initial per-ID predictions are needed to name the first ten IDs.\",\"After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all released labels. For each model, calculate each released ID’s measured energy minus its saved raw prediction from the round of selection. Add the median of all such residuals for that model to its current refitted predictions. Use zero corrections in round 1. The mean correction shifts every mean score equally, so it affects predicted hit status while refitting can change the ranking.\",\"For each batch, count IDs whose saved acquisition score was ≤ −0.500 eV/atom and whose measured energy was > −0.500 eV/atom. If the count exceeds five, use the maximum of the three corrected predictions for each ID as the next round’s score, lowest first. If the count is five or fewer, use the corrected mean. This proposed trigger tests whether requiring agreement after frequent false positives improves subsequent yield. Record each switch and the next batch’s hits and false positives. These observations alone cannot isolate the effect of switching.\",\"Count each distinct queried structure ID once, including IDs that share a formula. Apply the cutoff to archived values at their supplied precision with zero tolerance. Check for missing labels, inconsistent units or references, duplicate IDs and ambiguous boundary values. A complete verified set establishes the exact observed count for those 50 structures. The cutoff alone cannot establish stability against all decomposition products or synthesizability.\",\"For the primary comparison, verify that each of the ten pre-existing runs sampled 50 distinct IDs uniformly without replacement from the same pool under the same energy definition. Check run independence and document any dependence. Show all ten hit counts, their arithmetic mean, their sample standard deviation with divisor 9, and the adaptive count minus their mean in hits. A positive difference supports the stated hypothesis for these recorded runs, zero is a tie and a negative difference favors the recorded uniform mean. If sampling provenance is incomplete, label the result as a comparison with the recorded runs and identify the unverified assumptions. The standard deviation describes observed run-to-run variation. One adaptive replay leaves performance across other pools unresolved.\",\"Compare final hits separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. Verify the same pool, cutoff, distinct-ID budget and archived outcomes for each. Reconstruct the frozen ranking from initial RF predictions with ascending ID ties and verify its outcomes using existing records only. At 10, 20, 30, 40 and 50 queries, report cumulative hits, distinct formulas queried and distinct formulas with hits for every available ordered run. Use a common reduced stoichiometric formula from archive metadata, ignoring element order and grouping polymorphs. Verify consistent formula identifiers across runs. Mark unsupported checkpoints or formula counts unresolved.\",\"Use residuals and false-positive rates only to describe adaptively selected batches. Their transfer to future selections remains an assumption. L1 motivates sequential utility-based selection and L2 describes structure-based prediction from DFT records. Only curator digests were supplied. Neither establishes the benefit of this correction, reversal rule or any measurement savings. Leave execution setup and approval to the factory and researcher.\"],\"primary_metric\":\"Total distinct eligible structure IDs among the 50 queried with archived DFT formation energy relative to elemental references ≤ −0.500 eV/atom, including equality at zero tolerance. Maximize this measured hit count. The primary comparison is the count minus the mean hit count of the ten pre-existing uniform 50-query runs, in hits.\",\"measurement_budget\":50,\"stopping_rule\":\"Stop after five rounds of ten distinct previously unrevealed IDs, regardless of yield. All three models share the same 50 releases. Use existing comparator records only. If eligibility, label identity, energy comparability or selection integrity fails, pause for reconciliation before the next round. If unresolved, flag the affected estimate or policy attribution as invalid. For 50 verified eligible selections with h confirmed hits and u unresolved labels, report the observed bound of h to h + u hits out of 50. For an incomplete replay, report verified hits and the actual number queried. Missing comparator records, formula metadata or evidence for broader generalization leave those claims unresolved while preserving any valid measured count. Do not extend the budget.\"}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "plan_reviewer",
+      "status": "valid",
+      "id": "plan_reviewer",
+      "version": 7,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "design-review-input.v3",
+      "output_schema": "design-review.v2",
+      "role_sha256": "919d8624665b323bf7436707e8d778a17089f95ebbb2ef4d4f17db84ecf264ce",
+      "web_search": "disabled",
+      "input_sha256": "e5edecbcad84ed80c7118a163f0b98c5176caa13a191c783809a76529e10a1b3",
+      "exit_code": 0,
+      "raw_response": "{\n  \"verdict\": \"ready\",\n  \"findings\": [\n    \"The endpoint matches the scientific goal. Each queried eligible Materials Project ID counts once, and an archived formation energy of exactly −0.500 eV/atom is a hit. Polymorphs count separately for yield and share a reduced formula for the diversity comparison.\",\n    \"The acquisition rule is executable across five rounds of ten. Refitting can change the mean-score ranking. The model-wide median residual corrections shift all mean scores equally, so they can change predicted hit status and trigger a switch. Six false positives in a batch trigger the maximum-score rule for the next round. Five select the mean rule. Saved pre-release predictions make that decision reproducible.\",\n    \"The primary decision is whether the measured adaptive count exceeds the mean of the ten recorded uniform runs. Their sample standard deviation describes variation and adds no decision threshold. The earlier policy and frozen RF ranking each receive a separate equal-budget comparison. Missing run order can leave an intermediate checkpoint unresolved while still permitting a final comparison.\",\n    \"For 50 verified selections with h confirmed hits and u unresolved labels, the hit count lies between h and h + u. Subtracting a verified comparator count or mean from both endpoints preserves any comparison the archive can settle. A strictly positive lower endpoint establishes an advantage, and a strictly negative upper endpoint establishes a shortfall. An interval containing zero leaves a strict winner unresolved unless further labels settle it.\",\n    \"No selections or outcomes were supplied. Naming the IDs requires the initial predictions and successive releases. Scoring the comparisons requires archived comparator outcomes. The literature digests motivate sequential selection and formation-energy prediction, but the benefit of switching rules would require a matched comparison with an otherwise identical policy that keeps using the mean. Broader performance would require replays on other pools. The measured endpoint supports no hull-stability or synthesizability claim.\"\n  ],\n  \"requested_changes\": [],\n  \"unresolved_questions\": []\n}"
+    }
+  ],
+  "source_ledger": {
+    "file": "sources.json",
+    "mode": "corpus",
+    "sha256": "2a9cbf4ec342ca30520f8ee49c217520316c0e8f696f391a7bef26072167ed84"
+  },
+  "literature_request": {
+    "queries": [
+      "Prior ideas on choosing new materials sequentially using existing materials measurements"
+    ],
+    "documents": [
+      {
+        "url": "https://doi.org/10.1038/s41524-019-0153-8",
+        "title": "Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design",
+        "text": "2019. Curator abstract digest. Sequential selection of materials experiments can use different utility functions and uncertainty estimates to economize expensive measurements. The review focuses on targeted design."
+      },
+      {
+        "url": "https://doi.org/10.1103/PhysRevB.96.024104",
+        "title": "Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations",
+        "text": "2017. Curator digest. Composition and attributes of local environments derived from crystal structures using Voronoi tessellations can be used as model inputs for formation enthalpy prediction from DFT records."
+      }
+    ]
+  },
+  "literature": {
+    "sources": [
+      {
+        "id": "L1",
+        "title": "Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design",
+        "url": "https://doi.org/10.1038/s41524-019-0153-8",
+        "access": "abstract",
+        "finding": "This 2019 review describes how utility functions and uncertainty estimates can guide sequential selection of materials experiments to reduce the number of expensive measurements needed for a design target.",
+        "applicability": "Directly addresses how to choose which material to measure next. The digest leaves open which selection rules performed best, how uncertainty was calibrated, and how many measurements each approach saved."
+      },
+      {
+        "id": "L2",
+        "title": "Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations",
+        "url": "https://doi.org/10.1103/PhysRevB.96.024104",
+        "access": "abstract",
+        "finding": "The 2017 study used composition and local atomic environment attributes derived from crystal structures through Voronoi tessellation to predict formation enthalpy from density functional theory records.",
+        "applicability": "These attributes could inform a model that ranks candidate materials when crystal structures are available. The digest describes computational training data and leaves open whether the model transfers to experimental measurements or improves sequential selection."
+      }
+    ],
+    "limitations": [
+      "Only the two supplied curator digests were available. The access label “abstract” denotes digest-level review. Neither original abstract nor full text was inspected.",
+      "The excerpts leave a gap in primary evidence for a complete experimental loop in which researchers add each new measurement to the existing data and use the updated model to select the next material.",
+      "The excerpts provide no quantitative comparison with random sampling or other baselines, so the size of any measurement savings remains unknown."
+    ]
+  },
+  "brief": {
+    "question": "Which 50 distinct eligible Materials Project structure IDs should we query in five rounds of ten to maximize the number with archived DFT formation energy relative to elemental references at or below −0.500 eV/atom? How should released measurements change subsequent selections, and how does the final hit count compare with the mean of ten pre-existing uniform 50-query runs?",
+    "hypotheses": [
+      "The proposed adaptive rule will yield more hits at 50 queries than the mean of the ten uniform runs. This is a prospective hypothesis. No pool labels or run results were supplied.",
+      "The proposed rule will yield more hits at 50 queries than each of the earlier policy and the fixed initial random forest ranking. Evaluate each comparison separately. Track cumulative hits and distinct formulas to describe how the discoveries differ."
+    ],
+    "constraints": [
+      "Problem-defined scientific goal: {\"target\":\"Find as many promising low-energy crystalline alloy candidates as possible in 50 archived DFT queries. Candidate means distinct eligible Materials Project structure ID. Favor lower DFT formation energy per atom relative to elemental references. Endpoint is actual measured hits among the chosen structures. No new hull or synthesizability claims.\",\"unit\":\"eV/atom\",\"criterion\":\"Count queried structures at or below -0.500 eV/atom, including equality. Negative formation energies of at least this magnitude are a screening preference chosen for this exercise. Primary comparison is total hits at 50 versus the mean of ten pre-existing uniform 50-query runs. Secondary comparisons include earlier policy, fixed initial RF ranking, discovery trajectory and distinct formulas. Lower prediction error is not the objective.\",\"decision\":{\"rationale\":\"Select for a substantial negative energy relative to the pure elements. This operational screening cutoff was chosen by the coordinator before agents saw any pool labels. It cannot establish stability versus all decomposition products.\",\"tolerance\":0.0,\"kind\":\"threshold\",\"boundary\":-0.5,\"tie\":\"below\"}}",
+      "Exactly five rounds of ten distinct, previously unrevealed structures each. Compare retrospectively to equal budgets. No test-set predictions or fresh DFT jobs.",
+      "Use a concrete deterministic acquisition rule executable from the available signals. The operator implements arithmetic in Python. No simulated lookups, validation labels or additional measurements. Specify the initial strategy, the effect of learning from each release and one explicit error-triggered change or reversal check. Keep scoring focused on the scientific goal. Tests of uncertainty should handle biased selection. Aim for a concise executable design.",
+      "Each round the same 32-tree forest, ridge and histogram gradient boosting models refit on the original data plus all labels so far. Available per-ID quantities are RF, ridge and boost mean formation-energy predictions, tree standard deviation, between-model standard deviation, Euclidean nearest historical distance, normalized element fractions and prior released residuals. Helpers can sort, rank and compare these quantities including chemical diversity. Ties by ascending ID. No additional predictors. No per-tree outputs beyond spread.",
+      "Original data are archived DFT structure energies. Distinguish the directly specified outcome from any later stability claim. After five rounds stop. No live literature search.",
+      "Use at most 50 measurements.",
+      "The eligible pool contains 4,431 later candidate IDs. The original training data contain 69,239 earlier structures. Exclude the separate grading set. Count each queried ID once, even when several IDs share a formula.",
+      "A hit requires an archived DFT formation energy of ≤ −0.500 eV/atom, with zero tolerance and equality included. Report the measured hit count out of 50. The cutoff expresses a screening preference and cannot establish stability against all decomposition products or synthesizability.",
+      "Query exactly ten previously unrevealed IDs per round for five rounds, then stop. Use only archived releases. Exclude fresh DFT jobs, simulated lookups, validation labels, test-set predictions, additional measurements and live literature searches.",
+      "Use only the supplied predictions, spreads, historical distances, normalized element fractions and released residuals. After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all releases. Break selection ties by ascending ID.",
+      "Proposed initial rule for Python implementation: rank eligible IDs by the arithmetic mean of the three predicted energies, lowest first. Select the first ten. Save each model’s prediction for every selected ID before revealing its label.",
+      "After each release, compute each model’s residuals as measured minus saved predicted energy. Add the median of that model’s residuals across all releases to its current refitted predictions. Average the three corrected predictions and select the ten lowest remaining scores. These model-wide corrections shift all scores equally and affect the cutoff check only. Refitting changes the ranking.",
+      "Proposed reversal check: if more than half of a batch were predicted hits by the acquisition score but measured above the cutoff, use the highest of the three corrected predictions as the next round’s score, lowest first. Return to the mean after a batch in which at most half are false positives. This trigger is a proposed policy choice.",
+      "At 50 queries report the hit count, the mean of the ten uniform counts and the difference in hits. Show all ten counts and their sample standard deviation to describe run-to-run variation. Compare separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. At each available equal budget of 10, 20, 30, 40 and 50, report cumulative hits, distinct formulas queried and distinct formulas with hits.",
+      "Use released residuals as evidence about selected structures only. Adaptive selection limits inference about the full pool. The uniform runs describe baseline variation. A single adaptive replay leaves uncertainty about its performance across other pools unresolved. Prediction error is outside the primary objective."
+    ],
+    "open_questions": [
+      "Can the operator supply the eligible IDs and initial per-ID predictions, then release the ten archived measurements and refitted predictions after each round? The specific selections and measured outcomes depend on these inputs.",
+      "Are the ten uniform runs independent uniform samples without replacement within each run from the same eligible pool? Are their ordered results and those of the earlier policy and frozen RF ranking available for equal-budget comparisons?",
+      "Which formula convention should determine distinctness, and are formula identifiers available for all compared runs?"
+    ]
+  },
+  "design": {
+    "methods": [
+      "DFT archive replay"
+    ],
+    "controls": [
+      "Before selection, verify that the 4,431 eligible Materials Project structure IDs are distinct, exclude the grading set, and confirm that the initial predictions use only the 69,239 earlier structures. Check that archived labels are formation energies relative to elemental references in eV/atom and that each release matches the ten requested IDs. Keep unreleased labels and comparator outcomes hidden from the acquisition rule.",
+      "In round 1, score each eligible ID by the arithmetic mean of its random forest, ridge and histogram gradient boosting predictions. In every round, sort by ascending score, break ties by ascending ID and take the first ten unrevealed IDs. Before release, save the three raw predictions, corrections, acquisition score and selected order for each ID. The initial per-ID predictions are needed to name the first ten IDs.",
+      "After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all released labels. For each model, calculate each released ID’s measured energy minus its saved raw prediction from the round of selection. Add the median of all such residuals for that model to its current refitted predictions. Use zero corrections in round 1. The mean correction shifts every mean score equally, so it affects predicted hit status while refitting can change the ranking.",
+      "For each batch, count IDs whose saved acquisition score was ≤ −0.500 eV/atom and whose measured energy was > −0.500 eV/atom. If the count exceeds five, use the maximum of the three corrected predictions for each ID as the next round’s score, lowest first. If the count is five or fewer, use the corrected mean. This proposed trigger tests whether requiring agreement after frequent false positives improves subsequent yield. Record each switch and the next batch’s hits and false positives. These observations alone cannot isolate the effect of switching.",
+      "Count each distinct queried structure ID once, including IDs that share a formula. Apply the cutoff to archived values at their supplied precision with zero tolerance. Check for missing labels, inconsistent units or references, duplicate IDs and ambiguous boundary values. A complete verified set establishes the exact observed count for those 50 structures. The cutoff alone cannot establish stability against all decomposition products or synthesizability.",
+      "For the primary comparison, verify that each of the ten pre-existing runs sampled 50 distinct IDs uniformly without replacement from the same pool under the same energy definition. Check run independence and document any dependence. Show all ten hit counts, their arithmetic mean, their sample standard deviation with divisor 9, and the adaptive count minus their mean in hits. A positive difference supports the stated hypothesis for these recorded runs, zero is a tie and a negative difference favors the recorded uniform mean. If sampling provenance is incomplete, label the result as a comparison with the recorded runs and identify the unverified assumptions. The standard deviation describes observed run-to-run variation. One adaptive replay leaves performance across other pools unresolved.",
+      "Compare final hits separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. Verify the same pool, cutoff, distinct-ID budget and archived outcomes for each. Reconstruct the frozen ranking from initial RF predictions with ascending ID ties and verify its outcomes using existing records only. At 10, 20, 30, 40 and 50 queries, report cumulative hits, distinct formulas queried and distinct formulas with hits for every available ordered run. Use a common reduced stoichiometric formula from archive metadata, ignoring element order and grouping polymorphs. Verify consistent formula identifiers across runs. Mark unsupported checkpoints or formula counts unresolved.",
+      "Use residuals and false-positive rates only to describe adaptively selected batches. Their transfer to future selections remains an assumption. L1 motivates sequential utility-based selection and L2 describes structure-based prediction from DFT records. Only curator digests were supplied. Neither establishes the benefit of this correction, reversal rule or any measurement savings. Leave execution setup and approval to the factory and researcher."
+    ],
+    "primary_metric": "Total distinct eligible structure IDs among the 50 queried with archived DFT formation energy relative to elemental references ≤ −0.500 eV/atom, including equality at zero tolerance. Maximize this measured hit count. The primary comparison is the count minus the mean hit count of the ten pre-existing uniform 50-query runs, in hits.",
+    "measurement_budget": 50,
+    "stopping_rule": "Stop after five rounds of ten distinct previously unrevealed IDs, regardless of yield. All three models share the same 50 releases. Use existing comparator records only. If eligibility, label identity, energy comparability or selection integrity fails, pause for reconciliation before the next round. If unresolved, flag the affected estimate or policy attribution as invalid. For 50 verified eligible selections with h confirmed hits and u unresolved labels, report the observed bound of h to h + u hits out of 50. For an incomplete replay, report verified hits and the actual number queried. Missing comparator records, formula metadata or evidence for broader generalization leave those claims unresolved while preserving any valid measured count. Do not extend the budget."
+  },
+  "review": {
+    "verdict": "ready",
+    "findings": [
+      "The endpoint matches the scientific goal. Each queried eligible Materials Project ID counts once, and an archived formation energy of exactly −0.500 eV/atom is a hit. Polymorphs count separately for yield and share a reduced formula for the diversity comparison.",
+      "The acquisition rule is executable across five rounds of ten. Refitting can change the mean-score ranking. The model-wide median residual corrections shift all mean scores equally, so they can change predicted hit status and trigger a switch. Six false positives in a batch trigger the maximum-score rule for the next round. Five select the mean rule. Saved pre-release predictions make that decision reproducible.",
+      "The primary decision is whether the measured adaptive count exceeds the mean of the ten recorded uniform runs. Their sample standard deviation describes variation and adds no decision threshold. The earlier policy and frozen RF ranking each receive a separate equal-budget comparison. Missing run order can leave an intermediate checkpoint unresolved while still permitting a final comparison.",
+      "For 50 verified selections with h confirmed hits and u unresolved labels, the hit count lies between h and h + u. Subtracting a verified comparator count or mean from both endpoints preserves any comparison the archive can settle. A strictly positive lower endpoint establishes an advantage, and a strictly negative upper endpoint establishes a shortfall. An interval containing zero leaves a strict winner unresolved unless further labels settle it.",
+      "No selections or outcomes were supplied. Naming the IDs requires the initial predictions and successive releases. Scoring the comparisons requires archived comparator outcomes. The literature digests motivate sequential selection and formation-energy prediction, but the benefit of switching rules would require a matched comparison with an otherwise identical policy that keeps using the mean. Broader performance would require replays on other pools. The measured endpoint supports no hull-stability or synthesizability claim."
+    ],
+    "requested_changes": [],
+    "unresolved_questions": []
+  }
+}

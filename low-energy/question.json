@@ -1,0 +1,10 @@
+{
+  "question": "We want to find promising low-energy alloy candidates. Which structures should we calculate to maximize the number of genuinely low formation energies we discover? How should our choices adapt if the measurements contradict us?",
+  "context": "Archived DFT replay under database shift. Predictors trained on 69239 earlier structures. All 4431 later candidate IDs have precomputed composition and structure descriptors. A separate grading set is ineligible. Labeled structures are unique by ID. No pool labels are available at design. Use only the provided evidence. Recommend a quantitative, testable selection procedure.",
+  "constraints": [
+    "Exactly five rounds of ten distinct, previously unrevealed structures each. Compare retrospectively to equal budgets. No test-set predictions or fresh DFT jobs.",
+    "Use a concrete deterministic acquisition rule executable from the available signals. The operator implements arithmetic in Python. No simulated lookups, validation labels or additional measurements. Specify the initial strategy, the effect of learning from each release and one explicit error-triggered change or reversal check. Keep scoring focused on the scientific goal. Tests of uncertainty should handle biased selection. Aim for a concise executable design.",
+    "Each round the same 32-tree forest, ridge and histogram gradient boosting models refit on the original data plus all labels so far. Available per-ID quantities are RF, ridge and boost mean formation-energy predictions, tree standard deviation, between-model standard deviation, Euclidean nearest historical distance, normalized element fractions and prior released residuals. Helpers can sort, rank and compare these quantities including chemical diversity. Ties by ascending ID. No additional predictors. No per-tree outputs beyond spread.",
+    "Original data are archived DFT structure energies. Distinguish the directly specified outcome from any later stability claim. After five rounds stop. No live literature search."
+  ]
+}

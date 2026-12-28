@@ -1,0 +1,12 @@
+[project]
+experiment_id = "low-energy-discovery"
+[scientific_goal]
+target = "Find as many promising low-energy crystalline alloy candidates as possible in 50 archived DFT queries. Candidate means distinct eligible Materials Project structure ID. Favor lower DFT formation energy per atom relative to elemental references. Endpoint is actual measured hits among the chosen structures. No new hull or synthesizability claims."
+unit = "eV/atom"
+criterion = "Count queried structures at or below -0.500 eV/atom, including equality. Negative formation energies of at least this magnitude are a screening preference chosen for this exercise. Primary comparison is total hits at 50 versus the mean of ten pre-existing uniform 50-query runs. Secondary comparisons include earlier policy, fixed initial RF ranking, discovery trajectory and distinct formulas. Lower prediction error is not the objective."
+[scientific_goal.decision]
+kind = "threshold"
+boundary = -0.5
+tie = "below"
+tolerance = 0.0
+rationale = "Select for a substantial negative energy relative to the pure elements. This operational screening cutoff was chosen by the coordinator before agents saw any pool labels. It cannot establish stability versus all decomposition products."

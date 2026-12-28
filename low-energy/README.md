@@ -1,0 +1,7 @@
+# A discovery objective for v3
+
+The researcher wants promising low-energy candidates. Our [goal](research-factory.toml) defines a hit before intake as a structure with archived DFT formation energy per atom at or below −0.500 eV relative to elemental references. This user-inspired operating point tests discovery utility. It cannot establish thermodynamic stability against competing phases. Existing outcomes are replayed sequentially in five equal batches. No new DFT calculations or synthesis.
+
+We provided the same descriptors and acquisition budget, the original three forecasting models, two older source summaries and a new [question](question.json). V3 received no previous scores, acquisition lists or archive labels from the eligible cohort during design. It supplied the algorithm implemented in [acquire.py](acquire.py). The coordinator translated the approved algorithm into Python before any release. Each ten-structure lock precedes its outcomes. The starting predictions are identical to the original run. The switch and frozen comparator IDs are specified in [the manifest](frozen.json). Prediction units are eV/atom. ID order breaks ties.
+
+The input tables were already available to the parent grader. This is a controlled information replay. Evidence isolation applies to the v3 roles and to the acquisition function. The evaluator can inspect archive files. The study tests performance under one split and one threshold.

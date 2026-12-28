@@ -1,0 +1,48 @@
+{
+  "mode": "corpus",
+  "queries": [
+    "Prior ideas on choosing new materials sequentially using existing materials measurements"
+  ],
+  "sources": [
+    {
+      "title": "Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design",
+      "url": "https://doi.org/10.1038/s41524-019-0153-8",
+      "sha256": "1ca0c39a6d72f3dc529101cddb4c1c5c5ef94cf40696dcaa12a9e56016e5fea0",
+      "decision": "supplied",
+      "cited_as": [
+        "L1"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ]
+    },
+    {
+      "title": "Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations",
+      "url": "https://doi.org/10.1103/PhysRevB.96.024104",
+      "sha256": "ff2e7370ed7356deaed0ce48b077e7a845f92ce6b6596f18ce0bb234d2d6b912",
+      "decision": "supplied",
+      "cited_as": [
+        "L2"
+      ],
+      "sent_to": [
+        "literature_researcher",
+        "experimental_designer",
+        "plan_reviewer"
+      ]
+    }
+  ],
+  "reported_citations": [
+    {
+      "id": "L1",
+      "title": "Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design",
+      "url": "https://doi.org/10.1038/s41524-019-0153-8"
+    },
+    {
+      "id": "L2",
+      "title": "Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations",
+      "url": "https://doi.org/10.1103/PhysRevB.96.024104"
+    }
+  ]
+}
