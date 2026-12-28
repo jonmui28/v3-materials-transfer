@@ -1,0 +1,139 @@
+{
+  "batch": 4,
+  "outcomes": [
+    {
+      "id": "mp-1071737",
+      "formula": "YZnGa",
+      "prediction": {
+        "rf": -0.48415963261501743,
+        "ridge": -0.717112045118296,
+        "boost": -0.5716657105489908
+      },
+      "score": -0.7020666780502474,
+      "predicted_hit": true,
+      "measured": -0.586434846388889,
+      "hit": true
+    },
+    {
+      "id": "mp-1094898",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4697147918623244,
+        "ridge": -0.6982348537895248,
+        "boost": -0.6017643183511169
+      },
+      "score": -0.700992203290468,
+      "predicted_hit": true,
+      "measured": -0.336706737500001,
+      "hit": false
+    },
+    {
+      "id": "mp-1078813",
+      "formula": "YZnPd",
+      "prediction": {
+        "rf": -0.6860798536494721,
+        "ridge": -0.44351827790919574,
+        "boost": -0.6107923694252626
+      },
+      "score": -0.6912177156174563,
+      "predicted_hit": true,
+      "measured": -0.7501890644444447,
+      "hit": true
+    },
+    {
+      "id": "mp-1186962",
+      "formula": "Sc2ZnPd",
+      "prediction": {
+        "rf": -0.6965817558286829,
+        "ridge": -0.4983404687664732,
+        "boost": -0.5441294170201375
+      },
+      "score": -0.6907714291612438,
+      "predicted_hit": true,
+      "measured": -0.6345709899999994,
+      "hit": true
+    },
+    {
+      "id": "mp-1094260",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4442449828466995,
+        "ridge": -0.6928268648576273,
+        "boost": -0.6017643183511169
+      },
+      "score": -0.6906996039746272,
+      "predicted_hit": true,
+      "measured": -0.3978208025000009,
+      "hit": false
+    },
+    {
+      "id": "mp-1227571",
+      "formula": "Ca4GaSn3",
+      "prediction": {
+        "rf": -0.5701670586253393,
+        "ridge": -0.6001310854682536,
+        "boost": -0.5649101785883848
+      },
+      "score": -0.6894903228501384,
+      "predicted_hit": true,
+      "measured": -0.6189765990625,
+      "hit": true
+    },
+    {
+      "id": "mp-1094874",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4694481124984854,
+        "ridge": -0.667153528820815,
+        "boost": -0.5917605939037113
+      },
+      "score": -0.6872082936971499,
+      "predicted_hit": true,
+      "measured": -0.2591873325000007,
+      "hit": false
+    },
+    {
+      "id": "mp-1207436",
+      "formula": "Zr9Pd11",
+      "prediction": {
+        "rf": -0.6831815037614086,
+        "ridge": -0.4500393888442591,
+        "boost": -0.5938544845330023
+      },
+      "score": -0.6867793410023694,
+      "predicted_hit": true,
+      "measured": -0.6446056824999999,
+      "hit": true
+    },
+    {
+      "id": "mp-1071720",
+      "formula": "ScZnPd",
+      "prediction": {
+        "rf": -0.6578279374023609,
+        "ridge": -0.40593213621127755,
+        "boost": -0.6339980437663595
+      },
+      "score": -0.6770069210828119,
+      "predicted_hit": true,
+      "measured": -0.7225227683333332,
+      "hit": true
+    },
+    {
+      "id": "mp-1187836",
+      "formula": "YCdRh2",
+      "prediction": {
+        "rf": -0.6567727925260417,
+        "ridge": -0.4971697253832097,
+        "boost": -0.5287780777440637
+      },
+      "score": -0.6719944138405843,
+      "predicted_hit": true,
+      "measured": -0.5402425091666672,
+      "hit": true
+    }
+  ],
+  "hits": 7,
+  "predicted": 10,
+  "false_positives": 3,
+  "next_rule": "mean"
+}
