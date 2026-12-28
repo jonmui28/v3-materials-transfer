@@ -1,0 +1,9 @@
+{
+  "factory_baseline": "598347147638c3d5b2a2b57c98417d651abf7ee6",
+  "pool": "902c5ec166a4ffc9e85c5c2c3229bd6e142b222c3aca208fdd0f83fa051cc64d",
+  "packages": {
+    "python": "3.11.18",
+    "sklearn": "1.9.1",
+    "numpy": "2.4.6"
+  }
+}

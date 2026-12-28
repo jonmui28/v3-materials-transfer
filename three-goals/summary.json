@@ -1,0 +1,371 @@
+{
+  "results": {
+    "screen-frozen": {
+      "mae": 0.3651448225406358,
+      "minimum": -0.9431980004166656,
+      "hits": 44,
+      "best": "mp-1078242",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 20,
+          "hits": 20,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 30,
+          "hits": 28,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 40,
+          "hits": 35,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 50,
+          "hits": 44,
+          "minimum": -0.9431980004166656
+        }
+      ]
+    },
+    "screen": {
+      "mae": 0.3626232447070442,
+      "minimum": -0.9431980004166656,
+      "hits": 44,
+      "best": "mp-1078242",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 20,
+          "hits": 20,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 30,
+          "hits": 28,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 40,
+          "hits": 35,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 50,
+          "hits": 44,
+          "minimum": -0.9431980004166656
+        }
+      ]
+    },
+    "screen-refit": {
+      "mae": 0.3626232447070442,
+      "minimum": -0.9431980004166656,
+      "hits": 44,
+      "best": "mp-1078242",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 20,
+          "hits": 20,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 30,
+          "hits": 28,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 40,
+          "hits": 35,
+          "minimum": -0.9431980004166656
+        },
+        {
+          "labels": 50,
+          "hits": 44,
+          "minimum": -0.9431980004166656
+        }
+      ]
+    },
+    "minimum-frozen": {
+      "mae": 0.2999615432937383,
+      "minimum": -0.9530694349999996,
+      "hits": 40,
+      "best": "mp-1186951",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 20,
+          "hits": 17,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 30,
+          "hits": 23,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 40,
+          "hits": 31,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 50,
+          "hits": 40,
+          "minimum": -0.9530694349999996
+        }
+      ]
+    },
+    "minimum": {
+      "mae": 0.3574737348834612,
+      "minimum": -0.9530694349999996,
+      "hits": 48,
+      "best": "mp-1186951",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 20,
+          "hits": 19,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 30,
+          "hits": 28,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 40,
+          "hits": 38,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 50,
+          "hits": 48,
+          "minimum": -0.9530694349999996
+        }
+      ]
+    },
+    "minimum-refit": {
+      "mae": 0.35563058369858236,
+      "minimum": -0.9530694349999996,
+      "hits": 49,
+      "best": "mp-1186951",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 10,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 20,
+          "hits": 19,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 30,
+          "hits": 29,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 40,
+          "hits": 39,
+          "minimum": -0.9530694349999996
+        },
+        {
+          "labels": 50,
+          "hits": 49,
+          "minimum": -0.9530694349999996
+        }
+      ]
+    },
+    "accuracy-frozen": {
+      "mae": 0.13644237619609872,
+      "minimum": -0.2386687519999995,
+      "hits": 0,
+      "best": "mp-1228777",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 20,
+          "hits": 0,
+          "minimum": -0.0909513591666666
+        },
+        {
+          "labels": 30,
+          "hits": 0,
+          "minimum": -0.2386687519999995
+        },
+        {
+          "labels": 40,
+          "hits": 0,
+          "minimum": -0.2386687519999995
+        },
+        {
+          "labels": 50,
+          "hits": 0,
+          "minimum": -0.2386687519999995
+        }
+      ]
+    },
+    "accuracy": {
+      "mae": 0.12988492607119254,
+      "minimum": 0.0949402025000001,
+      "hits": 0,
+      "best": "mp-1094232",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 20,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 30,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 40,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 50,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        }
+      ]
+    },
+    "accuracy-refit": {
+      "mae": 0.1420801071537491,
+      "minimum": 0.0949402025000001,
+      "hits": 0,
+      "best": "mp-1094232",
+      "progress": [
+        {
+          "labels": 10,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 20,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 30,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 40,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        },
+        {
+          "labels": 50,
+          "hits": 0,
+          "minimum": 0.0949402025000001
+        }
+      ]
+    }
+  },
+  "benchmarks": {
+    "screen": {
+      "metric": "hits",
+      "winners": [
+        "minimum"
+      ],
+      "own_rank": 2,
+      "improvement_over_frozen": 0,
+      "improvement_over_refit_only": 0,
+      "shared_with_frozen": 46,
+      "shared_with_refit": 50,
+      "random": {
+        "n": 10,
+        "mean": 1.8,
+        "median": 2.0,
+        "sd": 1.3165611772087666,
+        "minimum": 0,
+        "maximum": 4,
+        "wins": 10,
+        "ties": 0
+      }
+    },
+    "minimum": {
+      "metric": "minimum",
+      "winners": [
+        "minimum"
+      ],
+      "own_rank": 1,
+      "improvement_over_frozen": -0.0,
+      "improvement_over_refit_only": -0.0,
+      "shared_with_frozen": 39,
+      "shared_with_refit": 43,
+      "random": {
+        "n": 1000,
+        "mean": -0.6698525477732514,
+        "median": -0.6533019769827586,
+        "sd": 0.13960061584267291,
+        "minimum": -0.9530694349999996,
+        "maximum": -0.2885118695454542,
+        "wins": 990,
+        "ties": 10
+      }
+    },
+    "accuracy": {
+      "metric": "mae",
+      "winners": [
+        "accuracy"
+      ],
+      "own_rank": 1,
+      "improvement_over_frozen": 0.006557450124906189,
+      "improvement_over_refit_only": 0.012195181082556572,
+      "shared_with_frozen": 13,
+      "shared_with_refit": 14,
+      "random": {
+        "n": 100,
+        "mean": 0.2531299958947095,
+        "median": 0.24466056007437512,
+        "sd": 0.03301253538997239,
+        "minimum": 0.1812790879380487,
+        "maximum": 0.3383173596865486,
+        "wins": 100,
+        "ties": 0
+      }
+    }
+  },
+  "overlap": {
+    "screen-minimum": 34,
+    "screen-accuracy": 0,
+    "minimum-accuracy": 0
+  }
+}

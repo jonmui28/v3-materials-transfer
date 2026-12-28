@@ -1,0 +1,1066 @@
+{
+  "trace": {
+    "historical": true,
+    "role_id": "results_analyst",
+    "status": "valid",
+    "id": "results_analyst",
+    "version": 7,
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "input_schema": "research-analysis-input.v2",
+    "output_schema": "research-analysis.v2",
+    "role_sha256": "398140f76613768d1aeff4f50012479a2dc721d806c153842a6052d63fd6f5a6",
+    "web_search": "disabled",
+    "input_sha256": "5f3b500df1944c482a7617a5998a4d73eba0c21cb712a6c77faa35efe9cbb67c",
+    "exit_code": 0
+  },
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "Did each goal cause v3 to prioritize structures that actually helped that specific objective? Was changing methods worthwhile when the evidence contradicted assumptions?",
+      "remaining_measurements": 0,
+      "actions": [],
+      "evidence": [
+        {
+          "id": "M",
+          "kind": "comparison",
+          "details": {
+            "results": {
+              "screen-frozen": {
+                "mae": 0.3651448225406358,
+                "minimum": -0.9431980004166656,
+                "hits": 44,
+                "best": "mp-1078242",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 20,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 28,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 35,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 44,
+                    "minimum": -0.9431980004166656
+                  }
+                ]
+              },
+              "screen": {
+                "mae": 0.3626232447070442,
+                "minimum": -0.9431980004166656,
+                "hits": 44,
+                "best": "mp-1078242",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 20,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 28,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 35,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 44,
+                    "minimum": -0.9431980004166656
+                  }
+                ]
+              },
+              "screen-refit": {
+                "mae": 0.3626232447070442,
+                "minimum": -0.9431980004166656,
+                "hits": 44,
+                "best": "mp-1078242",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 20,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 28,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 35,
+                    "minimum": -0.9431980004166656
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 44,
+                    "minimum": -0.9431980004166656
+                  }
+                ]
+              },
+              "minimum-frozen": {
+                "mae": 0.2999615432937383,
+                "minimum": -0.9530694349999996,
+                "hits": 40,
+                "best": "mp-1186951",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 17,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 23,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 31,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 40,
+                    "minimum": -0.9530694349999996
+                  }
+                ]
+              },
+              "minimum": {
+                "mae": 0.3574737348834612,
+                "minimum": -0.9530694349999996,
+                "hits": 48,
+                "best": "mp-1186951",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 19,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 28,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 38,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 48,
+                    "minimum": -0.9530694349999996
+                  }
+                ]
+              },
+              "minimum-refit": {
+                "mae": 0.35563058369858236,
+                "minimum": -0.9530694349999996,
+                "hits": 49,
+                "best": "mp-1186951",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 10,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 19,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 29,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 39,
+                    "minimum": -0.9530694349999996
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 49,
+                    "minimum": -0.9530694349999996
+                  }
+                ]
+              },
+              "accuracy-frozen": {
+                "mae": 0.13644237619609872,
+                "minimum": -0.2386687519999995,
+                "hits": 0,
+                "best": "mp-1228777",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 0,
+                    "minimum": -0.0909513591666666
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 0,
+                    "minimum": -0.2386687519999995
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 0,
+                    "minimum": -0.2386687519999995
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 0,
+                    "minimum": -0.2386687519999995
+                  }
+                ]
+              },
+              "accuracy": {
+                "mae": 0.12988492607119254,
+                "minimum": 0.0949402025000001,
+                "hits": 0,
+                "best": "mp-1094232",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  }
+                ]
+              },
+              "accuracy-refit": {
+                "mae": 0.1420801071537491,
+                "minimum": 0.0949402025000001,
+                "hits": 0,
+                "best": "mp-1094232",
+                "progress": [
+                  {
+                    "labels": 10,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 20,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 30,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 40,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  },
+                  {
+                    "labels": 50,
+                    "hits": 0,
+                    "minimum": 0.0949402025000001
+                  }
+                ]
+              }
+            },
+            "benchmarks": {
+              "screen": {
+                "metric": "hits",
+                "winners": [
+                  "minimum"
+                ],
+                "own_rank": 2,
+                "improvement_over_frozen": 0,
+                "improvement_over_refit_only": 0,
+                "shared_with_frozen": 46,
+                "shared_with_refit": 50,
+                "random": {
+                  "n": 10,
+                  "mean": 1.8,
+                  "median": 2.0,
+                  "sd": 1.3165611772087666,
+                  "minimum": 0,
+                  "maximum": 4,
+                  "wins": 10,
+                  "ties": 0
+                }
+              },
+              "minimum": {
+                "metric": "minimum",
+                "winners": [
+                  "minimum"
+                ],
+                "own_rank": 1,
+                "improvement_over_frozen": -0.0,
+                "improvement_over_refit_only": -0.0,
+                "shared_with_frozen": 39,
+                "shared_with_refit": 43,
+                "random": {
+                  "n": 1000,
+                  "mean": -0.6698525477732514,
+                  "median": -0.6533019769827586,
+                  "sd": 0.13960061584267291,
+                  "minimum": -0.9530694349999996,
+                  "maximum": -0.2885118695454542,
+                  "wins": 990,
+                  "ties": 10
+                }
+              },
+              "accuracy": {
+                "metric": "mae",
+                "winners": [
+                  "accuracy"
+                ],
+                "own_rank": 1,
+                "improvement_over_frozen": 0.006557450124906189,
+                "improvement_over_refit_only": 0.012195181082556572,
+                "shared_with_frozen": 13,
+                "shared_with_refit": 14,
+                "random": {
+                  "n": 100,
+                  "mean": 0.2531299958947095,
+                  "median": 0.24466056007437512,
+                  "sd": 0.03301253538997239,
+                  "minimum": 0.1812790879380487,
+                  "maximum": 0.3383173596865486,
+                  "wins": 100,
+                  "ties": 0
+                }
+              }
+            },
+            "overlap": {
+              "screen-minimum": 34,
+              "screen-accuracy": 0,
+              "minimum-accuracy": 0
+            }
+          }
+        },
+        {
+          "id": "P",
+          "kind": "initial",
+          "details": {
+            "contract": {
+              "parent": "3173662d9e1055a0ddb9668416654fc22636f612",
+              "plans": {
+                "screen": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf",
+                "minimum": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af",
+                "accuracy": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              "initial_forecast": "910f8c96fea57417855d6402ca2de8e72eceed795f18d41e03e027c192a786c8",
+              "goal_files": {
+                "screen": "db0556e3a32e9ffdad500a6733c4cf5bd521123c3dce7ca58976cc42a998c1aa",
+                "minimum": "0c47b4f1db87f2f4e922e5afd5c687252907140ed4bfb5c1084db4b5d17f64c3",
+                "accuracy": "a38c2f4178ad964dd0655d00e2d6b0b9cb69c24e0fccc92c6ca02e5227c3d696"
+              },
+              "implementation": "e1d9964cd57fd9b55f54e47a0adf7510497993cc2597ce36cb17a2f2d760a918",
+              "model": "ce716a647d7eedf1c77a02008cbff814da14a10ff189967f4d00e99a9e871ee8",
+              "primary": "Declare each goal separately and cross-score every 50-query list on hits at or below -0.5, minimum measured energy, and held-out MAE with same RF. Lower favors minimum and MAE. Higher favors hits. Ties count as such. Report exact overlap, goal rankings, evidence-triggered switches, paired frozen differences and a refit-only diagnostic.",
+              "controls": "Save the full initial order for each goal; separately refit with the first method only. Uniform seeded numpy default_rng(s).permutation over the prepared ID order. Matched 50-label controls. Screen designated seed 0 and all ten earlier random controls 101 to 110, minimum seeds 0 to 999; accuracy seeds 0 to 99. Grade retrospectively under the same split, with no outcomes returned to the other arms. Reuse identical trajectories by ordered prefix. Additional cross scoring and ablations are exploratory.",
+              "tie": "ascending ID. A score change that leaves rankings unchanged does not demonstrate adaptation.",
+              "queries": 50,
+              "batch_size": 10
+            },
+            "screening": "Use the count of distinct structures with archived DFT formation energy <= -0.5 eV/atom among 50. Higher is better. This is relative to elemental phases.",
+            "minimum": "Minimize the single lowest acquired formation energy. No screening rule applies.",
+            "accuracy": "Minimize final unweighted mean absolute prediction error on the common grading cohort in eV/atom. One fixed forest estimator across all lists, refitted including the fifty chosen labels.",
+            "precautions": "This is an archival simulation. One 4431-structure pool, one trajectory per adaptive design. Same 69239 initial examples and same menu. No future results visible in design, all models refit using the released history. Diagnostic IDs are structures and can share a formula. The 1108-member holdout and predictions from a previous project were known to the operator. Agent design packets excluded earlier outcomes. Comparator budgets are retrospective simulations. Uniform control seeds overlap across endpoints."
+          }
+        },
+        {
+          "id": "screen",
+          "kind": "diagnostic",
+          "details": {
+            "goal": {
+              "selection": {
+                "metric": "Number of hits",
+                "direction": "maximize",
+                "population": "Queried structures from the 4431-member candidate pool.",
+                "budget": 50
+              },
+              "target": "Find the most low-energy candidate structures with 50 queries.",
+              "unit": "eV/atom",
+              "criterion": "Acquired structure IDs with formation energy at or below -0.500 eV/atom. Equality qualifies. Maximize their count among 50 distinct queries.",
+              "lower": null,
+              "upper": null,
+              "decision": {
+                "rationale": "Coordinator-defined screening cutoff relative to pure elements.",
+                "tolerance": 0.0,
+                "min_conditions": null,
+                "kind": "threshold",
+                "boundary": -0.5,
+                "tie": "below"
+              }
+            },
+            "policy": {
+              "goal_link": "Start with lowest_mean because ranking by the average of three low-energy forecasts favors candidates predicted to meet the screening cutoff while limiting the influence of any one model. Maximize the count of queried IDs with measured formation energy at or below -0.500 eV/atom relative to the pure elements. Equality qualifies with zero tolerance. The supplied data establish no winning policy.",
+              "alternative_goal": "If the objective were to find a single exceptionally low-energy structure, negative_tail could rank a candidate with a higher mean but greater model disagreement ahead of one with a lower mean. The supplied objective gives every qualifying ID equal credit, regardless of how far below the cutoff it falls.",
+              "first_method": "lowest_mean",
+              "frozen_method": "lowest_mean",
+              "freeze_procedure": "Before any candidate outcome is released, fit the forest, ridge and boosting models on the 69,239 historical rows using the same 90 supplied descriptors. Rank all 4,431 eligible candidates by ascending arithmetic mean of their three predictions, breaking ties by ascending structure ID. Save the full order and lock the first 50 IDs and their batch assignments. Allow distinct polymorphs of the same formula. Exclude the 1,108 holdout structures from every selection. For each adaptive batch, take the first ten unqueried IDs under the active ranking with the same tie rule. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.",
+              "comparison": "After 50 adaptive queries, use the same supplied replay labels to count hits separately for the adaptive, frozen and random lists. Each list costs 50 queries under identical eligibility and cutoff rules. Count each ID once per list. Report adaptive hits minus frozen hits and adaptive hits minus random hits. The frozen comparison measures the combined effect of refitting and switching. A zero-hit batch alone establishes no policy advantage.",
+              "assumption": "The lowest three-model averages will continue to identify at least one qualifying structure per batch as the eligible pool shrinks.",
+              "evidence": "hits",
+              "operator": "le",
+              "threshold": 0.0,
+              "alternate_method": "lowest_rf",
+              "reversal_reason": "After each release, calculate hits as the number of the newest ten measured formation energies at or below -0.500 eV/atom, in structures per batch. Zero is the lowest attainable count and means every query in that batch missed the target. When hits ≤ 0, rank the next batch by ascending forest prediction alone. This gives candidates with low forest forecasts a chance to rise if higher ridge or boosting forecasts pushed them down the average ranking. When the test is false, use lowest_mean for the next batch, including after a forest-only batch. Reassess after every release while budget remains. The trigger governs acquisition only."
+            },
+            "history": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": 10,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 10,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": 8,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": 7,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              }
+            ],
+            "ablation": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": 10,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 10,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": 8,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": 7,
+                "triggered": false,
+                "method": "lowest_mean",
+                "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+              }
+            ],
+            "initial_metrics": {
+              "mae": 0.3651448225406358,
+              "minimum": -0.9431980004166656,
+              "hits": 44,
+              "best": "mp-1078242",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 10,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 20,
+                  "hits": 20,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 30,
+                  "hits": 28,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 40,
+                  "hits": 35,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 50,
+                  "hits": 44,
+                  "minimum": -0.9431980004166656
+                }
+              ]
+            },
+            "retrained_metrics": {
+              "mae": 0.3626232447070442,
+              "minimum": -0.9431980004166656,
+              "hits": 44,
+              "best": "mp-1078242",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 10,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 20,
+                  "hits": 20,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 30,
+                  "hits": 28,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 40,
+                  "hits": 35,
+                  "minimum": -0.9431980004166656
+                },
+                {
+                  "labels": 50,
+                  "hits": 44,
+                  "minimum": -0.9431980004166656
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "minimum",
+          "kind": "diagnostic",
+          "details": {
+            "goal": {
+              "selection": {
+                "metric": "Minimum observed energy",
+                "direction": "minimize",
+                "population": "Queried structures from the 4431-member candidate pool.",
+                "budget": 50
+              },
+              "target": "Find the single lowest formation energy you can in 50 queries.",
+              "unit": "eV/atom",
+              "criterion": "Lowest single archived DFT formation energy per atom discovered among the 50 queried IDs. No threshold.",
+              "lower": null,
+              "upper": null,
+              "decision": null
+            },
+            "policy": {
+              "goal_link": "Start with lowest_rf to pursue the most negative individual forest forecast. A single exceptional structure determines the result, so requiring agreement up front could discard the winner. Switch to consensus if the forest systematically predicts overly favorable energies in the latest batch.",
+              "alternative_goal": "If the goal were to minimize the average energy of all 50 queries, I would rank consensus first because one model's overly favorable forecast could lead to a costly selection that counts toward the average.",
+              "first_method": "lowest_rf",
+              "frozen_method": "lowest_rf",
+              "freeze_procedure": "Before any release, fit on the 69,239 historical rows and rank all 4,431 eligible structures by ascending forest forecast, breaking ties by ascending structure ID. Save the first 50 IDs in order as five batches of ten and lock the list and scores. Exclude the 1,108 holdout structures and allow distinct polymorphs of the same formula.",
+              "comparison": "For each adaptive batch, rank the remaining eligible IDs by the active method and break ties by ascending structure ID. Lock forest predictions and acquisition scores before release. After each release, refit all three models on the historical rows plus all released outcomes using the same 90 descriptors. Keep one fixed forest for holdout scoring. After budget exhaustion, compare the adaptive minimum with the frozen minimum and random minima in eV/atom. Reserve later score reveals for grading and the three unrelated metrics for retrospective inspection.",
+              "assumption": "The forest's lowest forecasts are sufficiently accurate on selected structures that systematic overprediction of energy gains will rarely divert a full batch.",
+              "evidence": "bias",
+              "operator": "gt",
+              "threshold": 0.1,
+              "alternate_method": "consensus",
+              "reversal_reason": "After each release, calculate bias as the mean of archived DFT energy minus locked forest prediction over the newest ten IDs, in eV/atom. A bias above 0.10 eV/atom means the batch averaged more than 0.10 eV/atom less favorable than forecast, enough to erase a predicted advantage of that size. This is a proposed tolerance for switching. When true, use consensus for the next batch, minimizing the least favorable of the three forecasts so an optimistic forest alone cannot elevate a candidate. When false, use lowest_rf. Reassess after every release. The cutoff governs acquisition only. The observed minimum determines the winner among queried IDs and leaves the full-pool minimum unresolved."
+            },
+            "history": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": -0.06715858034111219,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 0.21937068041816726,
+                "triggered": true,
+                "method": "consensus",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": -0.021731326404093892,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": -0.009594188775119195,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              }
+            ],
+            "ablation": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": -0.06715858034111219,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 0.21937068041816726,
+                "triggered": true,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": -0.00531786718484295,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": 0.0005261414777059436,
+                "triggered": false,
+                "method": "lowest_rf",
+                "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+              }
+            ],
+            "initial_metrics": {
+              "mae": 0.2999615432937383,
+              "minimum": -0.9530694349999996,
+              "hits": 40,
+              "best": "mp-1186951",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 10,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 20,
+                  "hits": 17,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 30,
+                  "hits": 23,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 40,
+                  "hits": 31,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 50,
+                  "hits": 40,
+                  "minimum": -0.9530694349999996
+                }
+              ]
+            },
+            "retrained_metrics": {
+              "mae": 0.35563058369858236,
+              "minimum": -0.9530694349999996,
+              "hits": 49,
+              "best": "mp-1186951",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 10,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 20,
+                  "hits": 19,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 30,
+                  "hits": 29,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 40,
+                  "hits": 39,
+                  "minimum": -0.9530694349999996
+                },
+                {
+                  "labels": 50,
+                  "hits": 49,
+                  "minimum": -0.9530694349999996
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "accuracy",
+          "kind": "diagnostic",
+          "details": {
+            "goal": {
+              "selection": {
+                "metric": "Holdout MAE",
+                "direction": "minimize",
+                "population": "Fixed withheld set of 1108 new structures.",
+                "budget": 50
+              },
+              "target": "Predict formation energy accurately across the full unseen cohort after 50 queries.",
+              "unit": "eV/atom",
+              "criterion": "Unweighted mean absolute error in formation energy on the separate 1,108 later held-out structures after the fixed forest is refit. No cutoff.",
+              "lower": null,
+              "upper": null,
+              "decision": null
+            },
+            "policy": {
+              "goal_link": "Start with spread and freeze its initial order because variation among trees in the scoring forest can guide sampling across the full energy range. Whether it identifies errors that matter for the unseen cohort is an empirical question. novel_spread adds coverage of structures far from historical examples while retaining forest variation. distance alone ignores forest predictions, and cross measures disagreement between models even when the scoring forest may be accurate. lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme all favor low predicted energies, while every holdout structure carries equal weight.",
+              "alternative_goal": "For finding the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because they explicitly prioritize low forecasts. negative_tail also rewards disagreement that lowers its acquisition score.",
+              "first_method": "spread",
+              "frozen_method": "spread",
+              "freeze_procedure": "Before releasing any candidate label, fit the forest, ridge and boosting models on the 69,239 historical structures using the same 90 structural and chemical descriptors. Rank all 4,431 eligible candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Allow formula polymorphs and exclude all 1,108 holdout structures. Save and lock the first 50 IDs in order as five consecutive batches of ten. Use this order throughout the frozen replay.",
+              "comparison": "For each adaptive batch, rank remaining eligible IDs by the active rule, break ties by ascending structure ID and select ten. Lock forest means and acquisition scores before each release. After each release, refit all models on historical rows plus all outcomes released in that run. Report adaptive Holdout MAE minus each of reranked spread MAE, frozen spread MAE and mean random MAE. Negative differences favor adaptation. An adaptive MAE equal to or greater than reranked spread MAE disconfirms the proposed improvement on this holdout. Report the lowest MAE among completed policies actually replayed, with equal minima reported as ties. Naming a winner across all nine methods requires matched completed replays of all nine. The supplied evidence contains no final scores.",
+              "assumption": "Selecting by tree variation alone adequately covers regions where the forest makes substantial errors. Trees can agree in sparsely represented regions. Errors among the selected ten can challenge the sampling strategy but cannot measure missed errors elsewhere.",
+              "evidence": "large_errors",
+              "operator": "ge",
+              "threshold": 1.0,
+              "alternate_method": "novel_spread",
+              "reversal_reason": "After each release, count the structures in the newest ten whose measured formation energy differs from the locked pre-release forest mean by more than 0.25 eV/atom in absolute value. The signal ranges from 0 to 10 structures. One such miss contributes more than 0.025 eV/atom to that batch’s MAE even if the other nine predictions are exact. Use this as a prompt to test broader coverage because a large miss can occur even when spread correctly flags a difficult structure. If the count is at least one, use novel_spread for the next batch, ranking by the largest average of the percentile ranks of standardized distance to the nearest historical point and within-forest standard deviation. Otherwise use spread, including after a switch. Reassess after every release while budget remains. Only the final comparison with reranked spread tests the improvement claim."
+            },
+            "history": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": 8,
+                "triggered": true,
+                "method": "novel_spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 9,
+                "triggered": true,
+                "method": "novel_spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": 10,
+                "triggered": true,
+                "method": "novel_spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": 6,
+                "triggered": true,
+                "method": "novel_spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              }
+            ],
+            "ablation": [
+              {
+                "measured": 0,
+                "remaining": 50,
+                "signal": null,
+                "triggered": false,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 10,
+                "remaining": 40,
+                "signal": 8,
+                "triggered": true,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 20,
+                "remaining": 30,
+                "signal": 9,
+                "triggered": true,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 30,
+                "remaining": 20,
+                "signal": 10,
+                "triggered": true,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              },
+              {
+                "measured": 40,
+                "remaining": 10,
+                "signal": 10,
+                "triggered": true,
+                "method": "spread",
+                "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+              }
+            ],
+            "initial_metrics": {
+              "mae": 0.13644237619609872,
+              "minimum": -0.2386687519999995,
+              "hits": 0,
+              "best": "mp-1228777",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                },
+                {
+                  "labels": 20,
+                  "hits": 0,
+                  "minimum": -0.0909513591666666
+                },
+                {
+                  "labels": 30,
+                  "hits": 0,
+                  "minimum": -0.2386687519999995
+                },
+                {
+                  "labels": 40,
+                  "hits": 0,
+                  "minimum": -0.2386687519999995
+                },
+                {
+                  "labels": 50,
+                  "hits": 0,
+                  "minimum": -0.2386687519999995
+                }
+              ]
+            },
+            "retrained_metrics": {
+              "mae": 0.1420801071537491,
+              "minimum": 0.0949402025000001,
+              "hits": 0,
+              "best": "mp-1094232",
+              "progress": [
+                {
+                  "labels": 10,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                },
+                {
+                  "labels": 20,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                },
+                {
+                  "labels": 30,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                },
+                {
+                  "labels": 40,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                },
+                {
+                  "labels": 50,
+                  "hits": 0,
+                  "minimum": 0.0949402025000001
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "C",
+          "kind": "diagnostic",
+          "details": {
+            "pool": 4431,
+            "n_test": 1108,
+            "eligibility": "Same ordered cohort and released DFT energy by material ID; grading IDs disjoint. Locked descending scores, eligibility and ascending ID tie-breaks reproduced for six trajectories on five batches each. Trigger signals reproduced only from earlier packets. Primary answers scored independently from the published data.",
+            "known_minimum": -0.9530694349999996,
+            "eligible_hits": 188,
+            "control_totals": {
+              "screen": "101–110 and designated seed 0",
+              "minimum": "0–999",
+              "accuracy": "0–99"
+            },
+            "seed0_hits": 3,
+            "implementation": "Operator supplied a menu of nine scoring rules and calculated all numerical forecasts. Different questions receive the same input grid. First round reused. Candidate formation energies and the untouched cohort are visible to grading and coordinator only. Released batches are archived and simulation arms share outcomes only when their ID lists overlap. End-to-end policy ordering and diagnostic thresholds were chosen by the new v3 roles with no web. No unmodified v3 rerun. Older runs were available to the operator. This is not a claim of superiority over an earlier version."
+          }
+        }
+      ],
+      "context": {
+        "instructions": "Report four concise findings with IDs. Audit arithmetic. Compare the arms on all endpoints. State winners or ties, refits versus switches, which observation would overturn the interpretation, and any unexpected failure. Refit means the same initial method remains in force after every refit. Frozen uses the first ranking and refits the common forest only for endpoint scoring. Compare methods within a single experiment, avoid unsupported attribution. Use supplied evidence only, separate any suggested follow-up. At most 500 words. Budget closed. All MAE and minima are eV/atom."
+      }
+    },
+    "previous_analysis": null,
+    "previous_review": null
+  },
+  "answer": {
+    "evidence_sufficiency": "adequate",
+    "findings": [
+      {
+        "claim": "The three adaptive lists prioritized different structures on matched terms. Each started with 69,239 examples, the same 4,431 candidates and nine-rule menu, and acquired 50 labels in five batches. The same forest scored each list on 1,108 held-out structures. Screening and minimum shared 34 IDs. Accuracy shared zero with either. The audit reproduced batch rankings, tie-breaks and triggers from prior releases. Below, triples give adaptive, refit-only and frozen results, in that order. Refit-only retained the initial acquisition method. Frozen retained the initial ranking and refitted the forest for endpoint scoring. All minima and MAEs are in eV/atom.",
+        "claim_type": "observation",
+        "evidence_ids": [
+          "P",
+          "C",
+          "M"
+        ]
+      },
+      {
+        "claim": "Screening found 44/44/44 distinct hits at or below −0.500 eV/atom, with minima −0.943198 throughout and MAEs 0.362623/0.362623/0.365145. Its adaptive list beat designated seed 0 by 41 hits (44−3) and all ten seeds 101–110 (range 0–4). It placed second among adaptive arms behind minimum’s 48, despite targeting hits directly. Decision batches yielded 10, 10, 8 and 7 hits, so the zero-hit switch never fired. Adaptive shared 50 IDs with refit-only and 46 with frozen. Reranking changed selections with zero gain in hits.",
+        "claim_type": "observation",
+        "evidence_ids": [
+          "screen",
+          "M",
+          "C",
+          "P"
+        ]
+      },
+      {
+        "claim": "Minimum reached the verified pool minimum, −0.953069 eV/atom at mp-1186951, in the first ten queries of all three variants. It won among adaptive arms and beat 990 of 1,000 random minima, tying ten. After 20 labels, bias +0.219371 exceeded the +0.10 eV/atom trigger. One consensus batch preceded a return to forest ranking. Adaptive shared 43 IDs with refit-only and 39 with frozen. The switch yielded zero minimum improvement. Hits were 48/49/40 and MAEs 0.357474/0.355631/0.299962. Minimum refit-only led all reported lists with 49 hits.",
+        "claim_type": "observation",
+        "evidence_ids": [
+          "minimum",
+          "M",
+          "C"
+        ]
+      },
+      {
+        "claim": "Accuracy switching was worthwhile on this holdout. Counts of errors exceeding 0.25 eV/atom were 8, 9, 10 and 6, each triggering novel_spread for the next batch. MAEs were 0.129885/0.142080/0.136442. Adaptive achieved the lowest reported MAE, beating all 100 random controls. Adaptive minus refit-only, frozen and random mean was −0.012195, −0.006557 and −0.123245 eV/atom, respectively. Refitting spread alone raised MAE versus frozen by 0.005638. Adaptive shared 14 IDs with refit-only and 13 with frozen. Hits were 0/0/0 and minima +0.094940/+0.094940/−0.238669. The plan’s disconfirming observation would be adaptive MAE at least as high as refit-only MAE.",
+        "claim_type": "interpretation",
+        "evidence_ids": [
+          "accuracy",
+          "M",
+          "P"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "One trajectory per design leaves between-run uncertainty unestimated. Random seeds overlap across endpoints. The operator knew earlier holdout results. [P, C]",
+      "The accuracy plan requires matched replays of all nine methods for an overall winner. Coverage is partial. No unmodified-v3 comparison or analysis script was supplied for an independent error-handling audit. [accuracy, C]"
+    ],
+    "competing_explanations": [
+      "The accuracy gain could depend on which structures the switch selected in this pool. The replay does not isolate a general benefit of novelty scoring. [M, accuracy, P]"
+    ]
+  }
+}

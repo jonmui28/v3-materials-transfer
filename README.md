@@ -1,5 +1,7 @@
 # Which 50 alloys should we calculate next?
 
+**Goal transfer.** Three live v3 designs selected from identical inputs under three research objectives. Two led on their own metric. Only the accuracy arm benefited on its own metric from switching rules. [Read the matched comparison and failed screening test](three-goals/README.md).
+
 **Discovery objective.** Given a 50-structure budget, v3 selected 44 structures with formation energy at or below −0.500 eV/atom. Its earlier error-reduction policy selected zero. [Read the low-energy screening study and shortlist](low-energy/README.md).
 
 **Follow-up with the first 20 labels held fixed.** The final 30 tree-spread selections lowered MAE by an additional 12.3% versus ten uniform continuations. Most of the original lead preceded this switch. [Continuation results, limitations and per-material forecasts](continuations/README.md)

@@ -1,0 +1,14 @@
+{
+  "pool": 4431,
+  "n_test": 1108,
+  "eligibility": "Same ordered cohort and released DFT energy by material ID; grading IDs disjoint. Locked descending scores, eligibility and ascending ID tie-breaks reproduced for six trajectories on five batches each. Trigger signals reproduced only from earlier packets. Primary answers scored independently from the published data.",
+  "known_minimum": -0.9530694349999996,
+  "eligible_hits": 188,
+  "control_totals": {
+    "screen": "101\u2013110 and designated seed 0",
+    "minimum": "0\u2013999",
+    "accuracy": "0\u201399"
+  },
+  "seed0_hits": 3,
+  "implementation": "Operator supplied a menu of nine scoring rules and calculated all numerical forecasts. Different questions receive the same input grid. First round reused. Candidate formation energies and the untouched cohort are visible to grading and coordinator only. Released batches are archived and simulation arms share outcomes only when their ID lists overlap. End-to-end policy ordering and diagnostic thresholds were chosen by the new v3 roles with no web. No unmodified v3 rerun. Older runs were available to the operator. This is not a claim of superiority over an earlier version."
+}

@@ -1,0 +1,254 @@
+{
+  "screen": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": 10,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 10,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": 8,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": 7,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    }
+  ],
+  "minimum": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": -0.06715858034111219,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 0.21937068041816726,
+      "triggered": true,
+      "method": "consensus",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": -0.021731326404093892,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": -0.009594188775119195,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    }
+  ],
+  "accuracy": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": 8,
+      "triggered": true,
+      "method": "novel_spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 9,
+      "triggered": true,
+      "method": "novel_spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": 10,
+      "triggered": true,
+      "method": "novel_spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": 6,
+      "triggered": true,
+      "method": "novel_spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    }
+  ],
+  "screen-refit": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": 10,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 10,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": 8,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": 7,
+      "triggered": false,
+      "method": "lowest_mean",
+      "frozen_digest": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf"
+    }
+  ],
+  "minimum-refit": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": -0.06715858034111219,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 0.21937068041816726,
+      "triggered": true,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": -0.00531786718484295,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": 0.0005261414777059436,
+      "triggered": false,
+      "method": "lowest_rf",
+      "frozen_digest": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af"
+    }
+  ],
+  "accuracy-refit": [
+    {
+      "measured": 0,
+      "remaining": 50,
+      "signal": null,
+      "triggered": false,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 10,
+      "remaining": 40,
+      "signal": 8,
+      "triggered": true,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 20,
+      "remaining": 30,
+      "signal": 9,
+      "triggered": true,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 30,
+      "remaining": 20,
+      "signal": 10,
+      "triggered": true,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    },
+    {
+      "measured": 40,
+      "remaining": 10,
+      "signal": 10,
+      "triggered": true,
+      "method": "spread",
+      "frozen_digest": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+    }
+  ]
+}

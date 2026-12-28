@@ -1,0 +1,143 @@
+{
+  "screen": [
+    {
+      "batch": 1,
+      "method": "lowest_mean",
+      "signal": null,
+      "switch": false,
+      "hits": 10,
+      "best": -0.9431980004166656,
+      "overlap": 10
+    },
+    {
+      "batch": 2,
+      "method": "lowest_mean",
+      "signal": 10,
+      "switch": false,
+      "hits": 10,
+      "best": -0.8319622643750009,
+      "overlap": 10
+    },
+    {
+      "batch": 3,
+      "method": "lowest_mean",
+      "signal": 10,
+      "switch": false,
+      "hits": 8,
+      "best": -0.8235517869444445,
+      "overlap": 10
+    },
+    {
+      "batch": 4,
+      "method": "lowest_mean",
+      "signal": 8,
+      "switch": false,
+      "hits": 7,
+      "best": -0.7501890644444447,
+      "overlap": 10
+    },
+    {
+      "batch": 5,
+      "method": "lowest_mean",
+      "signal": 7,
+      "switch": false,
+      "hits": 9,
+      "best": -0.8370344759523799,
+      "overlap": 10
+    }
+  ],
+  "minimum": [
+    {
+      "batch": 1,
+      "method": "lowest_rf",
+      "signal": null,
+      "switch": false,
+      "hits": 10,
+      "best": -0.9530694349999996,
+      "overlap": 10
+    },
+    {
+      "batch": 2,
+      "method": "lowest_rf",
+      "signal": -0.06715858034111219,
+      "switch": false,
+      "hits": 9,
+      "best": -0.8975002505555558,
+      "overlap": 10
+    },
+    {
+      "batch": 3,
+      "method": "consensus",
+      "signal": 0.21937068041816726,
+      "switch": true,
+      "hits": 9,
+      "best": -0.8289366133333331,
+      "overlap": 4
+    },
+    {
+      "batch": 4,
+      "method": "lowest_rf",
+      "signal": -0.021731326404093892,
+      "switch": false,
+      "hits": 10,
+      "best": -0.8283660468965518,
+      "overlap": 3
+    },
+    {
+      "batch": 5,
+      "method": "lowest_rf",
+      "signal": -0.009594188775119195,
+      "switch": false,
+      "hits": 10,
+      "best": -0.8370344759523799,
+      "overlap": 4
+    }
+  ],
+  "accuracy": [
+    {
+      "batch": 1,
+      "method": "spread",
+      "signal": null,
+      "switch": false,
+      "hits": 0,
+      "best": 0.0949402025000001,
+      "overlap": 10
+    },
+    {
+      "batch": 2,
+      "method": "novel_spread",
+      "signal": 8,
+      "switch": true,
+      "hits": 0,
+      "best": 2.0497098406249994,
+      "overlap": 0
+    },
+    {
+      "batch": 3,
+      "method": "novel_spread",
+      "signal": 9,
+      "switch": true,
+      "hits": 0,
+      "best": 2.6354254604166663,
+      "overlap": 0
+    },
+    {
+      "batch": 4,
+      "method": "novel_spread",
+      "signal": 10,
+      "switch": true,
+      "hits": 0,
+      "best": 1.669987972916667,
+      "overlap": 0
+    },
+    {
+      "batch": 5,
+      "method": "novel_spread",
+      "signal": 6,
+      "switch": true,
+      "hits": 0,
+      "best": 0.4962220964913792,
+      "overlap": 4
+    }
+  ]
+}

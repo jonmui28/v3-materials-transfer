@@ -7,3 +7,4 @@ __pycache__/
 *.env
 !scores/grading.csv
 !continuations/predictions.csv
+!three-goals/predictions.csv

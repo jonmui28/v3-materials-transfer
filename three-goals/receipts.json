@@ -1,0 +1,289 @@
+{
+  "goals-screen-2": {
+    "job": "196744",
+    "files": {
+      "pool.npz": "63e6fb9aa09f18749082c486e30409481705449bcd42505f228e2785d47b02d0",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-3": {
+    "job": "196749",
+    "files": {
+      "pool.npz": "ae68e44bbb27b49b3cecbb61e397a1e51685bdedd63170e3b145292e3c159e0d",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-4": {
+    "job": "196756",
+    "files": {
+      "pool.npz": "e1f5847ed41829d127116bb72e60d8deb218332ceac344b3c7811912ce813e6f",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-5": {
+    "job": "196760",
+    "files": {
+      "pool.npz": "e575e25ca3bd08d6790607f15449a0a8bed9a77de4c0830f4135d030cb9b9bb7",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-refit-2": {
+    "job": "196745",
+    "files": {
+      "pool.npz": "63e6fb9aa09f18749082c486e30409481705449bcd42505f228e2785d47b02d0",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-refit-3": {
+    "job": "196751",
+    "files": {
+      "pool.npz": "ae68e44bbb27b49b3cecbb61e397a1e51685bdedd63170e3b145292e3c159e0d",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-refit-4": {
+    "job": "196758",
+    "files": {
+      "pool.npz": "e1f5847ed41829d127116bb72e60d8deb218332ceac344b3c7811912ce813e6f",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-screen-refit-5": {
+    "job": "196763",
+    "files": {
+      "pool.npz": "e575e25ca3bd08d6790607f15449a0a8bed9a77de4c0830f4135d030cb9b9bb7",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-2": {
+    "job": "196746",
+    "files": {
+      "pool.npz": "944a8b8ea49533fd2da82dc57ce3f1dd91f38b189bddeef8b4f9e4b9ee10d1b8",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-3": {
+    "job": "196750",
+    "files": {
+      "pool.npz": "cf6a37bc517c9fd0f85be27a7ccfb59fb36865bf8cadf3064422c87738974d26",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-4": {
+    "job": "196757",
+    "files": {
+      "pool.npz": "53f380ab7449bfa49dead0799ef72fcbb4596bd702a5c164a843ef3d9290fbbe",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-5": {
+    "job": "196761",
+    "files": {
+      "pool.npz": "e2a6905716efae5f24303a9de5c5aac21e0914e5cd4c5097a0b7119a73cb0044",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-refit-2": {
+    "job": "196764",
+    "files": {
+      "pool.npz": "944a8b8ea49533fd2da82dc57ce3f1dd91f38b189bddeef8b4f9e4b9ee10d1b8",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-refit-3": {
+    "job": "196770",
+    "files": {
+      "pool.npz": "cf6a37bc517c9fd0f85be27a7ccfb59fb36865bf8cadf3064422c87738974d26",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-refit-4": {
+    "job": "196775",
+    "files": {
+      "pool.npz": "2f26775c7373d0ad30edf7d45c09e39d34219059feaf8bae47f81391b8b6eb4b",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-minimum-refit-5": {
+    "job": "196777",
+    "files": {
+      "pool.npz": "1ef7c2eba781969ebb41e724e62c76a90da03afa814819cc75e668d9e8a80f23",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-2": {
+    "job": "196747",
+    "files": {
+      "pool.npz": "de005fdbcc5414a0a71d3579aa2dce1ffc1c0a83a183b94d0f2bd66812bf9da3",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-3": {
+    "job": "196752",
+    "files": {
+      "pool.npz": "cd5b8adcda334d01298eff063624c9562c7415eed62d37d906476a2b567144fa",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-4": {
+    "job": "196759",
+    "files": {
+      "pool.npz": "292755c1bff1e7e25372ba86a42f670ea4915b3428c4d2e7bce19736c4c1893e",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-5": {
+    "job": "196762",
+    "files": {
+      "pool.npz": "5ced72343ee934ac1234acc97927d349a73ac10b507b51f96576f8e57265881f",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-refit-2": {
+    "job": "196766",
+    "files": {
+      "pool.npz": "de005fdbcc5414a0a71d3579aa2dce1ffc1c0a83a183b94d0f2bd66812bf9da3",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-refit-3": {
+    "job": "196774",
+    "files": {
+      "pool.npz": "0a088c81ea37ab8fbb9091ea9a1fbc53867f88bffbb616a63a20416678f0ff16",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-refit-4": {
+    "job": "196776",
+    "files": {
+      "pool.npz": "54c8ef3d572640ee72338945db6f79affc0ce0374e8b1c1f112fa56bdb4823c3",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goals-accuracy-refit-5": {
+    "job": "196779",
+    "files": {
+      "pool.npz": "30aea1d56e2b3a9c0f923719f796ead379d1bacf90306218c52665933e1b48f6",
+      "versions.json": "d24ba714d86c1c76dd79c1bfda2860e3b60fbb0b32a4a3b44fbc3162a551d31f"
+    }
+  },
+  "goal-grade-frozen": {
+    "job": "196748",
+    "files": {
+      "scores.json": "1badbfb5b5574950112fcc45f39b725b6f848138c04c246e7209e09d9d3c9a6b",
+      "predictions.npz": "68cd4aee22acd9b4c12a9877e0ad5d5f1c6ebd4b3fb24942cb0baedf71160fc9"
+    }
+  },
+  "goal-grade-outcome-screen": {
+    "job": "196765",
+    "files": {
+      "scores.json": "3cd58369a48f440dd95a5129e7624abc1f3e82c2f3792c7d450a53c94635b19e",
+      "predictions.npz": "142e22cb0d11103c271c7189a23c8bb7e254237f6610ed4a5b9f1ccb7803c8de"
+    }
+  },
+  "goal-grade-outcome-minimum": {
+    "job": "196767",
+    "files": {
+      "scores.json": "91d2c4f0093ac8b816114ced5affccd57d9d5aa28da92cb0bce1923e53ebc4ae",
+      "predictions.npz": "cf2d167f90aab7e009cd71155964a420a5d07a7de4fb1693a23ae4267ba448d1"
+    }
+  },
+  "goal-grade-outcome-accuracy": {
+    "job": "196768",
+    "files": {
+      "scores.json": "d52f382ca7d165b541d5503fe93bc58f804202d766fd5b94dddf579d2a28e496",
+      "predictions.npz": "2d014c4e57bcb4bab3465a0f82fe83127ebbbf43700b6d41e7d91fb72852678b"
+    }
+  },
+  "goal-grade-outcome-screen-refit": {
+    "job": "196769",
+    "files": {
+      "scores.json": "63c568d4cd5231be78ea20735f378dd4c22b3a06fe32e2fbbf4869a46f5c8de6",
+      "predictions.npz": "a68392dd669ef6b30a81ec85de60485b9ff39c10b25bdd461c211516f527ef53"
+    }
+  },
+  "goal-grade-outcome-minimum-refit": {
+    "job": "196780",
+    "files": {
+      "scores.json": "a1738ac3b14c113685db55dbace030edd5a22a98113259191a060b7b2e551fe8",
+      "predictions.npz": "52c94caa1305ee19b9a3f23abebaeea05f2e948215d33a22a5a7048a85bd8c81"
+    }
+  },
+  "goal-grade-outcome-accuracy-refit": {
+    "job": "196781",
+    "files": {
+      "scores.json": "014ec88fc0b4771a8bbc2daf275f3da69dc46e82a5c4dc7b64f93e26216657c8",
+      "predictions.npz": "771e2e5be7168815e820424518598024a9d62bc5b182e8211a988dd454f597eb"
+    }
+  },
+  "goal-grade-null0": {
+    "job": "196754",
+    "files": {
+      "scores.json": "95305a92b806dcc00279b9322fd4ec9cc22dbbdb379d74a16dd0f5cab08f85a5",
+      "predictions.npz": "be583f0456d120dc5e067fd04ad260fbcbfa9916fa69a0fc5a997c004b46b0e8"
+    }
+  },
+  "goal-grade-null1": {
+    "job": "196753",
+    "files": {
+      "scores.json": "982e4a99ff1a24a14561e09215cdd504a4f501a1cf25f0cce69b847f990ce195",
+      "predictions.npz": "204742834d38c3910a3bab36173369a209f73e2af8353a42917597f2fb3cdd18"
+    }
+  },
+  "goal-grade-null2": {
+    "job": "196755",
+    "files": {
+      "scores.json": "6cb4cd9cf15184981403178227e896d83d3afe1ec788977aeb855c5847c05d06",
+      "predictions.npz": "82ebba832f05dcf90f511c1536ee19adc02c4fc86aadbb3996a519df614f7139"
+    }
+  },
+  "goal-grade-null3": {
+    "job": "196772",
+    "files": {
+      "scores.json": "cca54433aad2fb11e75d0bae6265023616be05622b409df18a0eb91a8638dc3b",
+      "predictions.npz": "5cf13100476d2a0d9e9b6b77ab67c7770eb450c75fab5818b8c50d88f86514f4"
+    }
+  },
+  "goal-grade-null4": {
+    "job": "196773",
+    "files": {
+      "scores.json": "55faa69b982afcb601f4803e4459d421ef5233f67fbc6b08669bb0a252d343f3",
+      "predictions.npz": "e7c77479ab98655669196357910134ba13ad38483cabb61512f127102ba4dbe9"
+    }
+  },
+  "goal-grade-null5": {
+    "job": "196771",
+    "files": {
+      "scores.json": "75a6495f77ff338163e7f0b5306bb7c887c5ef89408b11e4c4b00db2c3b6e0c5",
+      "predictions.npz": "0d2edc19809652cb5459a2018d7977616e6d17b830c3064eec0ce5b488c33b3a"
+    }
+  },
+  "goal-grade-null6": {
+    "job": "196782",
+    "files": {
+      "scores.json": "c8ea3fc5b3658a521fb0ddf7e5e0695108a4ce6fc30cb48dc54c19b7b2959b56",
+      "predictions.npz": "aa08c55ee1a06434d8c085767bf5b35112dff81db5d1a2f5ab05136eb93a3053"
+    }
+  },
+  "goal-grade-null7": {
+    "job": "196783",
+    "files": {
+      "scores.json": "637d53046f6033e98f413ba0886ca423cae211f239544324fc1cf3eb786d1aac",
+      "predictions.npz": "d1ece982d6c3986e9669646e627401a524bd3b2a478ac125b745fea677ca959b"
+    }
+  },
+  "goal-grade-null8": {
+    "job": "196784",
+    "files": {
+      "scores.json": "e9c9dc3ad4227804d92cd71f4ddb726a83eee78690ce5275940f486d8e56616b",
+      "predictions.npz": "b90387e61b99b1df0c60107327c215f3ceab273ff6f92feff7af27c2b84f53e5"
+    }
+  },
+  "goal-grade-null9": {
+    "job": "196785",
+    "files": {
+      "scores.json": "ad80863c440fa7109802cd4c7bc23d10b6b0210b73ad301b1a6fd0722ee1e280",
+      "predictions.npz": "e0d0e6176ad9e77b1aacf75a8eac442ea40921561491441ef4db0b5df97786e8"
+    }
+  }
+}
