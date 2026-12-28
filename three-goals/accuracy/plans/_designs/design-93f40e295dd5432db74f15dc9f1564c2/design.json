@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "design_id": "design-93f40e295dd5432db74f15dc9f1564c2",
+  "created_at": "2026-12-28T05:32:50.647653+00:00",
+  "status": "ready_for_review",
+  "execution_authorized": false,
+  "request": {
+    "question": "Predict formation energy accurately across the full unseen cohort after 50 queries.",
+    "context": "Archived alloy DFT replay. Starting table 69239 earlier structures, 4431 later selectable distinct structure IDs and a separate never-queryable random holdout of 1108. Formation energy measured in eV/atom relative to elemental references. Only the supplied evidence may be used. Design a selection policy. Do not assume labels are available before query. No web or external sources.",
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Holdout MAE\",\"direction\":\"minimize\",\"population\":\"Fixed withheld set of 1108 new structures.\",\"budget\":50},\"target\":\"Predict formation energy accurately across the full unseen cohort after 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Unweighted mean absolute error in formation energy on the separate 1,108 later held-out structures after the fixed forest is refit. No cutoff.\"}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements."
+    ]
+  },
+  "available_methods": [
+    "lowest_mean",
+    "lowest_rf",
+    "consensus",
+    "negative_tail",
+    "spread",
+    "cross",
+    "distance",
+    "novel_spread",
+    "joint_extreme"
+  ],
+  "max_measurements": 50,
+  "max_iterations": 3,
+  "iterations": [
+    {
+      "number": 1,
+      "status": "needs_revision",
+      "design": {
+        "methods": [
+          "lowest_mean",
+          "lowest_rf",
+          "consensus",
+          "negative_tail",
+          "spread",
+          "cross",
+          "distance",
+          "novel_spread",
+          "joint_extreme"
+        ],
+        "controls": [
+          "Matched random selection. Before any release, use seeds 0 through 99 to generate 100 uniform random orders of the 4,431 candidate IDs without replacement. Take the first 50 of each in five batches of ten.",
+          "Frozen initial spread ordering. Evaluate its five consecutive batches of ten separately from the adaptive policy and random controls.",
+          "After the adaptive budget is spent, replay controls independently using the same archived labels, eligibility, 50-query cost, refits and holdout scoring. Report each control’s MAE and the mean across random runs."
+        ],
+        "primary_metric": "Holdout MAE",
+        "measurement_budget": 50,
+        "stopping_rule": "Stop after exactly five batches of ten distinct candidate IDs. After the final refit, minimize the sum of absolute formation-energy errors over all 1,108 equally weighted withheld structures divided by 1,108, in eV/atom. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.",
+        "selection_plan": {
+          "goal_link": "Start with spread because it targets variation among trees in the forest used for scoring, across the full energy range. Cross measures disagreement among models, which may reflect differences in model fit even where the forest predicts accurately. Distance alone ignores forest behavior. Novel_spread combines both signals if large errors emerge. The five low-energy rules prioritize one end of the range. The replay results are needed to establish which policy minimizes Holdout MAE.",
+          "alternative_goal": "If the goal were to find the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because each explicitly favors low predicted energies.",
+          "first_method": "spread",
+          "frozen_method": "spread",
+          "freeze_procedure": "Before any candidate outcome is released, fit all three models on the 69,239 historical structures using the same 90 descriptors. Rank all 4,431 candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Save the first 50 IDs in order and commit their five consecutive batches before release. Allow formula polymorphs and exclude the holdout throughout.",
+          "comparison": "For each adaptive batch, rank remaining IDs by the active method and break ties by ascending structure ID. Lock scores and forest means before release. After every release, refit all models on historical rows plus all outcomes released in that run. Compare adaptive MAE minus frozen MAE and adaptive MAE minus mean random MAE on the same fixed holdout. Negative differences favor adaptation.",
+          "assumption": "Ranking by variation among trees alone gives enough coverage of structures where the forest makes substantial errors. Trees may agree even in regions poorly represented in the training data.",
+          "evidence": "large_errors",
+          "operator": "ge",
+          "threshold": 1.0,
+          "alternate_method": "novel_spread",
+          "reversal_reason": "After each release, count structures among the newest ten whose absolute difference between measured energy and locked forest mean exceeds 0.25 eV/atom. One such error flags a substantial miss even when the other nine errors are small. If the count is at least one, use novel_spread for the next batch to give equal weight to percentile ranks of historical distance and tree variation, bringing poorly represented structures into consideration. Otherwise use spread, including after a switch. Reassess after every release while queries remain. This count guides acquisition only. Final holdout MAE determines the ranking."
+        }
+      },
+      "review": {
+        "verdict": "revise",
+        "findings": [
+          "The endpoint matches the goal. After 50 queries and the final refit, the fixed forest is scored by unweighted MAE in eV/atom across all 1,108 holdout structures. The rationale for starting with spread fits that full-cohort objective.",
+          "The frozen spread baseline is fair. Its 50 IDs, batch order and ID tie-break are locked before the first reveal. It answers whether the adaptive policy beats a fixed order. The stated switching hypothesis requires a comparator that recomputes spread after every batch.",
+          "The large_errors trigger is precise and attainable. A large error on a query selected for high spread can occur even when spread correctly flags uncertainty. Errors on the selected ten cannot establish how often the forest misses elsewhere."
+        ],
+        "requested_changes": [
+          "Add an independent 50-query spread-only replay with reranking after each refit. Predeclare that adaptive MAE greater than or equal to this comparator’s MAE disconfirms the proposed improvement on this holdout. Keep the existing trigger and frozen baseline.",
+          "Report the lowest MAE only among policies actually replayed, with equal minima reported as ties. A winner across all nine methods requires matched replays of each. The supplied data contain no final scores from which to identify a winner.",
+          "Specify missing-data handling. If a selected outcome or required holdout observation is unavailable, flag that replay as incomplete without substituting an ID, computing the trigger on fewer than ten, or reducing the holdout denominator."
+        ],
+        "unresolved_questions": []
+      }
+    },
+    {
+      "number": 2,
+      "status": "ready_for_review",
+      "design": {
+        "methods": [
+          "lowest_mean",
+          "lowest_rf",
+          "consensus",
+          "negative_tail",
+          "spread",
+          "cross",
+          "distance",
+          "novel_spread",
+          "joint_extreme"
+        ],
+        "controls": [
+          "Matched random selection. Before any release, use seeds 0 through 99 to generate 100 uniform permutations of the 4,431 candidate IDs. Commit the first 50 IDs of each in five ordered batches of ten. Report each run’s Holdout MAE and the mean across all 100 complete runs.",
+          "Frozen spread. Replay the 50 IDs in their committed batch order to measure the benefit of adapting selection after releases.",
+          "Reranked spread. Independently replay 50 queries using spread throughout, reranking remaining IDs after every refit. This isolates the effect of switching to novel_spread.",
+          "After the adaptive run spends its budget, replay each control separately against the same archive. Give each run the same historical start, eligibility, labels, 50-query cost, batch schedule, refits, prediction target and holdout scoring. Keep released labels local to each run."
+        ],
+        "primary_metric": "Holdout MAE",
+        "measurement_budget": 50,
+        "stopping_rule": "Stop each complete run after exactly five batches of ten distinct IDs without replacement. After the final refit, minimize the sum of absolute formation-energy errors from the fixed forest over all 1,108 equally weighted withheld structures divided by 1,108, in eV/atom. The endpoint has no cutoff. If a selected outcome or required holdout observation is unavailable, flag that replay as incomplete. Never substitute an ID, calculate a trigger from fewer than ten outcomes or reduce the holdout denominator. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.",
+        "selection_plan": {
+          "goal_link": "Start with spread and freeze its initial order because variation among trees in the scoring forest can guide sampling across the full energy range. Whether it identifies errors that matter for the unseen cohort is an empirical question. novel_spread adds coverage of structures far from historical examples while retaining forest variation. distance alone ignores forest predictions, and cross measures disagreement between models even when the scoring forest may be accurate. lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme all favor low predicted energies, while every holdout structure carries equal weight.",
+          "alternative_goal": "For finding the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because they explicitly prioritize low forecasts. negative_tail also rewards disagreement that lowers its acquisition score.",
+          "first_method": "spread",
+          "frozen_method": "spread",
+          "freeze_procedure": "Before releasing any candidate label, fit the forest, ridge and boosting models on the 69,239 historical structures using the same 90 structural and chemical descriptors. Rank all 4,431 eligible candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Allow formula polymorphs and exclude all 1,108 holdout structures. Save and lock the first 50 IDs in order as five consecutive batches of ten. Use this order throughout the frozen replay.",
+          "comparison": "For each adaptive batch, rank remaining eligible IDs by the active rule, break ties by ascending structure ID and select ten. Lock forest means and acquisition scores before each release. After each release, refit all models on historical rows plus all outcomes released in that run. Report adaptive Holdout MAE minus each of reranked spread MAE, frozen spread MAE and mean random MAE. Negative differences favor adaptation. An adaptive MAE equal to or greater than reranked spread MAE disconfirms the proposed improvement on this holdout. Report the lowest MAE among completed policies actually replayed, with equal minima reported as ties. Naming a winner across all nine methods requires matched completed replays of all nine. The supplied evidence contains no final scores.",
+          "assumption": "Selecting by tree variation alone adequately covers regions where the forest makes substantial errors. Trees can agree in sparsely represented regions. Errors among the selected ten can challenge the sampling strategy but cannot measure missed errors elsewhere.",
+          "evidence": "large_errors",
+          "operator": "ge",
+          "threshold": 1.0,
+          "alternate_method": "novel_spread",
+          "reversal_reason": "After each release, count the structures in the newest ten whose measured formation energy differs from the locked pre-release forest mean by more than 0.25 eV/atom in absolute value. The signal ranges from 0 to 10 structures. One such miss contributes more than 0.025 eV/atom to that batch’s MAE even if the other nine predictions are exact. Use this as a prompt to test broader coverage because a large miss can occur even when spread correctly flags a difficult structure. If the count is at least one, use novel_spread for the next batch, ranking by the largest average of the percentile ranks of standardized distance to the nearest historical point and within-forest standard deviation. Otherwise use spread, including after a switch. Reassess after every release while budget remains. Only the final comparison with reranked spread tests the improvement claim."
+        }
+      },
+      "review": {
+        "verdict": "ready",
+        "findings": [
+          "The design matches the endpoint. After 50 distinct queries and the final refit, lower unweighted forest MAE across all 1,108 withheld structures wins, in eV/atom. The endpoint has no cutoff.",
+          "Starting with spread targets forest uncertainty across the energy range. The switch to novel_spread adds structural distance while retaining uncertainty. The trigger is attainable and precise: one or more of the newest ten absolute pre-release forest errors must exceed 0.25 eV/atom. Otherwise the next batch uses spread. These selected errors can guide acquisition but cannot estimate cohort-wide error.",
+          "The frozen spread baseline locks 50 IDs in batch order before the first reveal, with ascending structure ID breaking ties. The independent reranked spread replay directly tests switching at the same budget. Adaptive MAE equal to or greater than reranked spread MAE disconfirms the claimed improvement on this holdout.",
+          "The revision resolves the outstanding issues. Missing required observations make a replay incomplete, and equal minimum MAEs are reported as ties. No final scores are supplied. A winner can be identified only among completed replays, and a claim covering all nine methods requires matched results for all nine."
+        ],
+        "requested_changes": [],
+        "unresolved_questions": []
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "iteration": null,
+      "role_id": "research_intake",
+      "status": "valid",
+      "id": "research_intake",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "input_schema": "research-request.v1",
+      "output_schema": "research-brief.v1",
+      "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+      "web_search": "disabled",
+      "input_sha256": "f81db4d94500f693ffccfb9db753622ec31acffc2a8ab2b9a22e9655fa8b9b12",
+      "exit_code": 0,
+      "raw_response": "{\"question\":\"Which eligible acquisition policy minimizes the fixed forest’s unweighted mean absolute error in formation energy (eV/atom) across all 1,108 separate, never-queryable holdout structures after 50 queries and the final refit?\",\"hypotheses\":[\"A candidate policy would start with spread and switch to novel_spread for the next batch when large_errors >= 1, returning to spread otherwise. The hypothesis is that adding structural distance to forest uncertainty after a large prediction error may lower final holdout MAE compared with using spread throughout. One qualifying error among ten is attainable. The supplied evidence gives no estimate of the effect or its uncertainty.\"],\"constraints\":[\"Use only the supplied archived alloy DFT replay. Start with 69,239 historical structures and select from 4,431 distinct candidate structure IDs. Formation energies are relative to elemental references. Candidate labels become available only upon release.\",\"Select exactly five batches of ten without replacement. Allow formula polymorphs and break ties by ascending structure ID.\",\"All models use the same 90 structural and chemical descriptors. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes.\",\"Consider all nine eligible acquisition methods using their exact keys: lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme.\",\"After each batch, apply one fixed test to the newest ten queries. Use one exact signal key in selection_plan.evidence and return to the first method when the test is false. The candidate uses large_errors, which counts absolute pre-release forest errors greater than 0.25 eV/atom.\",\"Optimize only final holdout MAE. Give each of the 1,108 structures equal weight. The endpoint has no cutoff. The batch trigger governs acquisition only.\",\"Evaluate random controls and a frozen initial ordering separately after the budget is spent. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.\"],\"open_questions\":[\"The reference requests a selection_plan.evidence field, while the required ResearchBrief schema has no selection_plan field. Does the coordinator need a separate machine-readable plan, and what fields and comparison syntax does it accept?\",\"What post-budget holdout MAEs and uncertainty estimates are available for the candidate policy, the other eligible alternatives, and the separate controls? The supplied evidence cannot establish which policy minimizes MAE.\"]}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_designer",
+      "status": "valid",
+      "id": "selection_designer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "selection-input.v1",
+      "output_schema": "selection-design.v1",
+      "role_sha256": "b1b0b42441b79bccc6bc4cf8f0bc7fd5b4a964852a4d312e8d3fd1cd25472601",
+      "web_search": "disabled",
+      "input_sha256": "995c3874a750e52c8fbeb597a958ef79266f7d47f99bfe5a93626aec4396aee5",
+      "exit_code": 0,
+      "raw_response": "{\"methods\":[\"lowest_mean\",\"lowest_rf\",\"consensus\",\"negative_tail\",\"spread\",\"cross\",\"distance\",\"novel_spread\",\"joint_extreme\"],\"controls\":[\"Matched random selection. Before any release, use seeds 0 through 99 to generate 100 uniform random orders of the 4,431 candidate IDs without replacement. Take the first 50 of each in five batches of ten.\",\"Frozen initial spread ordering. Evaluate its five consecutive batches of ten separately from the adaptive policy and random controls.\",\"After the adaptive budget is spent, replay controls independently using the same archived labels, eligibility, 50-query cost, refits and holdout scoring. Report each control’s MAE and the mean across random runs.\"],\"primary_metric\":\"Holdout MAE\",\"measurement_budget\":50,\"stopping_rule\":\"Stop after exactly five batches of ten distinct candidate IDs. After the final refit, minimize the sum of absolute formation-energy errors over all 1,108 equally weighted withheld structures divided by 1,108, in eV/atom. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.\",\"selection_plan\":{\"goal_link\":\"Start with spread because it targets variation among trees in the forest used for scoring, across the full energy range. Cross measures disagreement among models, which may reflect differences in model fit even where the forest predicts accurately. Distance alone ignores forest behavior. Novel_spread combines both signals if large errors emerge. The five low-energy rules prioritize one end of the range. The replay results are needed to establish which policy minimizes Holdout MAE.\",\"alternative_goal\":\"If the goal were to find the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because each explicitly favors low predicted energies.\",\"first_method\":\"spread\",\"frozen_method\":\"spread\",\"freeze_procedure\":\"Before any candidate outcome is released, fit all three models on the 69,239 historical structures using the same 90 descriptors. Rank all 4,431 candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Save the first 50 IDs in order and commit their five consecutive batches before release. Allow formula polymorphs and exclude the holdout throughout.\",\"comparison\":\"For each adaptive batch, rank remaining IDs by the active method and break ties by ascending structure ID. Lock scores and forest means before release. After every release, refit all models on historical rows plus all outcomes released in that run. Compare adaptive MAE minus frozen MAE and adaptive MAE minus mean random MAE on the same fixed holdout. Negative differences favor adaptation.\",\"assumption\":\"Ranking by variation among trees alone gives enough coverage of structures where the forest makes substantial errors. Trees may agree even in regions poorly represented in the training data.\",\"evidence\":\"large_errors\",\"operator\":\"ge\",\"threshold\":1,\"alternate_method\":\"novel_spread\",\"reversal_reason\":\"After each release, count structures among the newest ten whose absolute difference between measured energy and locked forest mean exceeds 0.25 eV/atom. One such error flags a substantial miss even when the other nine errors are small. If the count is at least one, use novel_spread for the next batch to give equal weight to percentile ranks of historical distance and tree variation, bringing poorly represented structures into consideration. Otherwise use spread, including after a switch. Reassess after every release while queries remain. This count guides acquisition only. Final holdout MAE determines the ranking.\"}}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_reviewer",
+      "status": "valid",
+      "id": "selection_reviewer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "selection-review-input.v1",
+      "output_schema": "design-review.v2",
+      "role_sha256": "237eeb0620334c065f918760ff149b179e26a6356c44b2b20bbae5497241cf2f",
+      "web_search": "disabled",
+      "input_sha256": "88d094a5047421dbf8c307fecbcd6ccd4f2917741cabafe7a4349a880a4f0e9c",
+      "exit_code": 0,
+      "raw_response": "{\n  \"verdict\": \"revise\",\n  \"findings\": [\n    \"The endpoint matches the goal. After 50 queries and the final refit, the fixed forest is scored by unweighted MAE in eV/atom across all 1,108 holdout structures. The rationale for starting with spread fits that full-cohort objective.\",\n    \"The frozen spread baseline is fair. Its 50 IDs, batch order and ID tie-break are locked before the first reveal. It answers whether the adaptive policy beats a fixed order. The stated switching hypothesis requires a comparator that recomputes spread after every batch.\",\n    \"The large_errors trigger is precise and attainable. A large error on a query selected for high spread can occur even when spread correctly flags uncertainty. Errors on the selected ten cannot establish how often the forest misses elsewhere.\"\n  ],\n  \"requested_changes\": [\n    \"Add an independent 50-query spread-only replay with reranking after each refit. Predeclare that adaptive MAE greater than or equal to this comparator’s MAE disconfirms the proposed improvement on this holdout. Keep the existing trigger and frozen baseline.\",\n    \"Report the lowest MAE only among policies actually replayed, with equal minima reported as ties. A winner across all nine methods requires matched replays of each. The supplied data contain no final scores from which to identify a winner.\",\n    \"Specify missing-data handling. If a selected outcome or required holdout observation is unavailable, flag that replay as incomplete without substituting an ID, computing the trigger on fewer than ten, or reducing the holdout denominator.\"\n  ],\n  \"unresolved_questions\": []\n}"
+    },
+    {
+      "iteration": 2,
+      "role_id": "selection_designer",
+      "status": "valid",
+      "id": "selection_designer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "selection-input.v1",
+      "output_schema": "selection-design.v1",
+      "role_sha256": "b1b0b42441b79bccc6bc4cf8f0bc7fd5b4a964852a4d312e8d3fd1cd25472601",
+      "web_search": "disabled",
+      "input_sha256": "3ffab2434baaf53c812beef81e317750568493dd24c23656e59a00014603c450",
+      "exit_code": 0,
+      "raw_response": "{\"methods\":[\"lowest_mean\",\"lowest_rf\",\"consensus\",\"negative_tail\",\"spread\",\"cross\",\"distance\",\"novel_spread\",\"joint_extreme\"],\"controls\":[\"Matched random selection. Before any release, use seeds 0 through 99 to generate 100 uniform permutations of the 4,431 candidate IDs. Commit the first 50 IDs of each in five ordered batches of ten. Report each run’s Holdout MAE and the mean across all 100 complete runs.\",\"Frozen spread. Replay the 50 IDs in their committed batch order to measure the benefit of adapting selection after releases.\",\"Reranked spread. Independently replay 50 queries using spread throughout, reranking remaining IDs after every refit. This isolates the effect of switching to novel_spread.\",\"After the adaptive run spends its budget, replay each control separately against the same archive. Give each run the same historical start, eligibility, labels, 50-query cost, batch schedule, refits, prediction target and holdout scoring. Keep released labels local to each run.\"],\"primary_metric\":\"Holdout MAE\",\"measurement_budget\":50,\"stopping_rule\":\"Stop each complete run after exactly five batches of ten distinct IDs without replacement. After the final refit, minimize the sum of absolute formation-energy errors from the fixed forest over all 1,108 equally weighted withheld structures divided by 1,108, in eV/atom. The endpoint has no cutoff. If a selected outcome or required holdout observation is unavailable, flag that replay as incomplete. Never substitute an ID, calculate a trigger from fewer than ten outcomes or reduce the holdout denominator. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.\",\"selection_plan\":{\"goal_link\":\"Start with spread and freeze its initial order because variation among trees in the scoring forest can guide sampling across the full energy range. Whether it identifies errors that matter for the unseen cohort is an empirical question. novel_spread adds coverage of structures far from historical examples while retaining forest variation. distance alone ignores forest predictions, and cross measures disagreement between models even when the scoring forest may be accurate. lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme all favor low predicted energies, while every holdout structure carries equal weight.\",\"alternative_goal\":\"For finding the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because they explicitly prioritize low forecasts. negative_tail also rewards disagreement that lowers its acquisition score.\",\"first_method\":\"spread\",\"frozen_method\":\"spread\",\"freeze_procedure\":\"Before releasing any candidate label, fit the forest, ridge and boosting models on the 69,239 historical structures using the same 90 structural and chemical descriptors. Rank all 4,431 eligible candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Allow formula polymorphs and exclude all 1,108 holdout structures. Save and lock the first 50 IDs in order as five consecutive batches of ten. Use this order throughout the frozen replay.\",\"comparison\":\"For each adaptive batch, rank remaining eligible IDs by the active rule, break ties by ascending structure ID and select ten. Lock forest means and acquisition scores before each release. After each release, refit all models on historical rows plus all outcomes released in that run. Report adaptive Holdout MAE minus each of reranked spread MAE, frozen spread MAE and mean random MAE. Negative differences favor adaptation. An adaptive MAE equal to or greater than reranked spread MAE disconfirms the proposed improvement on this holdout. Report the lowest MAE among completed policies actually replayed, with equal minima reported as ties. Naming a winner across all nine methods requires matched completed replays of all nine. The supplied evidence contains no final scores.\",\"assumption\":\"Selecting by tree variation alone adequately covers regions where the forest makes substantial errors. Trees can agree in sparsely represented regions. Errors among the selected ten can challenge the sampling strategy but cannot measure missed errors elsewhere.\",\"evidence\":\"large_errors\",\"operator\":\"ge\",\"threshold\":1,\"alternate_method\":\"novel_spread\",\"reversal_reason\":\"After each release, count the structures in the newest ten whose measured formation energy differs from the locked pre-release forest mean by more than 0.25 eV/atom in absolute value. The signal ranges from 0 to 10 structures. One such miss contributes more than 0.025 eV/atom to that batch’s MAE even if the other nine predictions are exact. Use this as a prompt to test broader coverage because a large miss can occur even when spread correctly flags a difficult structure. If the count is at least one, use novel_spread for the next batch, ranking by the largest average of the percentile ranks of standardized distance to the nearest historical point and within-forest standard deviation. Otherwise use spread, including after a switch. Reassess after every release while budget remains. Only the final comparison with reranked spread tests the improvement claim.\"}}"
+    },
+    {
+      "iteration": 2,
+      "role_id": "selection_reviewer",
+      "status": "valid",
+      "id": "selection_reviewer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "selection-review-input.v1",
+      "output_schema": "design-review.v2",
+      "role_sha256": "237eeb0620334c065f918760ff149b179e26a6356c44b2b20bbae5497241cf2f",
+      "web_search": "disabled",
+      "input_sha256": "ee71d775eaef1cea8723cb57cbd482a6734e7ca60e3fc4dcb8b43a541cc055a1",
+      "exit_code": 0,
+      "raw_response": "{\n  \"verdict\": \"ready\",\n  \"findings\": [\n    \"The design matches the endpoint. After 50 distinct queries and the final refit, lower unweighted forest MAE across all 1,108 withheld structures wins, in eV/atom. The endpoint has no cutoff.\",\n    \"Starting with spread targets forest uncertainty across the energy range. The switch to novel_spread adds structural distance while retaining uncertainty. The trigger is attainable and precise: one or more of the newest ten absolute pre-release forest errors must exceed 0.25 eV/atom. Otherwise the next batch uses spread. These selected errors can guide acquisition but cannot estimate cohort-wide error.\",\n    \"The frozen spread baseline locks 50 IDs in batch order before the first reveal, with ascending structure ID breaking ties. The independent reranked spread replay directly tests switching at the same budget. Adaptive MAE equal to or greater than reranked spread MAE disconfirms the claimed improvement on this holdout.\",\n    \"The revision resolves the outstanding issues. Missing required observations make a replay incomplete, and equal minimum MAEs are reported as ties. No final scores are supplied. A winner can be identified only among completed replays, and a claim covering all nine methods requires matched results for all nine.\"\n  ],\n  \"requested_changes\": [],\n  \"unresolved_questions\": []\n}"
+    }
+  ],
+  "brief": {
+    "question": "Which eligible acquisition policy minimizes the fixed forest’s unweighted mean absolute error in formation energy (eV/atom) across all 1,108 separate, never-queryable holdout structures after 50 queries and the final refit?",
+    "hypotheses": [
+      "A candidate policy would start with spread and switch to novel_spread for the next batch when large_errors >= 1, returning to spread otherwise. The hypothesis is that adding structural distance to forest uncertainty after a large prediction error may lower final holdout MAE compared with using spread throughout. One qualifying error among ten is attainable. The supplied evidence gives no estimate of the effect or its uncertainty."
+    ],
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Holdout MAE\",\"direction\":\"minimize\",\"population\":\"Fixed withheld set of 1108 new structures.\",\"budget\":50},\"target\":\"Predict formation energy accurately across the full unseen cohort after 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Unweighted mean absolute error in formation energy on the separate 1,108 later held-out structures after the fixed forest is refit. No cutoff.\"}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements.",
+      "Use only the supplied archived alloy DFT replay. Start with 69,239 historical structures and select from 4,431 distinct candidate structure IDs. Formation energies are relative to elemental references. Candidate labels become available only upon release.",
+      "Select exactly five batches of ten without replacement. Allow formula polymorphs and break ties by ascending structure ID.",
+      "All models use the same 90 structural and chemical descriptors. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes.",
+      "Consider all nine eligible acquisition methods using their exact keys: lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme.",
+      "After each batch, apply one fixed test to the newest ten queries. Use one exact signal key in selection_plan.evidence and return to the first method when the test is false. The candidate uses large_errors, which counts absolute pre-release forest errors greater than 0.25 eV/atom.",
+      "Optimize only final holdout MAE. Give each of the 1,108 structures equal weight. The endpoint has no cutoff. The batch trigger governs acquisition only.",
+      "Evaluate random controls and a frozen initial ordering separately after the budget is spent. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection."
+    ],
+    "open_questions": [
+      "The reference requests a selection_plan.evidence field, while the required ResearchBrief schema has no selection_plan field. Does the coordinator need a separate machine-readable plan, and what fields and comparison syntax does it accept?",
+      "What post-budget holdout MAEs and uncertainty estimates are available for the candidate policy, the other eligible alternatives, and the separate controls? The supplied evidence cannot establish which policy minimizes MAE."
+    ]
+  },
+  "design": {
+    "methods": [
+      "lowest_mean",
+      "lowest_rf",
+      "consensus",
+      "negative_tail",
+      "spread",
+      "cross",
+      "distance",
+      "novel_spread",
+      "joint_extreme"
+    ],
+    "controls": [
+      "Matched random selection. Before any release, use seeds 0 through 99 to generate 100 uniform permutations of the 4,431 candidate IDs. Commit the first 50 IDs of each in five ordered batches of ten. Report each run’s Holdout MAE and the mean across all 100 complete runs.",
+      "Frozen spread. Replay the 50 IDs in their committed batch order to measure the benefit of adapting selection after releases.",
+      "Reranked spread. Independently replay 50 queries using spread throughout, reranking remaining IDs after every refit. This isolates the effect of switching to novel_spread.",
+      "After the adaptive run spends its budget, replay each control separately against the same archive. Give each run the same historical start, eligibility, labels, 50-query cost, batch schedule, refits, prediction target and holdout scoring. Keep released labels local to each run."
+    ],
+    "primary_metric": "Holdout MAE",
+    "measurement_budget": 50,
+    "stopping_rule": "Stop each complete run after exactly five batches of ten distinct IDs without replacement. After the final refit, minimize the sum of absolute formation-energy errors from the fixed forest over all 1,108 equally weighted withheld structures divided by 1,108, in eV/atom. The endpoint has no cutoff. If a selected outcome or required holdout observation is unavailable, flag that replay as incomplete. Never substitute an ID, calculate a trigger from fewer than ten outcomes or reduce the holdout denominator. Use later score reveals only for grading and the three unrelated metrics only for retrospective inspection.",
+    "selection_plan": {
+      "goal_link": "Start with spread and freeze its initial order because variation among trees in the scoring forest can guide sampling across the full energy range. Whether it identifies errors that matter for the unseen cohort is an empirical question. novel_spread adds coverage of structures far from historical examples while retaining forest variation. distance alone ignores forest predictions, and cross measures disagreement between models even when the scoring forest may be accurate. lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme all favor low predicted energies, while every holdout structure carries equal weight.",
+      "alternative_goal": "For finding the lowest measured formation energy, I would rank lowest_mean, lowest_rf, consensus, negative_tail and joint_extreme ahead of spread because they explicitly prioritize low forecasts. negative_tail also rewards disagreement that lowers its acquisition score.",
+      "first_method": "spread",
+      "frozen_method": "spread",
+      "freeze_procedure": "Before releasing any candidate label, fit the forest, ridge and boosting models on the 69,239 historical structures using the same 90 structural and chemical descriptors. Rank all 4,431 eligible candidate IDs by descending within-forest standard deviation, breaking ties by ascending structure ID. Allow formula polymorphs and exclude all 1,108 holdout structures. Save and lock the first 50 IDs in order as five consecutive batches of ten. Use this order throughout the frozen replay.",
+      "comparison": "For each adaptive batch, rank remaining eligible IDs by the active rule, break ties by ascending structure ID and select ten. Lock forest means and acquisition scores before each release. After each release, refit all models on historical rows plus all outcomes released in that run. Report adaptive Holdout MAE minus each of reranked spread MAE, frozen spread MAE and mean random MAE. Negative differences favor adaptation. An adaptive MAE equal to or greater than reranked spread MAE disconfirms the proposed improvement on this holdout. Report the lowest MAE among completed policies actually replayed, with equal minima reported as ties. Naming a winner across all nine methods requires matched completed replays of all nine. The supplied evidence contains no final scores.",
+      "assumption": "Selecting by tree variation alone adequately covers regions where the forest makes substantial errors. Trees can agree in sparsely represented regions. Errors among the selected ten can challenge the sampling strategy but cannot measure missed errors elsewhere.",
+      "evidence": "large_errors",
+      "operator": "ge",
+      "threshold": 1.0,
+      "alternate_method": "novel_spread",
+      "reversal_reason": "After each release, count the structures in the newest ten whose measured formation energy differs from the locked pre-release forest mean by more than 0.25 eV/atom in absolute value. The signal ranges from 0 to 10 structures. One such miss contributes more than 0.025 eV/atom to that batch’s MAE even if the other nine predictions are exact. Use this as a prompt to test broader coverage because a large miss can occur even when spread correctly flags a difficult structure. If the count is at least one, use novel_spread for the next batch, ranking by the largest average of the percentile ranks of standardized distance to the nearest historical point and within-forest standard deviation. Otherwise use spread, including after a switch. Reassess after every release while budget remains. Only the final comparison with reranked spread tests the improvement claim."
+    }
+  },
+  "review": {
+    "verdict": "ready",
+    "findings": [
+      "The design matches the endpoint. After 50 distinct queries and the final refit, lower unweighted forest MAE across all 1,108 withheld structures wins, in eV/atom. The endpoint has no cutoff.",
+      "Starting with spread targets forest uncertainty across the energy range. The switch to novel_spread adds structural distance while retaining uncertainty. The trigger is attainable and precise: one or more of the newest ten absolute pre-release forest errors must exceed 0.25 eV/atom. Otherwise the next batch uses spread. These selected errors can guide acquisition but cannot estimate cohort-wide error.",
+      "The frozen spread baseline locks 50 IDs in batch order before the first reveal, with ascending structure ID breaking ties. The independent reranked spread replay directly tests switching at the same budget. Adaptive MAE equal to or greater than reranked spread MAE disconfirms the claimed improvement on this holdout.",
+      "The revision resolves the outstanding issues. Missing required observations make a replay incomplete, and equal minimum MAEs are reported as ties. No final scores are supplied. A winner can be identified only among completed replays, and a claim covering all nine methods requires matched results for all nine."
+    ],
+    "requested_changes": [],
+    "unresolved_questions": []
+  }
+}

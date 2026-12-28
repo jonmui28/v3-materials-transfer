@@ -1,0 +1,11 @@
+[project]
+experiment_id = "query-accuracy"
+[scientific_goal]
+target = "Predict formation energy accurately across the full unseen cohort after 50 queries."
+unit = "eV/atom"
+criterion = "Unweighted mean absolute error in formation energy on the separate 1,108 later held-out structures after the fixed forest is refit. No cutoff."
+[scientific_goal.selection]
+metric = "Holdout MAE"
+direction = "minimize"
+budget = 50
+population = "Fixed withheld set of 1108 new structures."

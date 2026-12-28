@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "design_id": "design-aa0657cf6f5c40b1a9b2ecee9562b89c",
+  "created_at": "2026-12-28T05:32:50.647653+00:00",
+  "status": "ready_for_review",
+  "execution_authorized": false,
+  "request": {
+    "question": "Find the most low-energy candidate structures with 50 queries.",
+    "context": "Archived alloy DFT replay. Starting table 69239 earlier structures, 4431 later selectable distinct structure IDs and a separate never-queryable random holdout of 1108. Formation energy measured in eV/atom relative to elemental references. Only the supplied evidence may be used. Design a selection policy. Do not assume labels are available before query. No web or external sources.",
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Number of hits\",\"direction\":\"maximize\",\"population\":\"Queried structures from the 4431-member candidate pool.\",\"budget\":50},\"target\":\"Find the most low-energy candidate structures with 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Acquired structure IDs with formation energy at or below -0.500 eV/atom. Equality qualifies. Maximize their count among 50 distinct queries.\",\"decision\":{\"rationale\":\"Coordinator-defined screening cutoff relative to pure elements.\",\"tolerance\":0.0,\"kind\":\"threshold\",\"boundary\":-0.5,\"tie\":\"below\"}}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements."
+    ]
+  },
+  "available_methods": [
+    "lowest_mean",
+    "lowest_rf",
+    "consensus",
+    "negative_tail",
+    "spread",
+    "cross",
+    "distance",
+    "novel_spread",
+    "joint_extreme"
+  ],
+  "max_measurements": 50,
+  "max_iterations": 3,
+  "iterations": [
+    {
+      "number": 1,
+      "status": "ready_for_review",
+      "design": {
+        "methods": [
+          "lowest_mean",
+          "lowest_rf"
+        ],
+        "controls": [
+          "Matched random selection. Before any release, use a recorded seed to sample 50 distinct eligible IDs uniformly without replacement. Divide the draw in order into five batches of ten.",
+          "Frozen lowest_mean selection. Use the first 50 IDs in the initial ranking, in five consecutive batches of ten."
+        ],
+        "primary_metric": "Number of hits",
+        "measurement_budget": 50,
+        "stopping_rule": "Stop after exactly five batches of ten distinct IDs. A zero-hit batch changes the next ranking only. After batch five, score both controls separately using replay labels. Use later score reveals and the three unrelated retrospective metrics only for grading or review.",
+        "selection_plan": {
+          "goal_link": "Start with lowest_mean because ranking by the average of three low-energy forecasts favors candidates predicted to meet the screening cutoff while limiting the influence of any one model. Maximize the count of queried IDs with measured formation energy at or below -0.500 eV/atom relative to the pure elements. Equality qualifies with zero tolerance. The supplied data establish no winning policy.",
+          "alternative_goal": "If the objective were to find a single exceptionally low-energy structure, negative_tail could rank a candidate with a higher mean but greater model disagreement ahead of one with a lower mean. The supplied objective gives every qualifying ID equal credit, regardless of how far below the cutoff it falls.",
+          "first_method": "lowest_mean",
+          "frozen_method": "lowest_mean",
+          "freeze_procedure": "Before any candidate outcome is released, fit the forest, ridge and boosting models on the 69,239 historical rows using the same 90 supplied descriptors. Rank all 4,431 eligible candidates by ascending arithmetic mean of their three predictions, breaking ties by ascending structure ID. Save the full order and lock the first 50 IDs and their batch assignments. Allow distinct polymorphs of the same formula. Exclude the 1,108 holdout structures from every selection. For each adaptive batch, take the first ten unqueried IDs under the active ranking with the same tie rule. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.",
+          "comparison": "After 50 adaptive queries, use the same supplied replay labels to count hits separately for the adaptive, frozen and random lists. Each list costs 50 queries under identical eligibility and cutoff rules. Count each ID once per list. Report adaptive hits minus frozen hits and adaptive hits minus random hits. The frozen comparison measures the combined effect of refitting and switching. A zero-hit batch alone establishes no policy advantage.",
+          "assumption": "The lowest three-model averages will continue to identify at least one qualifying structure per batch as the eligible pool shrinks.",
+          "evidence": "hits",
+          "operator": "le",
+          "threshold": 0.0,
+          "alternate_method": "lowest_rf",
+          "reversal_reason": "After each release, calculate hits as the number of the newest ten measured formation energies at or below -0.500 eV/atom, in structures per batch. Zero is the lowest attainable count and means every query in that batch missed the target. When hits ≤ 0, rank the next batch by ascending forest prediction alone. This gives candidates with low forest forecasts a chance to rise if higher ridge or boosting forecasts pushed them down the average ranking. When the test is false, use lowest_mean for the next batch, including after a forest-only batch. Reassess after every release while budget remains. The trigger governs acquisition only."
+        }
+      },
+      "review": {
+        "verdict": "ready",
+        "findings": [
+          "The policy maximizes the requested count over five batches of ten distinct IDs from the 4,431 eligible candidates. Each measured energy ≤ −0.500 eV/atom earns one hit, including equality at zero tolerance. Distinct polymorphs qualify, and ascending structure ID resolves ranking ties.",
+          "lowest_mean favors candidates with low forecasts across models. Zero hits in a completed lowest_mean batch directly disconfirms the assumption of at least one hit per batch. The specified test, hits ≤ 0, is equivalent to hits = 0. It selects lowest_rf for the next batch, giving candidates ranked lower by ridge or boosting a chance to rise. Any positive count returns selection to lowest_mean.",
+          "The full initial lowest_mean order and the seeded random draw are locked before the first reveal. Each control uses the same 50-query budget and eligibility rules. Pre-release prediction locks, holdout exclusion and post-budget control scoring prevent later labels or grading metrics from steering acquisition.",
+          "Once replay labels are available, all three hit counts and both differences are calculable. A tie with the frozen order gives a difference of zero. The adaptive–frozen difference measures refitting and switching together. Preferential sampling limits conclusions to the queried lists, and one random draw gives a single comparison. The supplied information establishes neither a winning policy nor a pool-wide hit rate.",
+          "The trigger requires ten measured outcomes. If a replay label is missing, flag the batch as incomplete and pause before the next selection. Treating an unknown energy as a miss could cause a false switch."
+        ],
+        "requested_changes": [],
+        "unresolved_questions": []
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "iteration": null,
+      "role_id": "research_intake",
+      "status": "valid",
+      "id": "research_intake",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "input_schema": "research-request.v1",
+      "output_schema": "research-brief.v1",
+      "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+      "web_search": "disabled",
+      "input_sha256": "1af873fb481298d7b9fa7b87e48697cba2c27044ff1f48570e5ee8d9855ffc35",
+      "exit_code": 0,
+      "raw_response": "{\"question\":\"Which adaptive selection policy maximizes the number of distinct structure IDs with measured formation energy at or below −0.500 eV/atom among 50 queries from the 4,431-member alloy candidate pool?\",\"hypotheses\":[\"The researcher supplied no hypothesis about which acquisition method will yield the most hits. The proposed policy tests whether switching from lowest_mean to lowest_rf after a batch with zero hits improves the total hit count.\"],\"constraints\":[\"Count each queried structure ID once. Formation energy is relative to the pure elements. Equality at −0.500 eV/atom qualifies, with zero tolerance. The coordinator chose this screening cutoff.\",\"Select exactly five batches of ten distinct IDs without replacement. Allow different polymorphs of the same formula. Break ranking ties by ascending structure ID.\",\"Start with 69,239 historical structures. Use only the supplied replay data and the same 90 structural and chemical descriptors for all models. Keep the 1,108 random holdout structures ineligible for acquisition.\",\"Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.\",\"Choose only from lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme.\",\"The proposed selection_plan starts with lowest_mean. Set selection_plan.evidence to hits. After each batch, use lowest_rf for the next batch if hits equals 0 among the newest ten queries. Otherwise return to lowest_mean. Zero is an attainable count. This rule tries the forest alone when the three-model average yields no qualifying structures in a batch.\",\"Optimize only the total hit count. Evaluate random controls and the frozen initial ranking separately after all 50 queries. Use later score reveals and the three unrelated retrospective metrics only for grading or review.\"],\"open_questions\":[\"Does the coordinator accept the proposed trigger of zero hits? The instructions require a fixed trigger cutoff and leave its value to the policy designer, while the intake guidance limits cutoffs to those supplied by the problem.\",\"Which policy yields the most hits remains unresolved. The supplied material contains no released outcomes or comparative replay results.\"]}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_designer",
+      "status": "valid",
+      "id": "selection_designer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "selection-input.v1",
+      "output_schema": "selection-design.v1",
+      "role_sha256": "b1b0b42441b79bccc6bc4cf8f0bc7fd5b4a964852a4d312e8d3fd1cd25472601",
+      "web_search": "disabled",
+      "input_sha256": "076726394e5c629d194f2cc0a237eb8138607707d9c76a1c6e02dc09b52d4fde",
+      "exit_code": 0,
+      "raw_response": "{\"methods\":[\"lowest_mean\",\"lowest_rf\"],\"controls\":[\"Matched random selection. Before any release, use a recorded seed to sample 50 distinct eligible IDs uniformly without replacement. Divide the draw in order into five batches of ten.\",\"Frozen lowest_mean selection. Use the first 50 IDs in the initial ranking, in five consecutive batches of ten.\"],\"primary_metric\":\"Number of hits\",\"measurement_budget\":50,\"stopping_rule\":\"Stop after exactly five batches of ten distinct IDs. A zero-hit batch changes the next ranking only. After batch five, score both controls separately using replay labels. Use later score reveals and the three unrelated retrospective metrics only for grading or review.\",\"selection_plan\":{\"goal_link\":\"Start with lowest_mean because ranking by the average of three low-energy forecasts favors candidates predicted to meet the screening cutoff while limiting the influence of any one model. Maximize the count of queried IDs with measured formation energy at or below -0.500 eV/atom relative to the pure elements. Equality qualifies with zero tolerance. The supplied data establish no winning policy.\",\"alternative_goal\":\"If the objective were to find a single exceptionally low-energy structure, negative_tail could rank a candidate with a higher mean but greater model disagreement ahead of one with a lower mean. The supplied objective gives every qualifying ID equal credit, regardless of how far below the cutoff it falls.\",\"first_method\":\"lowest_mean\",\"frozen_method\":\"lowest_mean\",\"freeze_procedure\":\"Before any candidate outcome is released, fit the forest, ridge and boosting models on the 69,239 historical rows using the same 90 supplied descriptors. Rank all 4,431 eligible candidates by ascending arithmetic mean of their three predictions, breaking ties by ascending structure ID. Save the full order and lock the first 50 IDs and their batch assignments. Allow distinct polymorphs of the same formula. Exclude the 1,108 holdout structures from every selection. For each adaptive batch, take the first ten unqueried IDs under the active ranking with the same tie rule. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.\",\"comparison\":\"After 50 adaptive queries, use the same supplied replay labels to count hits separately for the adaptive, frozen and random lists. Each list costs 50 queries under identical eligibility and cutoff rules. Count each ID once per list. Report adaptive hits minus frozen hits and adaptive hits minus random hits. The frozen comparison measures the combined effect of refitting and switching. A zero-hit batch alone establishes no policy advantage.\",\"assumption\":\"The lowest three-model averages will continue to identify at least one qualifying structure per batch as the eligible pool shrinks.\",\"evidence\":\"hits\",\"operator\":\"le\",\"threshold\":0,\"alternate_method\":\"lowest_rf\",\"reversal_reason\":\"After each release, calculate hits as the number of the newest ten measured formation energies at or below -0.500 eV/atom, in structures per batch. Zero is the lowest attainable count and means every query in that batch missed the target. When hits ≤ 0, rank the next batch by ascending forest prediction alone. This gives candidates with low forest forecasts a chance to rise if higher ridge or boosting forecasts pushed them down the average ranking. When the test is false, use lowest_mean for the next batch, including after a forest-only batch. Reassess after every release while budget remains. The trigger governs acquisition only.\"}}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_reviewer",
+      "status": "valid",
+      "id": "selection_reviewer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "selection-review-input.v1",
+      "output_schema": "design-review.v2",
+      "role_sha256": "237eeb0620334c065f918760ff149b179e26a6356c44b2b20bbae5497241cf2f",
+      "web_search": "disabled",
+      "input_sha256": "36ed4fed990e3b06ffde5d0488cb499623fac63842abadfa2b8620d34c32e178",
+      "exit_code": 0,
+      "raw_response": "{\n  \"verdict\": \"ready\",\n  \"findings\": [\n    \"The policy maximizes the requested count over five batches of ten distinct IDs from the 4,431 eligible candidates. Each measured energy ≤ −0.500 eV/atom earns one hit, including equality at zero tolerance. Distinct polymorphs qualify, and ascending structure ID resolves ranking ties.\",\n    \"lowest_mean favors candidates with low forecasts across models. Zero hits in a completed lowest_mean batch directly disconfirms the assumption of at least one hit per batch. The specified test, hits ≤ 0, is equivalent to hits = 0. It selects lowest_rf for the next batch, giving candidates ranked lower by ridge or boosting a chance to rise. Any positive count returns selection to lowest_mean.\",\n    \"The full initial lowest_mean order and the seeded random draw are locked before the first reveal. Each control uses the same 50-query budget and eligibility rules. Pre-release prediction locks, holdout exclusion and post-budget control scoring prevent later labels or grading metrics from steering acquisition.\",\n    \"Once replay labels are available, all three hit counts and both differences are calculable. A tie with the frozen order gives a difference of zero. The adaptive–frozen difference measures refitting and switching together. Preferential sampling limits conclusions to the queried lists, and one random draw gives a single comparison. The supplied information establishes neither a winning policy nor a pool-wide hit rate.\",\n    \"The trigger requires ten measured outcomes. If a replay label is missing, flag the batch as incomplete and pause before the next selection. Treating an unknown energy as a miss could cause a false switch.\"\n  ],\n  \"requested_changes\": [],\n  \"unresolved_questions\": []\n}"
+    }
+  ],
+  "brief": {
+    "question": "Which adaptive selection policy maximizes the number of distinct structure IDs with measured formation energy at or below −0.500 eV/atom among 50 queries from the 4,431-member alloy candidate pool?",
+    "hypotheses": [
+      "The researcher supplied no hypothesis about which acquisition method will yield the most hits. The proposed policy tests whether switching from lowest_mean to lowest_rf after a batch with zero hits improves the total hit count."
+    ],
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Number of hits\",\"direction\":\"maximize\",\"population\":\"Queried structures from the 4431-member candidate pool.\",\"budget\":50},\"target\":\"Find the most low-energy candidate structures with 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Acquired structure IDs with formation energy at or below -0.500 eV/atom. Equality qualifies. Maximize their count among 50 distinct queries.\",\"decision\":{\"rationale\":\"Coordinator-defined screening cutoff relative to pure elements.\",\"tolerance\":0.0,\"kind\":\"threshold\",\"boundary\":-0.5,\"tie\":\"below\"}}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements.",
+      "Count each queried structure ID once. Formation energy is relative to the pure elements. Equality at −0.500 eV/atom qualifies, with zero tolerance. The coordinator chose this screening cutoff.",
+      "Select exactly five batches of ten distinct IDs without replacement. Allow different polymorphs of the same formula. Break ranking ties by ascending structure ID.",
+      "Start with 69,239 historical structures. Use only the supplied replay data and the same 90 structural and chemical descriptors for all models. Keep the 1,108 random holdout structures ineligible for acquisition.",
+      "Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.",
+      "Choose only from lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme.",
+      "The proposed selection_plan starts with lowest_mean. Set selection_plan.evidence to hits. After each batch, use lowest_rf for the next batch if hits equals 0 among the newest ten queries. Otherwise return to lowest_mean. Zero is an attainable count. This rule tries the forest alone when the three-model average yields no qualifying structures in a batch.",
+      "Optimize only the total hit count. Evaluate random controls and the frozen initial ranking separately after all 50 queries. Use later score reveals and the three unrelated retrospective metrics only for grading or review."
+    ],
+    "open_questions": [
+      "Does the coordinator accept the proposed trigger of zero hits? The instructions require a fixed trigger cutoff and leave its value to the policy designer, while the intake guidance limits cutoffs to those supplied by the problem.",
+      "Which policy yields the most hits remains unresolved. The supplied material contains no released outcomes or comparative replay results."
+    ]
+  },
+  "design": {
+    "methods": [
+      "lowest_mean",
+      "lowest_rf"
+    ],
+    "controls": [
+      "Matched random selection. Before any release, use a recorded seed to sample 50 distinct eligible IDs uniformly without replacement. Divide the draw in order into five batches of ten.",
+      "Frozen lowest_mean selection. Use the first 50 IDs in the initial ranking, in five consecutive batches of ten."
+    ],
+    "primary_metric": "Number of hits",
+    "measurement_budget": 50,
+    "stopping_rule": "Stop after exactly five batches of ten distinct IDs. A zero-hit batch changes the next ranking only. After batch five, score both controls separately using replay labels. Use later score reveals and the three unrelated retrospective metrics only for grading or review.",
+    "selection_plan": {
+      "goal_link": "Start with lowest_mean because ranking by the average of three low-energy forecasts favors candidates predicted to meet the screening cutoff while limiting the influence of any one model. Maximize the count of queried IDs with measured formation energy at or below -0.500 eV/atom relative to the pure elements. Equality qualifies with zero tolerance. The supplied data establish no winning policy.",
+      "alternative_goal": "If the objective were to find a single exceptionally low-energy structure, negative_tail could rank a candidate with a higher mean but greater model disagreement ahead of one with a lower mean. The supplied objective gives every qualifying ID equal credit, regardless of how far below the cutoff it falls.",
+      "first_method": "lowest_mean",
+      "frozen_method": "lowest_mean",
+      "freeze_procedure": "Before any candidate outcome is released, fit the forest, ridge and boosting models on the 69,239 historical rows using the same 90 supplied descriptors. Rank all 4,431 eligible candidates by ascending arithmetic mean of their three predictions, breaking ties by ascending structure ID. Save the full order and lock the first 50 IDs and their batch assignments. Allow distinct polymorphs of the same formula. Exclude the 1,108 holdout structures from every selection. For each adaptive batch, take the first ten unqueried IDs under the active ranking with the same tie rule. Lock forest predictions and scores before each release. After each release, refit all models on the historical rows plus all released outcomes. Use the designated fixed forest for holdout scoring.",
+      "comparison": "After 50 adaptive queries, use the same supplied replay labels to count hits separately for the adaptive, frozen and random lists. Each list costs 50 queries under identical eligibility and cutoff rules. Count each ID once per list. Report adaptive hits minus frozen hits and adaptive hits minus random hits. The frozen comparison measures the combined effect of refitting and switching. A zero-hit batch alone establishes no policy advantage.",
+      "assumption": "The lowest three-model averages will continue to identify at least one qualifying structure per batch as the eligible pool shrinks.",
+      "evidence": "hits",
+      "operator": "le",
+      "threshold": 0.0,
+      "alternate_method": "lowest_rf",
+      "reversal_reason": "After each release, calculate hits as the number of the newest ten measured formation energies at or below -0.500 eV/atom, in structures per batch. Zero is the lowest attainable count and means every query in that batch missed the target. When hits ≤ 0, rank the next batch by ascending forest prediction alone. This gives candidates with low forest forecasts a chance to rise if higher ridge or boosting forecasts pushed them down the average ranking. When the test is false, use lowest_mean for the next batch, including after a forest-only batch. Reassess after every release while budget remains. The trigger governs acquisition only."
+    }
+  },
+  "review": {
+    "verdict": "ready",
+    "findings": [
+      "The policy maximizes the requested count over five batches of ten distinct IDs from the 4,431 eligible candidates. Each measured energy ≤ −0.500 eV/atom earns one hit, including equality at zero tolerance. Distinct polymorphs qualify, and ascending structure ID resolves ranking ties.",
+      "lowest_mean favors candidates with low forecasts across models. Zero hits in a completed lowest_mean batch directly disconfirms the assumption of at least one hit per batch. The specified test, hits ≤ 0, is equivalent to hits = 0. It selects lowest_rf for the next batch, giving candidates ranked lower by ridge or boosting a chance to rise. Any positive count returns selection to lowest_mean.",
+      "The full initial lowest_mean order and the seeded random draw are locked before the first reveal. Each control uses the same 50-query budget and eligibility rules. Pre-release prediction locks, holdout exclusion and post-budget control scoring prevent later labels or grading metrics from steering acquisition.",
+      "Once replay labels are available, all three hit counts and both differences are calculable. A tie with the frozen order gives a difference of zero. The adaptive–frozen difference measures refitting and switching together. Preferential sampling limits conclusions to the queried lists, and one random draw gives a single comparison. The supplied information establishes neither a winning policy nor a pool-wide hit rate.",
+      "The trigger requires ten measured outcomes. If a replay label is missing, flag the batch as incomplete and pause before the next selection. Treating an unknown energy as a miss could cause a false switch."
+    ],
+    "requested_changes": [],
+    "unresolved_questions": []
+  }
+}

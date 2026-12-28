@@ -1,0 +1,16 @@
+[project]
+experiment_id = "query-screen"
+[scientific_goal]
+target = "Find the most low-energy candidate structures with 50 queries."
+unit = "eV/atom"
+criterion = "Acquired structure IDs with formation energy at or below -0.500 eV/atom. Equality qualifies. Maximize their count among 50 distinct queries."
+[scientific_goal.selection]
+metric = "Number of hits"
+direction = "maximize"
+budget = 50
+population = "Queried structures from the 4431-member candidate pool."
+[scientific_goal.decision]
+kind="threshold"
+boundary=-0.5
+tie="below"
+rationale="Coordinator-defined screening cutoff relative to pure elements."

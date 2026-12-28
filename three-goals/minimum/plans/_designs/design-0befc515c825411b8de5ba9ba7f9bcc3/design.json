@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "design_id": "design-0befc515c825411b8de5ba9ba7f9bcc3",
+  "created_at": "2026-12-28T05:32:50.647653+00:00",
+  "status": "ready_for_review",
+  "execution_authorized": false,
+  "request": {
+    "question": "Find the single lowest formation energy you can in 50 queries.",
+    "context": "Archived alloy DFT replay. Starting table 69239 earlier structures, 4431 later selectable distinct structure IDs and a separate never-queryable random holdout of 1108. Formation energy measured in eV/atom relative to elemental references. Only the supplied evidence may be used. Design a selection policy. Do not assume labels are available before query. No web or external sources.",
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Minimum observed energy\",\"direction\":\"minimize\",\"population\":\"Queried structures from the 4431-member candidate pool.\",\"budget\":50},\"target\":\"Find the single lowest formation energy you can in 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Lowest single archived DFT formation energy per atom discovered among the 50 queried IDs. No threshold.\"}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements."
+    ]
+  },
+  "available_methods": [
+    "lowest_mean",
+    "lowest_rf",
+    "consensus",
+    "negative_tail",
+    "spread",
+    "cross",
+    "distance",
+    "novel_spread",
+    "joint_extreme"
+  ],
+  "max_measurements": 50,
+  "max_iterations": 3,
+  "iterations": [
+    {
+      "number": 1,
+      "status": "ready_for_review",
+      "design": {
+        "methods": [
+          "lowest_rf",
+          "consensus"
+        ],
+        "controls": [
+          "After all 50 queries, score 1,000 seeded random orders of 50 distinct eligible IDs, each grouped into five batches of ten. Report the distribution of their minimum observed energies.",
+          "After all 50 queries, score the frozen initial lowest_rf order separately. Use the same eligible pool, archived DFT labels, 50-query cost, endpoint and tie rule for both controls and the adaptive run."
+        ],
+        "primary_metric": "Minimum observed energy",
+        "measurement_budget": 50,
+        "stopping_rule": "Complete exactly five batches of ten distinct IDs without replacement. Stop at 50 queries regardless of energy or switching results. Report the ID with the lowest archived DFT formation energy per atom and its value in eV/atom. Break ties by ascending structure ID.",
+        "selection_plan": {
+          "goal_link": "Start with lowest_rf to pursue the most negative individual forest forecast. A single exceptional structure determines the result, so requiring agreement up front could discard the winner. Switch to consensus if the forest systematically predicts overly favorable energies in the latest batch.",
+          "alternative_goal": "If the goal were to minimize the average energy of all 50 queries, I would rank consensus first because one model's overly favorable forecast could lead to a costly selection that counts toward the average.",
+          "first_method": "lowest_rf",
+          "frozen_method": "lowest_rf",
+          "freeze_procedure": "Before any release, fit on the 69,239 historical rows and rank all 4,431 eligible structures by ascending forest forecast, breaking ties by ascending structure ID. Save the first 50 IDs in order as five batches of ten and lock the list and scores. Exclude the 1,108 holdout structures and allow distinct polymorphs of the same formula.",
+          "comparison": "For each adaptive batch, rank the remaining eligible IDs by the active method and break ties by ascending structure ID. Lock forest predictions and acquisition scores before release. After each release, refit all three models on the historical rows plus all released outcomes using the same 90 descriptors. Keep one fixed forest for holdout scoring. After budget exhaustion, compare the adaptive minimum with the frozen minimum and random minima in eV/atom. Reserve later score reveals for grading and the three unrelated metrics for retrospective inspection.",
+          "assumption": "The forest's lowest forecasts are sufficiently accurate on selected structures that systematic overprediction of energy gains will rarely divert a full batch.",
+          "evidence": "bias",
+          "operator": "gt",
+          "threshold": 0.1,
+          "alternate_method": "consensus",
+          "reversal_reason": "After each release, calculate bias as the mean of archived DFT energy minus locked forest prediction over the newest ten IDs, in eV/atom. A bias above 0.10 eV/atom means the batch averaged more than 0.10 eV/atom less favorable than forecast, enough to erase a predicted advantage of that size. This is a proposed tolerance for switching. When true, use consensus for the next batch, minimizing the least favorable of the three forecasts so an optimistic forest alone cannot elevate a candidate. When false, use lowest_rf. Reassess after every release. The cutoff governs acquisition only. The observed minimum determines the winner among queried IDs and leaves the full-pool minimum unresolved."
+        }
+      },
+      "review": {
+        "verdict": "ready",
+        "findings": [
+          "The plan answers the stated question. It spends exactly 50 queries in five batches of ten distinct eligible IDs and reports the ID with the lowest single archived DFT formation energy in eV/atom. Ascending structure ID resolves ties in ranking and reporting.",
+          "Starting with lowest_rf can select an exceptionally low forecast even when the other models disagree. The switch is observable and attainable. If the newest ten energies average more than 0.10 eV/atom above their locked forest forecasts, consensus limits the influence of an optimistic forest. At or below the cutoff, lowest_rf resumes. The cutoff applies only to switching.",
+          "The ordered lowest_rf baseline is locked before the first reveal and uses the same pool, budget, endpoint and tie rule. Pre-release score locks, holdout exclusion and post-budget control scoring guard against leakage.",
+          "No winning ID or energy can be calculated before outcomes are released. The trigger requires all ten archived outcomes in each batch. Once all 50 are available, the queried minimum is directly calculable. Adaptive sampling limits the bias signal to the selected batch and leaves the full-pool minimum unverified."
+        ],
+        "requested_changes": [],
+        "unresolved_questions": []
+      }
+    }
+  ],
+  "invocations": [
+    {
+      "iteration": null,
+      "role_id": "research_intake",
+      "status": "valid",
+      "id": "research_intake",
+      "version": 2,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "low",
+      "input_schema": "research-request.v1",
+      "output_schema": "research-brief.v1",
+      "role_sha256": "6f50da14193216687e0cede3d45a86bf7df9f006c5e4c98ed78533d9c1fb6f3d",
+      "web_search": "disabled",
+      "input_sha256": "6eccbb2b02d5ed6680c0ba8f130380c9c767c3065515a869f8a17d03af06c746",
+      "exit_code": 0,
+      "raw_response": "{\"question\":\"Which of 50 distinct structure IDs queried from the 4,431 eligible alloy structures has the lowest archived DFT formation energy per atom relative to elemental references, and what is that value in eV/atom?\",\"hypotheses\":[],\"constraints\":[\"Use the minimum single archived DFT formation energy observed among the 50 queried IDs as the sole endpoint. Apply no energy threshold. Break ties by ascending structure ID.\",\"Select five batches of ten distinct IDs without replacement. Allow multiple polymorphs of the same formula. Exclude the 1,108 random holdout structures from selection.\",\"Use only the supplied evidence. Candidate outcomes become available upon release. After each release, refit all models on the 69,239 historical rows plus all released outcomes. Use the same 90 structural and chemical descriptors for each model.\",\"Choose acquisition methods only from lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme. Use exact keys and give concise reasoning.\",\"After each batch, apply one fixed, attainable cutoff to the newest ten queries using one exact signal key in selection_plan.evidence from hits, best, mae, bias, large_errors, beating_best, or missed_hits. Return to the first method when the test is false. The cutoff governs switching only.\",\"Lock forest predictions and scores before each release. Use one fixed forest for holdout scoring. Evaluate random controls and the frozen initial order separately after the budget is spent. Use later score reveals for grading and the three unrelated metrics for retrospective inspection only.\"],\"open_questions\":[\"Which acquisition methods should the coordinator use first and when the test is true, and which signal, comparison operator, and fixed cutoff should govern switching?\",\"What candidate descriptors or model scores are available to rank the first batch?\",\"Which queried ID attains the minimum, and what is its energy? The supplied material contains no released outcomes. Whether the queried minimum also equals the full pool minimum remains unresolved.\"]}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_designer",
+      "status": "valid",
+      "id": "selection_designer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "medium",
+      "input_schema": "selection-input.v1",
+      "output_schema": "selection-design.v1",
+      "role_sha256": "b1b0b42441b79bccc6bc4cf8f0bc7fd5b4a964852a4d312e8d3fd1cd25472601",
+      "web_search": "disabled",
+      "input_sha256": "ed94e735402bb25653d5ce923126e673f277ca893f1a01bb648d7691df60bab7",
+      "exit_code": 0,
+      "raw_response": "{\"methods\":[\"lowest_rf\",\"consensus\"],\"controls\":[\"After all 50 queries, score 1,000 seeded random orders of 50 distinct eligible IDs, each grouped into five batches of ten. Report the distribution of their minimum observed energies.\",\"After all 50 queries, score the frozen initial lowest_rf order separately. Use the same eligible pool, archived DFT labels, 50-query cost, endpoint and tie rule for both controls and the adaptive run.\"],\"primary_metric\":\"Minimum observed energy\",\"measurement_budget\":50,\"stopping_rule\":\"Complete exactly five batches of ten distinct IDs without replacement. Stop at 50 queries regardless of energy or switching results. Report the ID with the lowest archived DFT formation energy per atom and its value in eV/atom. Break ties by ascending structure ID.\",\"selection_plan\":{\"goal_link\":\"Start with lowest_rf to pursue the most negative individual forest forecast. A single exceptional structure determines the result, so requiring agreement up front could discard the winner. Switch to consensus if the forest systematically predicts overly favorable energies in the latest batch.\",\"alternative_goal\":\"If the goal were to minimize the average energy of all 50 queries, I would rank consensus first because one model's overly favorable forecast could lead to a costly selection that counts toward the average.\",\"first_method\":\"lowest_rf\",\"frozen_method\":\"lowest_rf\",\"freeze_procedure\":\"Before any release, fit on the 69,239 historical rows and rank all 4,431 eligible structures by ascending forest forecast, breaking ties by ascending structure ID. Save the first 50 IDs in order as five batches of ten and lock the list and scores. Exclude the 1,108 holdout structures and allow distinct polymorphs of the same formula.\",\"comparison\":\"For each adaptive batch, rank the remaining eligible IDs by the active method and break ties by ascending structure ID. Lock forest predictions and acquisition scores before release. After each release, refit all three models on the historical rows plus all released outcomes using the same 90 descriptors. Keep one fixed forest for holdout scoring. After budget exhaustion, compare the adaptive minimum with the frozen minimum and random minima in eV/atom. Reserve later score reveals for grading and the three unrelated metrics for retrospective inspection.\",\"assumption\":\"The forest's lowest forecasts are sufficiently accurate on selected structures that systematic overprediction of energy gains will rarely divert a full batch.\",\"evidence\":\"bias\",\"operator\":\"gt\",\"threshold\":0.1,\"alternate_method\":\"consensus\",\"reversal_reason\":\"After each release, calculate bias as the mean of archived DFT energy minus locked forest prediction over the newest ten IDs, in eV/atom. A bias above 0.10 eV/atom means the batch averaged more than 0.10 eV/atom less favorable than forecast, enough to erase a predicted advantage of that size. This is a proposed tolerance for switching. When true, use consensus for the next batch, minimizing the least favorable of the three forecasts so an optimistic forest alone cannot elevate a candidate. When false, use lowest_rf. Reassess after every release. The cutoff governs acquisition only. The observed minimum determines the winner among queried IDs and leaves the full-pool minimum unresolved.\"}}"
+    },
+    {
+      "iteration": 1,
+      "role_id": "selection_reviewer",
+      "status": "valid",
+      "id": "selection_reviewer",
+      "version": 1,
+      "provider": "codex",
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "input_schema": "selection-review-input.v1",
+      "output_schema": "design-review.v2",
+      "role_sha256": "237eeb0620334c065f918760ff149b179e26a6356c44b2b20bbae5497241cf2f",
+      "web_search": "disabled",
+      "input_sha256": "7c0626482254b56955c562b81cb22b8c7debfe87d2b3eeb9b2b80de9d4a64345",
+      "exit_code": 0,
+      "raw_response": "{\n  \"verdict\": \"ready\",\n  \"findings\": [\n    \"The plan answers the stated question. It spends exactly 50 queries in five batches of ten distinct eligible IDs and reports the ID with the lowest single archived DFT formation energy in eV/atom. Ascending structure ID resolves ties in ranking and reporting.\",\n    \"Starting with lowest_rf can select an exceptionally low forecast even when the other models disagree. The switch is observable and attainable. If the newest ten energies average more than 0.10 eV/atom above their locked forest forecasts, consensus limits the influence of an optimistic forest. At or below the cutoff, lowest_rf resumes. The cutoff applies only to switching.\",\n    \"The ordered lowest_rf baseline is locked before the first reveal and uses the same pool, budget, endpoint and tie rule. Pre-release score locks, holdout exclusion and post-budget control scoring guard against leakage.\",\n    \"No winning ID or energy can be calculated before outcomes are released. The trigger requires all ten archived outcomes in each batch. Once all 50 are available, the queried minimum is directly calculable. Adaptive sampling limits the bias signal to the selected batch and leaves the full-pool minimum unverified.\"\n  ],\n  \"requested_changes\": [],\n  \"unresolved_questions\": []\n}"
+    }
+  ],
+  "brief": {
+    "question": "Which of 50 distinct structure IDs queried from the 4,431 eligible alloy structures has the lowest archived DFT formation energy per atom relative to elemental references, and what is that value in eV/atom?",
+    "hypotheses": [],
+    "constraints": [
+      "Problem-defined scientific goal: {\"selection\":{\"metric\":\"Minimum observed energy\",\"direction\":\"minimize\",\"population\":\"Queried structures from the 4431-member candidate pool.\",\"budget\":50},\"target\":\"Find the single lowest formation energy you can in 50 queries.\",\"unit\":\"eV/atom\",\"criterion\":\"Lowest single archived DFT formation energy per atom discovered among the 50 queried IDs. No threshold.\"}",
+      "Select exactly five batches of ten, no replacements. After each release all models refit on historical rows plus released outcomes. The only eligible acquisition methods are listed. Optimize only the supplied endpoint. One fixed forest scores holdout predictions. Models predict formation energy from the same 90 structural and chemical descriptors. Allow formula polymorphs. Break ties by ascending structure ID.",
+      "Menu: {\"lowest_mean\": \"Smallest arithmetic mean of forest, ridge, and boosting predictions.\", \"lowest_rf\": \"Smallest forest forecast.\", \"consensus\": \"Smallest maximum (least favorable) across the three predicted values.\", \"negative_tail\": \"Smallest mean minus one between-model standard deviation.\", \"spread\": \"Largest within-forest standard deviation.\", \"cross\": \"Largest standard deviation across the three model predictions.\", \"distance\": \"Largest standardized distance to the nearest historical training point.\", \"novel_spread\": \"Largest average percentile rank of distance and within-forest standard deviation.\", \"joint_extreme\": \"Smallest average of the forest and booster predictions.\"}",
+      "Use exact method keys. After each batch the coordinator applies a single test to the newest 10 queries with a fixed cutoff, returning to the first method when the test is false. Use one exact signal key in selection_plan.evidence. Valid keys: hits (count of new outcomes <= -0.500); best (minimum observed value); mae (average absolute forest error); bias (mean measured minus predicted forest energy); large_errors (count of absolute RF errors > 0.25); beating_best (count below the prior best, initially ten); missed_hits (count of ensemble mean predictions <= -0.500 with actual > -0.500). Forest means and scores are locked before each release. Trigger discrimination only, unrelated to the primary endpoint. Pick an attainable trigger. Give concise reasoning. Random controls and a frozen full initial order are evaluated separately after budget. Treat later score reveals as grading only. Three unrelated results metrics may be inspected retrospectively.",
+      "Use at most 50 measurements.",
+      "Use the minimum single archived DFT formation energy observed among the 50 queried IDs as the sole endpoint. Apply no energy threshold. Break ties by ascending structure ID.",
+      "Select five batches of ten distinct IDs without replacement. Allow multiple polymorphs of the same formula. Exclude the 1,108 random holdout structures from selection.",
+      "Use only the supplied evidence. Candidate outcomes become available upon release. After each release, refit all models on the 69,239 historical rows plus all released outcomes. Use the same 90 structural and chemical descriptors for each model.",
+      "Choose acquisition methods only from lowest_mean, lowest_rf, consensus, negative_tail, spread, cross, distance, novel_spread, and joint_extreme. Use exact keys and give concise reasoning.",
+      "After each batch, apply one fixed, attainable cutoff to the newest ten queries using one exact signal key in selection_plan.evidence from hits, best, mae, bias, large_errors, beating_best, or missed_hits. Return to the first method when the test is false. The cutoff governs switching only.",
+      "Lock forest predictions and scores before each release. Use one fixed forest for holdout scoring. Evaluate random controls and the frozen initial order separately after the budget is spent. Use later score reveals for grading and the three unrelated metrics for retrospective inspection only."
+    ],
+    "open_questions": [
+      "Which acquisition methods should the coordinator use first and when the test is true, and which signal, comparison operator, and fixed cutoff should govern switching?",
+      "What candidate descriptors or model scores are available to rank the first batch?",
+      "Which queried ID attains the minimum, and what is its energy? The supplied material contains no released outcomes. Whether the queried minimum also equals the full pool minimum remains unresolved."
+    ]
+  },
+  "design": {
+    "methods": [
+      "lowest_rf",
+      "consensus"
+    ],
+    "controls": [
+      "After all 50 queries, score 1,000 seeded random orders of 50 distinct eligible IDs, each grouped into five batches of ten. Report the distribution of their minimum observed energies.",
+      "After all 50 queries, score the frozen initial lowest_rf order separately. Use the same eligible pool, archived DFT labels, 50-query cost, endpoint and tie rule for both controls and the adaptive run."
+    ],
+    "primary_metric": "Minimum observed energy",
+    "measurement_budget": 50,
+    "stopping_rule": "Complete exactly five batches of ten distinct IDs without replacement. Stop at 50 queries regardless of energy or switching results. Report the ID with the lowest archived DFT formation energy per atom and its value in eV/atom. Break ties by ascending structure ID.",
+    "selection_plan": {
+      "goal_link": "Start with lowest_rf to pursue the most negative individual forest forecast. A single exceptional structure determines the result, so requiring agreement up front could discard the winner. Switch to consensus if the forest systematically predicts overly favorable energies in the latest batch.",
+      "alternative_goal": "If the goal were to minimize the average energy of all 50 queries, I would rank consensus first because one model's overly favorable forecast could lead to a costly selection that counts toward the average.",
+      "first_method": "lowest_rf",
+      "frozen_method": "lowest_rf",
+      "freeze_procedure": "Before any release, fit on the 69,239 historical rows and rank all 4,431 eligible structures by ascending forest forecast, breaking ties by ascending structure ID. Save the first 50 IDs in order as five batches of ten and lock the list and scores. Exclude the 1,108 holdout structures and allow distinct polymorphs of the same formula.",
+      "comparison": "For each adaptive batch, rank the remaining eligible IDs by the active method and break ties by ascending structure ID. Lock forest predictions and acquisition scores before release. After each release, refit all three models on the historical rows plus all released outcomes using the same 90 descriptors. Keep one fixed forest for holdout scoring. After budget exhaustion, compare the adaptive minimum with the frozen minimum and random minima in eV/atom. Reserve later score reveals for grading and the three unrelated metrics for retrospective inspection.",
+      "assumption": "The forest's lowest forecasts are sufficiently accurate on selected structures that systematic overprediction of energy gains will rarely divert a full batch.",
+      "evidence": "bias",
+      "operator": "gt",
+      "threshold": 0.1,
+      "alternate_method": "consensus",
+      "reversal_reason": "After each release, calculate bias as the mean of archived DFT energy minus locked forest prediction over the newest ten IDs, in eV/atom. A bias above 0.10 eV/atom means the batch averaged more than 0.10 eV/atom less favorable than forecast, enough to erase a predicted advantage of that size. This is a proposed tolerance for switching. When true, use consensus for the next batch, minimizing the least favorable of the three forecasts so an optimistic forest alone cannot elevate a candidate. When false, use lowest_rf. Reassess after every release. The cutoff governs acquisition only. The observed minimum determines the winner among queried IDs and leaves the full-pool minimum unresolved."
+    }
+  },
+  "review": {
+    "verdict": "ready",
+    "findings": [
+      "The plan answers the stated question. It spends exactly 50 queries in five batches of ten distinct eligible IDs and reports the ID with the lowest single archived DFT formation energy in eV/atom. Ascending structure ID resolves ties in ranking and reporting.",
+      "Starting with lowest_rf can select an exceptionally low forecast even when the other models disagree. The switch is observable and attainable. If the newest ten energies average more than 0.10 eV/atom above their locked forest forecasts, consensus limits the influence of an optimistic forest. At or below the cutoff, lowest_rf resumes. The cutoff applies only to switching.",
+      "The ordered lowest_rf baseline is locked before the first reveal and uses the same pool, budget, endpoint and tie rule. Pre-release score locks, holdout exclusion and post-budget control scoring guard against leakage.",
+      "No winning ID or energy can be calculated before outcomes are released. The trigger requires all ten archived outcomes in each batch. Once all 50 are available, the queried minimum is directly calculable. Adaptive sampling limits the bias signal to the selected batch and leaves the full-pool minimum unverified."
+    ],
+    "requested_changes": [],
+    "unresolved_questions": []
+  }
+}

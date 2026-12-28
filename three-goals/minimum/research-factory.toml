@@ -1,0 +1,11 @@
+[project]
+experiment_id = "query-minimum"
+[scientific_goal]
+target = "Find the single lowest formation energy you can in 50 queries."
+unit = "eV/atom"
+criterion = "Lowest single archived DFT formation energy per atom discovered among the 50 queried IDs. No threshold."
+[scientific_goal.selection]
+metric = "Minimum observed energy"
+direction = "minimize"
+budget = 50
+population = "Queried structures from the 4431-member candidate pool."

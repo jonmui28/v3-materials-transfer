@@ -1,0 +1,21 @@
+{
+  "parent": "3173662d9e1055a0ddb9668416654fc22636f612",
+  "plans": {
+    "screen": "926b9f3e192a2bfe8e89bdcc3a0cad0cf5342c1f5edec2330aa8031992473cdf",
+    "minimum": "2c7dd8e0e8f4b02f857243accdbb6ca254fdfe4364d31280346227fabccdd7af",
+    "accuracy": "c3dca4a43ef57ee11d5d1104da70005bec549e1332b32d54e42ae16dd8757b54"
+  },
+  "initial_forecast": "910f8c96fea57417855d6402ca2de8e72eceed795f18d41e03e027c192a786c8",
+  "goal_files": {
+    "screen": "db0556e3a32e9ffdad500a6733c4cf5bd521123c3dce7ca58976cc42a998c1aa",
+    "minimum": "0c47b4f1db87f2f4e922e5afd5c687252907140ed4bfb5c1084db4b5d17f64c3",
+    "accuracy": "a38c2f4178ad964dd0655d00e2d6b0b9cb69c24e0fccc92c6ca02e5227c3d696"
+  },
+  "implementation": "e1d9964cd57fd9b55f54e47a0adf7510497993cc2597ce36cb17a2f2d760a918",
+  "model": "ce716a647d7eedf1c77a02008cbff814da14a10ff189967f4d00e99a9e871ee8",
+  "primary": "Declare each goal separately and cross-score every 50-query list on hits at or below -0.5, minimum measured energy, and held-out MAE with same RF. Lower favors minimum and MAE. Higher favors hits. Ties count as such. Report exact overlap, goal rankings, evidence-triggered switches, paired frozen differences and a refit-only diagnostic.",
+  "controls": "Save the full initial order for each goal; separately refit with the first method only. Uniform seeded numpy default_rng(s).permutation over the prepared ID order. Matched 50-label controls. Screen designated seed 0 and all ten earlier random controls 101 to 110, minimum seeds 0 to 999; accuracy seeds 0 to 99. Grade retrospectively under the same split, with no outcomes returned to the other arms. Reuse identical trajectories by ordered prefix. Additional cross scoring and ablations are exploratory.",
+  "tie": "ascending ID. A score change that leaves rankings unchanged does not demonstrate adaptation.",
+  "queries": 50,
+  "batch_size": 10
+}
