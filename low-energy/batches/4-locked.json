@@ -1,0 +1,136 @@
+{
+  "batch": 4,
+  "policy": "mean",
+  "previous_false_positives": 2,
+  "offset": {
+    "rf": -0.06624899524150413,
+    "ridge": -0.12465414939526548,
+    "boost": -0.14235950123166835
+  },
+  "picks": [
+    {
+      "id": "mp-1071737",
+      "formula": "YZnGa",
+      "prediction": {
+        "rf": -0.48415963261501743,
+        "ridge": -0.717112045118296,
+        "boost": -0.5716657105489908
+      },
+      "score": -0.7020666780502474,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1094898",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4697147918623244,
+        "ridge": -0.6982348537895248,
+        "boost": -0.6017643183511169
+      },
+      "score": -0.700992203290468,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1078813",
+      "formula": "YZnPd",
+      "prediction": {
+        "rf": -0.6860798536494721,
+        "ridge": -0.44351827790919574,
+        "boost": -0.6107923694252626
+      },
+      "score": -0.6912177156174563,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1186962",
+      "formula": "Sc2ZnPd",
+      "prediction": {
+        "rf": -0.6965817558286829,
+        "ridge": -0.4983404687664732,
+        "boost": -0.5441294170201375
+      },
+      "score": -0.6907714291612438,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1094260",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4442449828466995,
+        "ridge": -0.6928268648576273,
+        "boost": -0.6017643183511169
+      },
+      "score": -0.6906996039746272,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1227571",
+      "formula": "Ca4GaSn3",
+      "prediction": {
+        "rf": -0.5701670586253393,
+        "ridge": -0.6001310854682536,
+        "boost": -0.5649101785883848
+      },
+      "score": -0.6894903228501384,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1094874",
+      "formula": "ZrSn",
+      "prediction": {
+        "rf": -0.4694481124984854,
+        "ridge": -0.667153528820815,
+        "boost": -0.5917605939037113
+      },
+      "score": -0.6872082936971499,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1207436",
+      "formula": "Zr9Pd11",
+      "prediction": {
+        "rf": -0.6831815037614086,
+        "ridge": -0.4500393888442591,
+        "boost": -0.5938544845330023
+      },
+      "score": -0.6867793410023694,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1071720",
+      "formula": "ScZnPd",
+      "prediction": {
+        "rf": -0.6578279374023609,
+        "ridge": -0.40593213621127755,
+        "boost": -0.6339980437663595
+      },
+      "score": -0.6770069210828119,
+      "predicted_hit": true
+    },
+    {
+      "id": "mp-1187836",
+      "formula": "YCdRh2",
+      "prediction": {
+        "rf": -0.6567727925260417,
+        "ridge": -0.4971697253832097,
+        "boost": -0.5287780777440637
+      },
+      "score": -0.6719944138405843,
+      "predicted_hit": true
+    }
+  ],
+  "refit_rf_top10": [
+    "mp-1186951",
+    "mp-1215257",
+    "mp-1187751",
+    "mp-1187444",
+    "mp-1186955",
+    "mp-1207608",
+    "mp-1097260",
+    "mp-1186962",
+    "mp-1194450",
+    "mp-1192673"
+  ],
+  "eligible": 4401,
+  "forecasts_digest": "e1f5847ed41829d127116bb72e60d8deb218332ceac344b3c7811912ce813e6f"
+}
