@@ -1,0 +1,139 @@
+{
+  "batch": 5,
+  "outcomes": [
+    {
+      "id": "mp-1207711",
+      "formula": "Y2(Al3Rh)3",
+      "prediction": {
+        "rf": -0.736922474155175,
+        "ridge": -0.4019742051856994,
+        "boost": -0.6302712337122929
+      },
+      "score": -0.666140752300447,
+      "predicted_hit": true,
+      "measured": -0.8370344759523799,
+      "hit": true
+    },
+    {
+      "id": "mp-1228005",
+      "formula": "BaGaSn",
+      "prediction": {
+        "rf": -0.5039862115185578,
+        "ridge": -0.6013295361463702,
+        "boost": -0.5667488073239633
+      },
+      "score": -0.6337729662790217,
+      "predicted_hit": true,
+      "measured": -0.5128021291666668,
+      "hit": true
+    },
+    {
+      "id": "mp-1207775",
+      "formula": "Y2(Ga3Rh)3",
+      "prediction": {
+        "rf": -0.5986964584834829,
+        "ridge": -0.39805975101256763,
+        "boost": -0.6689127303930475
+      },
+      "score": -0.6316410945790906,
+      "predicted_hit": true,
+      "measured": -0.7134489318452378,
+      "hit": true
+    },
+    {
+      "id": "mp-1194154",
+      "formula": "Sc6Al16Rh7",
+      "prediction": {
+        "rf": -0.6433197153230928,
+        "ridge": -0.307367143093459,
+        "boost": -0.7084596495360801
+      },
+      "score": -0.6294669506002685,
+      "predicted_hit": true,
+      "measured": -0.8293289617241373,
+      "hit": true
+    },
+    {
+      "id": "mp-1207714",
+      "formula": "Y2(Al3Pd)3",
+      "prediction": {
+        "rf": -0.5894232377228521,
+        "ridge": -0.46962311847427607,
+        "boost": -0.5976535417898884
+      },
+      "score": -0.6286514139450633,
+      "predicted_hit": true,
+      "measured": -0.6949512848809525,
+      "hit": true
+    },
+    {
+      "id": "mp-1207608",
+      "formula": "YZnRh",
+      "prediction": {
+        "rf": -0.7395765347703993,
+        "ridge": -0.3434007292992671,
+        "boost": -0.5691275049017633
+      },
+      "score": -0.6271197042732012,
+      "predicted_hit": true,
+      "measured": -0.7226493688888892,
+      "hit": true
+    },
+    {
+      "id": "mp-1188059",
+      "formula": "ZrGaRu2",
+      "prediction": {
+        "rf": -0.6273039061186362,
+        "ridge": -0.4089655922205573,
+        "boost": -0.6013330478957729
+      },
+      "score": -0.6222856300277132,
+      "predicted_hit": true,
+      "measured": -0.5385582093750001,
+      "hit": true
+    },
+    {
+      "id": "mp-1095491",
+      "formula": "YCoSn",
+      "prediction": {
+        "rf": -0.6144228061548236,
+        "ridge": -0.4408137083173096,
+        "boost": -0.5734853223033033
+      },
+      "score": -0.6193253935412033,
+      "predicted_hit": true,
+      "measured": -0.4948058188888886,
+      "hit": false
+    },
+    {
+      "id": "mp-1216091",
+      "formula": "Y2Ga3Ni",
+      "prediction": {
+        "rf": -0.5269621736894835,
+        "ridge": -0.5055140017331681,
+        "boost": -0.5955026004719157
+      },
+      "score": -0.6190777065809135,
+      "predicted_hit": true,
+      "measured": -0.6336356426388896,
+      "hit": true
+    },
+    {
+      "id": "mp-1192673",
+      "formula": "Zr6Al16Rh7",
+      "prediction": {
+        "rf": -0.7424204135124101,
+        "ridge": -0.2165020748903168,
+        "boost": -0.6689229766040689
+      },
+      "score": -0.6190332696183231,
+      "predicted_hit": true,
+      "measured": -0.8283660468965518,
+      "hit": true
+    }
+  ],
+  "hits": 9,
+  "predicted": 10,
+  "false_positives": 1,
+  "next_rule": null
+}
