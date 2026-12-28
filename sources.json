@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Active learning in materials science with emphasis on adaptive sampling using uncertainties for targeted design",
+    "url": "https://doi.org/10.1038/s41524-019-0153-8",
+    "text": "2019. Curator abstract digest. Sequential selection of materials experiments can use different utility functions and uncertainty estimates to economize expensive measurements. The review focuses on targeted design."
+  },
+  {
+    "title": "Including crystal structure attributes in machine learning models of formation energies via Voronoi tessellations",
+    "url": "https://doi.org/10.1103/PhysRevB.96.024104",
+    "text": "2017. Curator digest. Composition and attributes of local environments derived from crystal structures using Voronoi tessellations can be used as model inputs for formation enthalpy prediction from DFT records."
+  }
+]

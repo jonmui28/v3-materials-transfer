@@ -1,0 +1,6 @@
+[project]
+experiment_id = "formation-transfer"
+[scientific_goal]
+target = "Predict DFT formation energy per atom across new metallic crystalline compounds in a later database snapshot, including positive and negative formation energies."
+unit = "eV/atom"
+criterion = "Reduce mean absolute error on an untouched, fixed random holdout compared with repeated random acquisition using identical training rows, model and 50 released labels. Report replicate variability and separate evidence of failure from a causal explanation. No classification."

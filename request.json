@@ -1,0 +1,9 @@
+{
+  "question": "Which new compounds would you measure in sequence to improve formation-energy forecasts under a strict calculation budget? Test the reasoning that supports your choices.",
+  "context": "Historical simulation. Existing tabulated composition and structure descriptors and formation energies are available. A later collection has the same descriptors but hidden labels. The evaluator controls access. Use only the supplied sources or original reasoning.",
+  "constraints": [
+    "Exactly five batches of ten distinct new compounds. Final grading labels are never queryable.",
+    "A fixed random forest is the scoring model. Available acquisition strategies include uniform random, chemically diverse points, distance to historical support, model spread across different algorithms, within-forest uncertainty, or a blend. Select your own preferred policy and state when to switch after each batch. Compare plausible competing explanations and explain how to audit them.",
+    "The cost budget applies to your policy. The separate grader runs repeated random controls. Scores must be withheld until the last decision."
+  ]
+}
