@@ -1,5 +1,7 @@
 """Run only after all five policy batches have been frozen. No control measurements are returned to agents."""
-from model import fit, prepare
+import runpy
+model = runpy.run_path('model.py')
+fit, prepare = model['fit'], model['prepare']
 import sys
 import json
 import numpy as np

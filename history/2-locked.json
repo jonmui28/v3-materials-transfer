@@ -1,0 +1,254 @@
+{
+  "round": 2,
+  "available": 4421,
+  "prior_scores": {
+    "blend": 0.0004772379982815045,
+    "random": 0.0,
+    "distance": 0.023106049551538728,
+    "diversity": -0.09480632679390126,
+    "spread": 0.019420578138791264,
+    "cross": -0.022767015396433672
+  },
+  "policy": "distance",
+  "medians": {
+    "distance": 3.9520956450852243,
+    "spread": 0.20482361494312415,
+    "cross": 0.1544629604318736
+  },
+  "pool_confident_far": 0.16331146799366658,
+  "chemical_gap": 0.8024315203510252,
+  "random_gap": 0.5569103993607438,
+  "picks": [
+    {
+      "id": "mp-1097314",
+      "index": 2188,
+      "formula": "MnGaFe2",
+      "policy": "distance",
+      "signals": {
+        "rf": 1.725871298318356,
+        "ridge": 1.1392327891428102,
+        "boost": 0.7702658044424339,
+        "distance": 20.406858910680768,
+        "spread": 1.56415267202662,
+        "cross": 0.39348347927658206
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.983371040723982,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.5,
+        "spread": 0.9667420814479638,
+        "cross": 0.9049773755656109
+      }
+    },
+    {
+      "id": "mp-1096088",
+      "index": 1932,
+      "formula": "Nb2MoRu",
+      "policy": "distance",
+      "signals": {
+        "rf": 2.6428961945988236,
+        "ridge": 1.151987102738557,
+        "boost": 0.5390602713089417,
+        "distance": 20.272295378053116,
+        "spread": 1.5073364532029776,
+        "cross": 0.8834663304282325
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.8150033944331296,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.6512785698121747,
+        "spread": 0.9574564381081693,
+        "cross": 0.9993211133740665
+      }
+    },
+    {
+      "id": "mp-1097476",
+      "index": 2235,
+      "formula": "ZrScCo2",
+      "policy": "distance",
+      "signals": {
+        "rf": 2.1415329243929593,
+        "ridge": 0.8562667155398296,
+        "boost": 0.4931937418208488,
+        "distance": 20.093327351965964,
+        "spread": 1.437671456092977,
+        "cross": 0.7071659614001774
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.8347668628338615,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.6970348574015391,
+        "spread": 0.9449977365323676,
+        "cross": 0.9927569035762789
+      }
+    },
+    {
+      "id": "mp-1096315",
+      "index": 2002,
+      "formula": "Ti2FeCo",
+      "policy": "distance",
+      "signals": {
+        "rf": 2.2763960674289128,
+        "ridge": 1.2694327277361668,
+        "boost": 0.5932365676408023,
+        "distance": 20.04962064575795,
+        "spread": 1.516014674301305,
+        "cross": 0.691555598804435
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.6011999094407969,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.22300203758206927,
+        "spread": 0.9587955625990491,
+        "cross": 0.9911704776997963
+      }
+    },
+    {
+      "id": "mp-1097461",
+      "index": 2228,
+      "formula": "ZrAlFe2",
+      "policy": "distance",
+      "signals": {
+        "rf": 1.970697311070289,
+        "ridge": 0.6380621580998873,
+        "boost": 0.5334532622711945,
+        "distance": 19.670497879438688,
+        "spread": 1.3166632898243906,
+        "cross": 0.6542620888219847
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.5161911231884058,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.07223731884057971,
+        "spread": 0.9202898550724637,
+        "cross": 0.9852807971014492
+      }
+    },
+    {
+      "id": "mp-1096398",
+      "index": 2026,
+      "formula": "Zr2FeCo",
+      "policy": "distance",
+      "signals": {
+        "rf": 2.355682806719053,
+        "ridge": 1.2222763436421664,
+        "boost": 0.5706601810693512,
+        "distance": 19.446311227803836,
+        "spread": 1.5414877605794388,
+        "cross": 0.7375273710892163
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.5310872027180068,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.08097395243488109,
+        "spread": 0.962400906002265,
+        "cross": 0.9941109852774632
+      }
+    },
+    {
+      "id": "mp-1184151",
+      "index": 2607,
+      "formula": "Cs",
+      "policy": "distance",
+      "signals": {
+        "rf": 0.10212177575763315,
+        "ridge": 1.2839328246610224,
+        "boost": 0.338393424920115,
+        "distance": 19.39079561872015,
+        "spread": 0.23287716392493632,
+        "cross": 0.510614706230581
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.7991617580425918,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.8066379700951518,
+        "spread": 0.5833710919800634,
+        "cross": 0.9531037607612143
+      }
+    },
+    {
+      "id": "mp-3",
+      "index": 4337,
+      "formula": "Cs",
+      "policy": "distance",
+      "signals": {
+        "rf": 0.19085496739057292,
+        "ridge": 1.1845179051904624,
+        "boost": 0.354770941460196,
+        "distance": 19.356784350225766,
+        "spread": 0.12415144296566105,
+        "cross": 0.4349603435732065
+      },
+      "confident_far": true,
+      "utilities": {
+        "blend": 0.2928280081577158,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.0018128257421255382,
+        "spread": 0.16768638114661227,
+        "cross": 0.9274869703149785
+      }
+    },
+    {
+      "id": "mp-1096519",
+      "index": 2059,
+      "formula": "NbCuRh2",
+      "policy": "distance",
+      "signals": {
+        "rf": 1.665575610768507,
+        "ridge": 0.9339584566704644,
+        "boost": 0.41823917847199443,
+        "distance": 19.353452320818892,
+        "spread": 1.5474797434776,
+        "cross": 0.5117592977400239
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.6491387126019946,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.31640979147778786,
+        "spread": 0.9637352674524026,
+        "cross": 0.9535358114233907
+      }
+    },
+    {
+      "id": "mp-1097543",
+      "index": 2253,
+      "formula": "MnNb2Tc",
+      "policy": "distance",
+      "signals": {
+        "rf": 1.977493044964013,
+        "ridge": 1.1734934745192296,
+        "boost": 0.6693388237552251,
+        "distance": 19.325391708936827,
+        "spread": 1.6302009162116258,
+        "cross": 0.5387077838709903
+      },
+      "confident_far": false,
+      "utilities": {
+        "blend": 0.5489118113806393,
+        "random": 0.5,
+        "distance": 1.0,
+        "diversity": 0.10938562684198594,
+        "spread": 0.9768759918385853,
+        "cross": 0.9637270460213103
+      }
+    }
+  ],
+  "hash": "c071b154f560bda3abe345d2eaf253de8032f0fd0267e3c7885ed239f6b33b8f"
+}
