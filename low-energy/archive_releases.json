@@ -1,0 +1,2290 @@
+{
+  "mp-10157": {
+    "formula": "K",
+    "energy": 0.0123247769999998
+  },
+  "mp-1016238": {
+    "formula": "Mg3Sn",
+    "energy": -0.07003691875
+  },
+  "mp-1016242": {
+    "formula": "Mg3Ti",
+    "energy": 0.1775442416666663
+  },
+  "mp-1016280": {
+    "formula": "SrMg6Cr",
+    "energy": 0.2286740104166664
+  },
+  "mp-1016321": {
+    "formula": "SrMg6Nb",
+    "energy": 0.2764110554166663
+  },
+  "mp-1016332": {
+    "formula": "SrMg6Ga",
+    "energy": 0.0079156319791664
+  },
+  "mp-1016606": {
+    "formula": "Mg6NbCd",
+    "energy": 0.1221320274999997
+  },
+  "mp-1016639": {
+    "formula": "BaMg6Mo",
+    "energy": 0.2612545537499997
+  },
+  "mp-1021291": {
+    "formula": "LiMg6Cr",
+    "energy": 0.1369533908333333
+  },
+  "mp-1021345": {
+    "formula": "KBaMg6",
+    "energy": 0.1587800308749998
+  },
+  "mp-1021346": {
+    "formula": "KNaMg6",
+    "energy": 0.1778161044310344
+  },
+  "mp-1021365": {
+    "formula": "NaMg6Ti",
+    "energy": 0.187857105639368
+  },
+  "mp-1021379": {
+    "formula": "Mg6CrSn",
+    "energy": 0.0765730406250004
+  },
+  "mp-1021399": {
+    "formula": "Mg6NbSn",
+    "energy": 0.0723285681249996
+  },
+  "mp-1021414": {
+    "formula": "NaMg6Sn",
+    "energy": -0.0106344689439656
+  },
+  "mp-1021419": {
+    "formula": "CsMg6Ti",
+    "energy": 0.3103474073419539
+  },
+  "mp-1021423": {
+    "formula": "KMg6Ti",
+    "energy": 0.2372100379583335
+  },
+  "mp-1021496": {
+    "formula": "CsKMg6",
+    "energy": 0.2380310042586206
+  },
+  "mp-1021681": {
+    "formula": "Mg6VCd",
+    "energy": 0.1240124631250001
+  },
+  "mp-1021688": {
+    "formula": "Mg6NbV",
+    "energy": 0.2851091462499995
+  },
+  "mp-1021716": {
+    "formula": "SrMg6V",
+    "energy": 0.2508195804166662
+  },
+  "mp-1021721": {
+    "formula": "NaMg6Ni",
+    "energy": 0.1126064098060344
+  },
+  "mp-1022071": {
+    "formula": "Mg6CoMo",
+    "energy": 0.2941841418750002
+  },
+  "mp-1022095": {
+    "formula": "Mg6VCu",
+    "energy": 0.1763820443749999
+  },
+  "mp-1022100": {
+    "formula": "KMg6Cu",
+    "energy": 0.2323701208749999
+  },
+  "mp-1022102": {
+    "formula": "NaMg6Cu",
+    "energy": 0.0924453773060343
+  },
+  "mp-1022113": {
+    "formula": "Mg6CuSn",
+    "energy": -0.0080475725000002
+  },
+  "mp-1022124": {
+    "formula": "Mg6CuNi",
+    "energy": 0.0431490706249997
+  },
+  "mp-1022135": {
+    "formula": "CsMg6Co",
+    "energy": 0.2547897946336206
+  },
+  "mp-1022159": {
+    "formula": "Mg6CdFe",
+    "energy": 0.1154420043750001
+  },
+  "mp-1022205": {
+    "formula": "Mg6CrFe",
+    "energy": 0.2820718756250007
+  },
+  "mp-1022217": {
+    "formula": "Mg6NbFe",
+    "energy": 0.2138287456249998
+  },
+  "mp-1022246": {
+    "formula": "Mg6VFe",
+    "energy": 0.2877055987499997
+  },
+  "mp-1022476": {
+    "formula": "Mg6FeCo",
+    "energy": 0.2138227856249996
+  },
+  "mp-1022514": {
+    "formula": "BaMg6Zr",
+    "energy": 0.1083481987499999
+  },
+  "mp-1022545": {
+    "formula": "Mg6ZrTi",
+    "energy": 0.1083833327083332
+  },
+  "mp-1022599": {
+    "formula": "NaMg6Zn",
+    "energy": 0.0476756448060344
+  },
+  "mp-1022600": {
+    "formula": "Mg6ZnMo",
+    "energy": 0.1843742112499997
+  },
+  "mp-1022617": {
+    "formula": "Mg6ZrCu",
+    "energy": 0.0781153512500001
+  },
+  "mp-1022627": {
+    "formula": "YMg6Cr",
+    "energy": 0.1478827954166668
+  },
+  "mp-1022632": {
+    "formula": "YMg6Cd",
+    "energy": -0.0455885870833334
+  },
+  "mp-1022640": {
+    "formula": "Mg6ZnCu",
+    "energy": 0.015621366875
+  },
+  "mp-1022844": {
+    "formula": "YMg6Sn",
+    "energy": -0.1161977452083333
+  },
+  "mp-1022979": {
+    "formula": "Mg6MnSn",
+    "energy": 0.0463089177586204
+  },
+  "mp-1023161": {
+    "formula": "CaMg6Mo",
+    "energy": 0.1656544212500001
+  },
+  "mp-1023255": {
+    "formula": "CaMg6Sn",
+    "energy": -0.072842858125
+  },
+  "mp-1023266": {
+    "formula": "Mg6AlGa",
+    "energy": -0.0116554696875001
+  },
+  "mp-1023270": {
+    "formula": "Mg6AlGa",
+    "energy": -0.0120282409375001
+  },
+  "mp-1023278": {
+    "formula": "BaMg6Al",
+    "energy": 0.1023127168749999
+  },
+  "mp-1023301": {
+    "formula": "CaMg6Ti",
+    "energy": 0.1389879245833332
+  },
+  "mp-1023302": {
+    "formula": "Mg6AlCr",
+    "energy": 0.1226643906250002
+  },
+  "mp-1023338": {
+    "formula": "CaMg6Cu",
+    "energy": 0.0433845893750002
+  },
+  "mp-1023366": {
+    "formula": "CaYMg6",
+    "energy": -0.0516651870833335
+  },
+  "mp-1023395": {
+    "formula": "Mg6AlSn",
+    "energy": -0.0121742962499999
+  },
+  "mp-1023483": {
+    "formula": "Mg6AlZn",
+    "energy": 0.0107766762499998
+  },
+  "mp-1023499": {
+    "formula": "NaMg15",
+    "energy": 0.0304088227155174
+  },
+  "mp-1023501": {
+    "formula": "YMg6Al",
+    "energy": -0.0211082120833334
+  },
+  "mp-1023568": {
+    "formula": "CsMg15",
+    "energy": 0.1769465295043104
+  },
+  "mp-1026387": {
+    "formula": "Mg14TiGa",
+    "energy": 0.0230190368229168
+  },
+  "mp-1026412": {
+    "formula": "BaMg14Sn",
+    "energy": 0.0483226403125001
+  },
+  "mp-1026413": {
+    "formula": "KRbMg14",
+    "energy": 0.1794738812187499
+  },
+  "mp-1026508": {
+    "formula": "BaMg14Ga",
+    "energy": 0.05994040078125
+  },
+  "mp-1026512": {
+    "formula": "Mg14NbCd",
+    "energy": 0.0479102124999997
+  },
+  "mp-1026555": {
+    "formula": "SrMg14Cd",
+    "energy": 0.0260941608333333
+  },
+  "mp-1026650": {
+    "formula": "RbSrMg14",
+    "energy": 0.1434216941145834
+  },
+  "mp-1026652": {
+    "formula": "NaMg14Ga",
+    "energy": 0.0108543197467674
+  },
+  "mp-1026692": {
+    "formula": "RbNaMg14",
+    "energy": 0.1393803347467672
+  },
+  "mp-1026787": {
+    "formula": "LiMg14Ga",
+    "energy": -0.0322685956770831
+  },
+  "mp-1026855": {
+    "formula": "KBaMg14",
+    "energy": 0.1356215260625
+  },
+  "mp-1026859": {
+    "formula": "KMg14Ga",
+    "energy": 0.0710971918437501
+  },
+  "mp-1026868": {
+    "formula": "Mg14CrCu",
+    "energy": 0.0876108606250003
+  },
+  "mp-1026901": {
+    "formula": "Mg14NbCu",
+    "energy": 0.0883036137499999
+  },
+  "mp-1026903": {
+    "formula": "Mg14CoNi",
+    "energy": 0.0843866115624996
+  },
+  "mp-1026905": {
+    "formula": "BaMg14Cu",
+    "energy": 0.079475381875
+  },
+  "mp-1027847": {
+    "formula": "Mg14GaFe",
+    "energy": 0.0847881370312504
+  },
+  "mp-1027859": {
+    "formula": "BaMg14Fe",
+    "energy": 0.212273956875
+  },
+  "mp-1027885": {
+    "formula": "KMg14Fe",
+    "energy": 0.2305863554375
+  },
+  "mp-1027893": {
+    "formula": "Mg14ZnGa",
+    "energy": -0.0245614467187498
+  },
+  "mp-1027907": {
+    "formula": "Mg14FeSn",
+    "energy": 0.0454532809375001
+  },
+  "mp-1027948": {
+    "formula": "Mg14FeSn",
+    "energy": 0.0791695640625
+  },
+  "mp-1028051": {
+    "formula": "KYMg14",
+    "energy": 0.1051824437708335
+  },
+  "mp-1028063": {
+    "formula": "Mg14MnGa",
+    "energy": 0.0313456352855605
+  },
+  "mp-1028083": {
+    "formula": "CsYMg14",
+    "energy": 0.1632881622126436
+  },
+  "mp-1028100": {
+    "formula": "YMg14Co",
+    "energy": 0.0841919967708331
+  },
+  "mp-1028116": {
+    "formula": "CaMg14Mo",
+    "energy": 0.1258807824999999
+  },
+  "mp-1028146": {
+    "formula": "Mg14MnSn",
+    "energy": 0.0231126266918102
+  },
+  "mp-1028164": {
+    "formula": "CaMg14Zr",
+    "energy": 0.037544424375
+  },
+  "mp-1028184": {
+    "formula": "CaMg14Ni",
+    "energy": 0.0469267606249999
+  },
+  "mp-1028190": {
+    "formula": "CaMg14Al",
+    "energy": 0.0114776899999999
+  },
+  "mp-1028192": {
+    "formula": "Mg14MnAl",
+    "energy": 0.0530656082543101
+  },
+  "mp-1028193": {
+    "formula": "CaMg14Fe",
+    "energy": 0.1379966593749999
+  },
+  "mp-1028218": {
+    "formula": "NaMg14Al",
+    "energy": 0.0308731033405171
+  },
+  "mp-1028245": {
+    "formula": "Mg14MnCo",
+    "energy": 0.1779038141918101
+  },
+  "mp-1028255": {
+    "formula": "Mg14AlSn",
+    "energy": -0.0286818259374999
+  },
+  "mp-1028257": {
+    "formula": "SrMg14Al",
+    "energy": 0.0320579183333333
+  },
+  "mp-1028280": {
+    "formula": "SrMg14Sn",
+    "energy": 0.0152482905208335
+  },
+  "mp-1028289": {
+    "formula": "Mg14VCd",
+    "energy": 0.0610343737499996
+  },
+  "mp-1028301": {
+    "formula": "Mg14VMo",
+    "energy": 0.1878277037499995
+  },
+  "mp-1028312": {
+    "formula": "CsMg14V",
+    "energy": 0.2618372988793103
+  },
+  "mp-1028321": {
+    "formula": "Mg14VSn",
+    "energy": 0.0460621778124998
+  },
+  "mp-1028365": {
+    "formula": "Mg14TiNi",
+    "energy": 0.0713840997916666
+  },
+  "mp-1028382": {
+    "formula": "SrMg14Ni",
+    "energy": 0.0557566727083334
+  },
+  "mp-1028406": {
+    "formula": "BaMg14Co",
+    "energy": 0.1665054015624998
+  },
+  "mp-1028407": {
+    "formula": "Mg14CrCo",
+    "energy": 0.1455100471874999
+  },
+  "mp-1028418": {
+    "formula": "SrMg14Co",
+    "energy": 0.1040369342708333
+  },
+  "mp-1038832": {
+    "formula": "Mg3Cd",
+    "energy": -0.0268739749999999
+  },
+  "mp-1038862": {
+    "formula": "CaMg",
+    "energy": 0.0846800466666669
+  },
+  "mp-1038961": {
+    "formula": "CaMg",
+    "energy": 0.0562701800000002
+  },
+  "mp-1038975": {
+    "formula": "MgCd",
+    "energy": -0.0222706449999998
+  },
+  "mp-1039229": {
+    "formula": "Ca3Zn",
+    "energy": 0.0249392575
+  },
+  "mp-1039246": {
+    "formula": "MgCd",
+    "energy": -0.0721107316666665
+  },
+  "mp-1039293": {
+    "formula": "Mg3Cd",
+    "energy": -0.04978861
+  },
+  "mp-1039309": {
+    "formula": "Mg2Cd",
+    "energy": 0.00725369
+  },
+  "mp-1039318": {
+    "formula": "CaMg5",
+    "energy": 0.0108611099999998
+  },
+  "mp-1039368": {
+    "formula": "CaMg",
+    "energy": 0.0547645600000001
+  },
+  "mp-1039385": {
+    "formula": "Ca5Mg",
+    "energy": 0.0341785666666668
+  },
+  "mp-1039390": {
+    "formula": "Ca2Mg",
+    "energy": 0.0109822083333333
+  },
+  "mp-1039409": {
+    "formula": "CaMg3",
+    "energy": -0.0387362225
+  },
+  "mp-1039430": {
+    "formula": "CaMg",
+    "energy": -0.0131785516666663
+  },
+  "mp-1056004": {
+    "formula": "Mo",
+    "energy": 0.870799439999999
+  },
+  "mp-1059289": {
+    "formula": "Cr",
+    "energy": 0.3359241200000014
+  },
+  "mp-1061123": {
+    "formula": "TiAl",
+    "energy": -0.2653533766666678
+  },
+  "mp-1062893": {
+    "formula": "YPd2",
+    "energy": -0.6021203688888891
+  },
+  "mp-1063133": {
+    "formula": "CaPd2",
+    "energy": -0.3973255333333328
+  },
+  "mp-1066136": {
+    "formula": "YPd",
+    "energy": -0.9104060608333332
+  },
+  "mp-1066655": {
+    "formula": "K3Rh",
+    "energy": 0.5408394327499999
+  },
+  "mp-1068286": {
+    "formula": "Ca2CdPd2",
+    "energy": -0.6622349859999996
+  },
+  "mp-1070275": {
+    "formula": "Al3Tc2",
+    "energy": -0.1635914380000002
+  },
+  "mp-1071720": {
+    "formula": "ScZnPd",
+    "energy": -0.7225227683333332
+  },
+  "mp-1071737": {
+    "formula": "YZnGa",
+    "energy": -0.586434846388889
+  },
+  "mp-1072089": {
+    "formula": "Co",
+    "energy": 0.1993262750000006
+  },
+  "mp-1072429": {
+    "formula": "Ga2Ru",
+    "energy": -0.4133857383333333
+  },
+  "mp-1072518": {
+    "formula": "In2Cu",
+    "energy": 0.1361322750000001
+  },
+  "mp-1072655": {
+    "formula": "ZrCu2",
+    "energy": -0.1176260633333339
+  },
+  "mp-1072802": {
+    "formula": "CaZnSn",
+    "energy": -0.4822693283333332
+  },
+  "mp-1077077": {
+    "formula": "CrNi2",
+    "energy": 0.19022521
+  },
+  "mp-1077243": {
+    "formula": "K2Zr",
+    "energy": 1.3171817263333334
+  },
+  "mp-1077258": {
+    "formula": "Nb2Cr",
+    "energy": 0.6513662866666662
+  },
+  "mp-1078231": {
+    "formula": "Sr(GaRh)2",
+    "energy": -0.7008528483333336
+  },
+  "mp-1078242": {
+    "formula": "YAlPd2",
+    "energy": -0.9431980004166656
+  },
+  "mp-1078280": {
+    "formula": "Ca2GaPd2",
+    "energy": -0.7839132944999996
+  },
+  "mp-1078756": {
+    "formula": "ZrGaRh",
+    "energy": -0.8235517869444445
+  },
+  "mp-1078813": {
+    "formula": "YZnPd",
+    "energy": -0.7501890644444447
+  },
+  "mp-1078825": {
+    "formula": "SrCd2Pd",
+    "energy": -0.4887212479166667
+  },
+  "mp-1078827": {
+    "formula": "YSnRh",
+    "energy": -0.8948583850000007
+  },
+  "mp-1078864": {
+    "formula": "KGa",
+    "energy": -0.0487697552499999
+  },
+  "mp-1079075": {
+    "formula": "YGa2Pd",
+    "energy": -0.808026142916666
+  },
+  "mp-1079112": {
+    "formula": "Y2InPd2",
+    "energy": -0.8665640556666666
+  },
+  "mp-1079231": {
+    "formula": "KCo",
+    "energy": 0.8162884309999998
+  },
+  "mp-1079408": {
+    "formula": "Li5In4",
+    "energy": -0.2820955807407404
+  },
+  "mp-1079919": {
+    "formula": "Mg3Mn",
+    "energy": 0.393674400517241
+  },
+  "mp-1080815": {
+    "formula": "ZrSnRh",
+    "energy": -0.7578167138888889
+  },
+  "mp-1084834": {
+    "formula": "K2Tc",
+    "energy": 1.575337979111111
+  },
+  "mp-1087485": {
+    "formula": "YInPd",
+    "energy": -0.8223868444444449
+  },
+  "mp-1093541": {
+    "formula": "Ti2CoRu",
+    "energy": 2.932768345833332
+  },
+  "mp-1093593": {
+    "formula": "Y2ZnCu",
+    "energy": 2.2287677566666666
+  },
+  "mp-1093643": {
+    "formula": "Sc2CoNi",
+    "energy": 2.24728434625
+  },
+  "mp-1093681": {
+    "formula": "CaInAg2",
+    "energy": 1.0517640991666666
+  },
+  "mp-1093709": {
+    "formula": "ScCu2Ag",
+    "energy": 1.8953997020833333
+  },
+  "mp-1093725": {
+    "formula": "CrSnRu2",
+    "energy": 3.0994542662500004
+  },
+  "mp-1093778": {
+    "formula": "YAlPd2",
+    "energy": 1.354685845833334
+  },
+  "mp-1093815": {
+    "formula": "Li2ScIn",
+    "energy": 1.6481049270833332
+  },
+  "mp-1093831": {
+    "formula": "ZrCuRh2",
+    "energy": 2.2219236874999995
+  },
+  "mp-1093853": {
+    "formula": "Sc2ZnCd",
+    "energy": 2.01415749
+  },
+  "mp-1093880": {
+    "formula": "YTiPd2",
+    "energy": 1.8859282750000004
+  },
+  "mp-1093884": {
+    "formula": "ScAlRu2",
+    "energy": 2.67374734875
+  },
+  "mp-1093891": {
+    "formula": "AlZnNi2",
+    "energy": 1.8113018725
+  },
+  "mp-1093914": {
+    "formula": "MnBe2Ru",
+    "energy": 2.9305365467672413
+  },
+  "mp-1093931": {
+    "formula": "Ba2CdAg",
+    "energy": 1.061018490833333
+  },
+  "mp-1093961": {
+    "formula": "Sc2InCu",
+    "energy": 2.135330935
+  },
+  "mp-1093967": {
+    "formula": "Al2CuRh",
+    "energy": 1.8023131300000004
+  },
+  "mp-1094121": {
+    "formula": "MgAg2",
+    "energy": -0.0815719802777774
+  },
+  "mp-1094159": {
+    "formula": "Li3Mg",
+    "energy": -0.0322673799999999
+  },
+  "mp-1094223": {
+    "formula": "MgSn2",
+    "energy": -0.0172877249999997
+  },
+  "mp-1094226": {
+    "formula": "Zr4Sn3",
+    "energy": -0.2083707378571436
+  },
+  "mp-1094228": {
+    "formula": "Mg2Sn",
+    "energy": -0.0005436766666668
+  },
+  "mp-1094230": {
+    "formula": "MgSn3",
+    "energy": 0.0204876962499995
+  },
+  "mp-1094231": {
+    "formula": "MgSn5",
+    "energy": 0.0675488908333334
+  },
+  "mp-1094234": {
+    "formula": "MgSn2",
+    "energy": 0.0138466916666667
+  },
+  "mp-1094251": {
+    "formula": "MgSn",
+    "energy": -0.0510754991666667
+  },
+  "mp-1094256": {
+    "formula": "Y3Sn",
+    "energy": -0.2351699537499998
+  },
+  "mp-1094260": {
+    "formula": "ZrSn",
+    "energy": -0.3978208025000009
+  },
+  "mp-1094268": {
+    "formula": "ZrSn",
+    "energy": -0.1907399950000003
+  },
+  "mp-1094271": {
+    "formula": "SrMg",
+    "energy": 0.0223482699999998
+  },
+  "mp-1094276": {
+    "formula": "ZrSn",
+    "energy": -0.244739955833334
+  },
+  "mp-1094278": {
+    "formula": "ZrSn",
+    "energy": -0.2833876800000006
+  },
+  "mp-1094282": {
+    "formula": "SrMg2",
+    "energy": 0.1820377211111109
+  },
+  "mp-1094343": {
+    "formula": "MgTi5",
+    "energy": 0.102625133888889
+  },
+  "mp-1094348": {
+    "formula": "MgTi",
+    "energy": 0.119672488333333
+  },
+  "mp-1094350": {
+    "formula": "MgTi",
+    "energy": 0.1473228333333332
+  },
+  "mp-1094373": {
+    "formula": "Mg2Ti",
+    "energy": 0.2279361438888886
+  },
+  "mp-1094375": {
+    "formula": "Y5Mg",
+    "energy": 0.0221315811111111
+  },
+  "mp-1094383": {
+    "formula": "MgTi",
+    "energy": 0.0647638945833328
+  },
+  "mp-1094386": {
+    "formula": "Mg2Ti",
+    "energy": 0.110883388472222
+  },
+  "mp-1094391": {
+    "formula": "YMg",
+    "energy": 1.2216904266666662
+  },
+  "mp-1094401": {
+    "formula": "YMg2",
+    "energy": 0.0360808944444445
+  },
+  "mp-1094413": {
+    "formula": "YMg",
+    "energy": 0.0486180633333332
+  },
+  "mp-1094418": {
+    "formula": "YMg2",
+    "energy": -0.0868232055555555
+  },
+  "mp-1094427": {
+    "formula": "Mg3Zn",
+    "energy": 0.0009533699999999
+  },
+  "mp-1094428": {
+    "formula": "MgZn5",
+    "energy": 0.0344851833333333
+  },
+  "mp-1094438": {
+    "formula": "Mg2Zn",
+    "energy": -0.0007967966666668
+  },
+  "mp-1094462": {
+    "formula": "MgZn5",
+    "energy": -0.0238793999999999
+  },
+  "mp-1094475": {
+    "formula": "MgZn",
+    "energy": -0.0766473983333334
+  },
+  "mp-1094482": {
+    "formula": "YMg5",
+    "energy": -0.0125796744444442
+  },
+  "mp-1094499": {
+    "formula": "MgTi",
+    "energy": 0.1225956983333329
+  },
+  "mp-1094531": {
+    "formula": "Y2Mg",
+    "energy": -0.0337611061111111
+  },
+  "mp-1094544": {
+    "formula": "ZrSn",
+    "energy": -0.3204181604999995
+  },
+  "mp-1094559": {
+    "formula": "LiMg2",
+    "energy": -0.0054004777777777
+  },
+  "mp-1094568": {
+    "formula": "LiMg",
+    "energy": -0.0390925341666665
+  },
+  "mp-1094569": {
+    "formula": "Li2Mg",
+    "energy": -0.0011792738888889
+  },
+  "mp-1094570": {
+    "formula": "LiMg2",
+    "energy": -0.0269042894444444
+  },
+  "mp-1094575": {
+    "formula": "LiMg",
+    "energy": -0.0354643550000002
+  },
+  "mp-1094613": {
+    "formula": "Mg2Ga",
+    "energy": -0.0515048174999999
+  },
+  "mp-1094618": {
+    "formula": "MgGa5",
+    "energy": 0.0099325237499995
+  },
+  "mp-1094624": {
+    "formula": "MgGa2",
+    "energy": -0.0624521599999997
+  },
+  "mp-1094627": {
+    "formula": "MgGa",
+    "energy": -0.0149997970833333
+  },
+  "mp-1094634": {
+    "formula": "Mg2Ga",
+    "energy": -0.0753935841666664
+  },
+  "mp-1094646": {
+    "formula": "MgGa2",
+    "energy": -0.0377949699999999
+  },
+  "mp-1094653": {
+    "formula": "Mg2Ga",
+    "energy": -0.0533742141666664
+  },
+  "mp-1094662": {
+    "formula": "MgGa5",
+    "energy": -0.0275700395833335
+  },
+  "mp-1094670": {
+    "formula": "LiMg3",
+    "energy": -0.0198496658333333
+  },
+  "mp-1094688": {
+    "formula": "Sr3Mg",
+    "energy": 0.07259693
+  },
+  "mp-1094742": {
+    "formula": "MgCd5",
+    "energy": -0.0276056733333332
+  },
+  "mp-1094750": {
+    "formula": "YMg3",
+    "energy": 0.0386550283333333
+  },
+  "mp-1094776": {
+    "formula": "Mg2Cd",
+    "energy": -0.0581226083333333
+  },
+  "mp-1094804": {
+    "formula": "MgCd2",
+    "energy": -0.0886319266666667
+  },
+  "mp-1094874": {
+    "formula": "ZrSn",
+    "energy": -0.2591873325000007
+  },
+  "mp-1094880": {
+    "formula": "SrMg",
+    "energy": -0.0310574933333331
+  },
+  "mp-1094898": {
+    "formula": "ZrSn",
+    "energy": -0.336706737500001
+  },
+  "mp-1094985": {
+    "formula": "Mg2Cd",
+    "energy": -0.0704008250000001
+  },
+  "mp-1095001": {
+    "formula": "CaZn",
+    "energy": -0.0527040649999999
+  },
+  "mp-1095491": {
+    "formula": "YCoSn",
+    "energy": -0.4948058188888886
+  },
+  "mp-1095522": {
+    "formula": "YZnPd",
+    "energy": -0.754097765555556
+  },
+  "mp-1095544": {
+    "formula": "ScGaPd",
+    "energy": -0.8289366133333331
+  },
+  "mp-1095628": {
+    "formula": "YSnPd",
+    "energy": -0.9386545847222224
+  },
+  "mp-1095684": {
+    "formula": "SrInPd",
+    "energy": -0.6529348180555553
+  },
+  "mp-1095716": {
+    "formula": "ZrTiZn2",
+    "energy": 2.6770806616666665
+  },
+  "mp-1095719": {
+    "formula": "YGaPd2",
+    "energy": 1.2601651614583336
+  },
+  "mp-1095733": {
+    "formula": "TiBe2Rh",
+    "energy": 2.8663033791666668
+  },
+  "mp-1095798": {
+    "formula": "CuNiPd2",
+    "energy": 2.3738836450000003
+  },
+  "mp-1095806": {
+    "formula": "LiIn2Ag",
+    "energy": 1.0489198924999998
+  },
+  "mp-1095818": {
+    "formula": "YScPd2",
+    "energy": 1.5815092195833331
+  },
+  "mp-1095853": {
+    "formula": "Y2CdAg",
+    "energy": 2.0525613525
+  },
+  "mp-1095857": {
+    "formula": "Sc2AgPd",
+    "energy": 1.7400462058333337
+  },
+  "mp-1095882": {
+    "formula": "TiV2Mo",
+    "energy": 4.196889046666667
+  },
+  "mp-1095901": {
+    "formula": "SrCaAg2",
+    "energy": 1.0589442075
+  },
+  "mp-1095914": {
+    "formula": "TiCrMo2",
+    "energy": 4.062052044166666
+  },
+  "mp-1095920": {
+    "formula": "Y2NiPd",
+    "energy": 1.848893924166667
+  },
+  "mp-1095925": {
+    "formula": "BaCaMg2",
+    "energy": 1.4421182725
+  },
+  "mp-1095941": {
+    "formula": "Zr2TcRu",
+    "energy": 3.33971657375
+  },
+  "mp-1096005": {
+    "formula": "Ti2MnZn",
+    "energy": 3.095602616350574
+  },
+  "mp-1096040": {
+    "formula": "ZrScRu2",
+    "energy": 2.8023015537499987
+  },
+  "mp-1096066": {
+    "formula": "AlCuNi2",
+    "energy": 2.1741249875000004
+  },
+  "mp-1096085": {
+    "formula": "MnBeCo2",
+    "energy": 2.8244032392672414
+  },
+  "mp-1096088": {
+    "formula": "Nb2MoRu",
+    "energy": 4.07125145625
+  },
+  "mp-1096091": {
+    "formula": "Y2AlRu",
+    "energy": 2.3179988629166672
+  },
+  "mp-1096093": {
+    "formula": "LiY2Cd",
+    "energy": 2.1335903983333333
+  },
+  "mp-1096096": {
+    "formula": "Mn2NbV",
+    "energy": 3.5953267135344813
+  },
+  "mp-1096106": {
+    "formula": "Sr2CdGa",
+    "energy": 1.1194769797916666
+  },
+  "mp-1096110": {
+    "formula": "Ba2ZnPd",
+    "energy": 0.98600473
+  },
+  "mp-1096136": {
+    "formula": "Zr2RuRh",
+    "energy": 2.7647592987500005
+  },
+  "mp-1096174": {
+    "formula": "YZn2Cd",
+    "energy": 1.443081098333333
+  },
+  "mp-1096187": {
+    "formula": "Ti2VMo",
+    "energy": 3.7721320983333335
+  },
+  "mp-1096237": {
+    "formula": "LiIn2Cu",
+    "energy": 1.1803168266666666
+  },
+  "mp-1096249": {
+    "formula": "InGa2Sn",
+    "energy": 1.1994314250000002
+  },
+  "mp-1096265": {
+    "formula": "LiSc2Co",
+    "energy": 2.1356223479166663
+  },
+  "mp-1096273": {
+    "formula": "Mn2CrFe",
+    "energy": 3.0866120760344824
+  },
+  "mp-1096295": {
+    "formula": "VCr2Mo",
+    "energy": 4.1241481875
+  },
+  "mp-1096315": {
+    "formula": "Ti2FeCo",
+    "energy": 3.0380352145833323
+  },
+  "mp-1096327": {
+    "formula": "Be2FeRu",
+    "energy": 3.06692923375
+  },
+  "mp-1096334": {
+    "formula": "Ti2AgMo",
+    "energy": 3.0994119966666664
+  },
+  "mp-1096339": {
+    "formula": "Y2AgPd",
+    "energy": 1.7570468775
+  },
+  "mp-1096341": {
+    "formula": "CdIn2Ga",
+    "energy": 1.081729418125
+  },
+  "mp-1096353": {
+    "formula": "MnV2Tc",
+    "energy": 3.486310163017241
+  },
+  "mp-1096372": {
+    "formula": "TiZn2Pd",
+    "energy": 1.8392067491666664
+  },
+  "mp-1096390": {
+    "formula": "MgTiPd2",
+    "energy": 1.5825077941666668
+  },
+  "mp-1096398": {
+    "formula": "Zr2FeCo",
+    "energy": 3.164635626249999
+  },
+  "mp-1096405": {
+    "formula": "BaSr2Ca",
+    "energy": 1.5117329541666666
+  },
+  "mp-1096406": {
+    "formula": "Mn2CoMo",
+    "energy": 3.5258416422844814
+  },
+  "mp-1096442": {
+    "formula": "Li2ZnGa",
+    "energy": 1.0574436214583331
+  },
+  "mp-1096498": {
+    "formula": "Ba2NaMg",
+    "energy": 1.2699583133620689
+  },
+  "mp-1096509": {
+    "formula": "Sc2TcRh",
+    "energy": 2.432298435
+  },
+  "mp-1096519": {
+    "formula": "NbCuRh2",
+    "energy": 2.5877432800000006
+  },
+  "mp-1096534": {
+    "formula": "YZrPd2",
+    "energy": 2.063212563333333
+  },
+  "mp-1096543": {
+    "formula": "K2RbNa",
+    "energy": 0.523267927487069
+  },
+  "mp-1096552": {
+    "formula": "Li2ZnIn",
+    "energy": 0.9961326908333332
+  },
+  "mp-1096570": {
+    "formula": "ScAl2Tc",
+    "energy": 2.68612025125
+  },
+  "mp-1096573": {
+    "formula": "Sc2ZnCo",
+    "energy": 2.1227284387500003
+  },
+  "mp-1096611": {
+    "formula": "ZrScPd2",
+    "energy": 2.07694028125
+  },
+  "mp-1096673": {
+    "formula": "MnCdRh2",
+    "energy": 2.358461433017241
+  },
+  "mp-1096682": {
+    "formula": "VZnFe2",
+    "energy": 2.6183262524999997
+  },
+  "mp-1096717": {
+    "formula": "V2MoRh",
+    "energy": 3.62260856
+  },
+  "mp-1096734": {
+    "formula": "V2CrMo",
+    "energy": 3.773584014999999
+  },
+  "mp-1096752": {
+    "formula": "LiY2Pd",
+    "energy": 1.8759845083333333
+  },
+  "mp-1096755": {
+    "formula": "Sr2LiRh",
+    "energy": 1.2796825658333333
+  },
+  "mp-1097092": {
+    "formula": "Y2AgRh",
+    "energy": 1.75917497
+  },
+  "mp-1097093": {
+    "formula": "MnCuRh2",
+    "energy": 2.694854465517242
+  },
+  "mp-1097117": {
+    "formula": "MgCdRh2",
+    "energy": 2.1411834100000005
+  },
+  "mp-1097166": {
+    "formula": "LiZnGa2",
+    "energy": 1.1202123404166666
+  },
+  "mp-1097169": {
+    "formula": "MgCdPd2",
+    "energy": 1.2332444425000004
+  },
+  "mp-1097175": {
+    "formula": "Nb2MoRh",
+    "energy": 3.859549734999999
+  },
+  "mp-1097191": {
+    "formula": "TiVRu2",
+    "energy": 3.187456474166666
+  },
+  "mp-1097239": {
+    "formula": "Be2NiRu",
+    "energy": 2.86764416375
+  },
+  "mp-1097244": {
+    "formula": "TiMn2Cr",
+    "energy": 3.09751082770115
+  },
+  "mp-1097260": {
+    "formula": "Y2PdRh",
+    "energy": 1.6148506866666672
+  },
+  "mp-1097278": {
+    "formula": "Zr2TcNi",
+    "energy": 3.1347523499999994
+  },
+  "mp-1097281": {
+    "formula": "ScInCo2",
+    "energy": 2.2586196212500003
+  },
+  "mp-1097314": {
+    "formula": "MnGaFe2",
+    "energy": 2.630574526142241
+  },
+  "mp-1097316": {
+    "formula": "Zr2MnTc",
+    "energy": 3.393043655517241
+  },
+  "mp-1097377": {
+    "formula": "CdGaPd2",
+    "energy": 1.091933858125
+  },
+  "mp-1097380": {
+    "formula": "LiCa2Ag",
+    "energy": 1.1200950125
+  },
+  "mp-1097416": {
+    "formula": "Y2SnPd",
+    "energy": 1.669987972916667
+  },
+  "mp-1097418": {
+    "formula": "YScAl2",
+    "energy": 2.405475592083334
+  },
+  "mp-1097428": {
+    "formula": "CdSnPd2",
+    "energy": 1.16556835625
+  },
+  "mp-1097429": {
+    "formula": "CaSnPd2",
+    "energy": 1.2160991987500005
+  },
+  "mp-1097446": {
+    "formula": "Y2TcPd",
+    "energy": 2.307057741666666
+  },
+  "mp-1097461": {
+    "formula": "ZrAlFe2",
+    "energy": 2.89180828
+  },
+  "mp-1097476": {
+    "formula": "ZrScCo2",
+    "energy": 2.73889670125
+  },
+  "mp-1097514": {
+    "formula": "MgAlNi2",
+    "energy": 1.8796260149999997
+  },
+  "mp-1097520": {
+    "formula": "BaLi2Ca",
+    "energy": 1.2662092833333332
+  },
+  "mp-1097522": {
+    "formula": "Be2NiPd",
+    "energy": 2.1468143625
+  },
+  "mp-1097543": {
+    "formula": "MnNb2Tc",
+    "energy": 3.9142153530172417
+  },
+  "mp-1097556": {
+    "formula": "ZrBeRh2",
+    "energy": 2.2302704762500003
+  },
+  "mp-1097587": {
+    "formula": "ZrNbRu2",
+    "energy": 3.3981685925000003
+  },
+  "mp-1097606": {
+    "formula": "Zr2InAg",
+    "energy": 2.809661610833333
+  },
+  "mp-1097633": {
+    "formula": "Cs2KRb",
+    "energy": 0.4917374734094827
+  },
+  "mp-1097651": {
+    "formula": "Be2CuNi",
+    "energy": 2.239957135
+  },
+  "mp-1097676": {
+    "formula": "Li2InGa",
+    "energy": 1.138616621458333
+  },
+  "mp-1097677": {
+    "formula": "NaMg2Cd",
+    "energy": 0.9451970708620688
+  },
+  "mp-1098327": {
+    "formula": "RbMg6Co",
+    "energy": 0.3375434659374998
+  },
+  "mp-1099110": {
+    "formula": "NaCaMg6",
+    "energy": 0.0586977979310345
+  },
+  "mp-1099114": {
+    "formula": "CaMg6Co",
+    "energy": 0.1505079893750003
+  },
+  "mp-1099280": {
+    "formula": "SrMg6Fe",
+    "energy": 0.2421970504166668
+  },
+  "mp-1100191": {
+    "formula": "YMg5",
+    "energy": 0.0079653605555556
+  },
+  "mp-1100780": {
+    "formula": "ZrZnPd2",
+    "energy": -0.6439206000000004
+  },
+  "mp-1101849": {
+    "formula": "YGaPd",
+    "energy": -0.8975002505555558
+  },
+  "mp-1102030": {
+    "formula": "YTc2",
+    "energy": -0.1767301005555547
+  },
+  "mp-1102131": {
+    "formula": "Sr2Pd",
+    "energy": -0.4406522844444449
+  },
+  "mp-1102348": {
+    "formula": "NbRh",
+    "energy": -0.3950938541666673
+  },
+  "mp-1102458": {
+    "formula": "YGaRh",
+    "energy": -0.8900322105555555
+  },
+  "mp-1102640": {
+    "formula": "MnPd2",
+    "energy": -0.247562279310344
+  },
+  "mp-1102926": {
+    "formula": "YGaCo",
+    "energy": -0.4695363072222219
+  },
+  "mp-1103044": {
+    "formula": "Sn2Rh",
+    "energy": -0.4145673608333335
+  },
+  "mp-1103130": {
+    "formula": "SrAl9Ni2",
+    "energy": -0.3509522288888889
+  },
+  "mp-1103172": {
+    "formula": "CaCdPd",
+    "energy": -0.6006368241666665
+  },
+  "mp-1103465": {
+    "formula": "TiBe3",
+    "energy": -0.2048008962499997
+  },
+  "mp-1104388": {
+    "formula": "Y3Pd2",
+    "energy": -0.7304981799999998
+  },
+  "mp-1104965": {
+    "formula": "Y3Ga8Rh3",
+    "energy": -0.7108803950000008
+  },
+  "mp-1105101": {
+    "formula": "Ba9In4",
+    "energy": -0.2836990592307691
+  },
+  "mp-1105598": {
+    "formula": "Y3Co",
+    "energy": -0.1442045937499996
+  },
+  "mp-1120774": {
+    "formula": "Cu",
+    "energy": 0.1591167949999997
+  },
+  "mp-1179384": {
+    "formula": "Y4In20Ni11",
+    "energy": -0.2728807833333332
+  },
+  "mp-1179520": {
+    "formula": "Sc5Ga3",
+    "energy": -0.5295525803124992
+  },
+  "mp-1179655": {
+    "formula": "Sc",
+    "energy": 0.0662640499999997
+  },
+  "mp-1179861": {
+    "formula": "NaGa",
+    "energy": -0.002158074525862
+  },
+  "mp-1180991": {
+    "formula": "K",
+    "energy": 0.1129655489999999
+  },
+  "mp-1183147": {
+    "formula": "Al2FeRh",
+    "energy": -0.6965426849999998
+  },
+  "mp-1183191": {
+    "formula": "AlCuRh2",
+    "energy": -0.5337715675000005
+  },
+  "mp-1183200": {
+    "formula": "Al3Sn",
+    "energy": 0.1632274612499999
+  },
+  "mp-1183218": {
+    "formula": "AlGaRu2",
+    "energy": -0.4879553193749997
+  },
+  "mp-1183233": {
+    "formula": "AgRh",
+    "energy": 0.2633054166666664
+  },
+  "mp-1183487": {
+    "formula": "Ca3Y",
+    "energy": 0.1225625983333333
+  },
+  "mp-1183551": {
+    "formula": "CaYPd2",
+    "energy": -0.7846657741666663
+  },
+  "mp-1183766": {
+    "formula": "Cs2KRb",
+    "energy": 0.0214105384094827
+  },
+  "mp-1184002": {
+    "formula": "CsSr3",
+    "energy": 0.1755456455172412
+  },
+  "mp-1184016": {
+    "formula": "CsRb3",
+    "energy": 0.0422767998922414
+  },
+  "mp-1184030": {
+    "formula": "GaCuPd2",
+    "energy": -0.4780332068749997
+  },
+  "mp-1184151": {
+    "formula": "Cs",
+    "energy": 0.0
+  },
+  "mp-1184755": {
+    "formula": "K",
+    "energy": 0.011617642
+  },
+  "mp-1184785": {
+    "formula": "InGa3",
+    "energy": 0.040615946875
+  },
+  "mp-1184907": {
+    "formula": "K3Cd",
+    "energy": 0.03598772775
+  },
+  "mp-1184910": {
+    "formula": "K3Ba",
+    "energy": 0.1282778927499999
+  },
+  "mp-1185067": {
+    "formula": "K3Co",
+    "energy": 0.8143966064999997
+  },
+  "mp-1185070": {
+    "formula": "KCa3",
+    "energy": 0.16767918675
+  },
+  "mp-1185097": {
+    "formula": "K3Zn",
+    "energy": 0.1622332502499999
+  },
+  "mp-1185104": {
+    "formula": "KIn3",
+    "energy": -0.02771923325
+  },
+  "mp-1185168": {
+    "formula": "KRb3",
+    "energy": 0.023337124875
+  },
+  "mp-1185257": {
+    "formula": "LiY3",
+    "energy": 0.1934289841666663
+  },
+  "mp-1185304": {
+    "formula": "LiAlZn2",
+    "energy": -0.1396256708333334
+  },
+  "mp-1185306": {
+    "formula": "LiCrRh2",
+    "energy": -0.1277598333333331
+  },
+  "mp-1185629": {
+    "formula": "MgIn2",
+    "energy": -0.0319746466666665
+  },
+  "mp-1185656": {
+    "formula": "Mg16Al12Co",
+    "energy": -0.0087723429310342
+  },
+  "mp-1185685": {
+    "formula": "Mg16Al12In",
+    "energy": -0.018591727586207
+  },
+  "mp-1185687": {
+    "formula": "MgSc5",
+    "energy": 0.0136804275
+  },
+  "mp-1185696": {
+    "formula": "MgBe3",
+    "energy": 0.23888336
+  },
+  "mp-1185710": {
+    "formula": "Mg16Al12Sn",
+    "energy": -0.0088046660344826
+  },
+  "mp-1185734": {
+    "formula": "Mg16TiAl12",
+    "energy": -0.0230336245977009
+  },
+  "mp-1185761": {
+    "formula": "Mg2CdPd",
+    "energy": -0.4091255449999997
+  },
+  "mp-1185796": {
+    "formula": "Mg3Tc",
+    "energy": 0.2166858449999997
+  },
+  "mp-1185801": {
+    "formula": "Mg5Ag",
+    "energy": -0.0731052594444442
+  },
+  "mp-1185802": {
+    "formula": "Mg5Ag",
+    "energy": -0.0856184111111109
+  },
+  "mp-1185808": {
+    "formula": "Mg3V",
+    "energy": 0.3131758325000002
+  },
+  "mp-1185908": {
+    "formula": "MgNi",
+    "energy": -0.1481738524999998
+  },
+  "mp-1185912": {
+    "formula": "MgIn2",
+    "energy": -0.0239708799999999
+  },
+  "mp-1185970": {
+    "formula": "Mn3Co",
+    "energy": -0.0160733209482764
+  },
+  "mp-1185971": {
+    "formula": "MgTi3",
+    "energy": 0.1550604174999996
+  },
+  "mp-1186024": {
+    "formula": "Na3Cd",
+    "energy": -0.033304572413793
+  },
+  "mp-1186037": {
+    "formula": "Na3Fe",
+    "energy": 0.6865181950862067
+  },
+  "mp-1186061": {
+    "formula": "Na(Mg4Al3)4",
+    "energy": -0.0153674960879901
+  },
+  "mp-1186091": {
+    "formula": "Na3Zn",
+    "energy": 0.0762284175862069
+  },
+  "mp-1186202": {
+    "formula": "NaY3",
+    "energy": 0.2991188033620684
+  },
+  "mp-1186853": {
+    "formula": "Rb",
+    "energy": 0.0074915804999999
+  },
+  "mp-1186941": {
+    "formula": "Sc2CuPd",
+    "energy": -0.592671985
+  },
+  "mp-1186943": {
+    "formula": "Sc2GaPd",
+    "energy": -0.749673589375
+  },
+  "mp-1186944": {
+    "formula": "Sc2CoRh",
+    "energy": -0.6785921412499993
+  },
+  "mp-1186951": {
+    "formula": "Sc2PdRh",
+    "energy": -0.9530694349999996
+  },
+  "mp-1186955": {
+    "formula": "Sc2NiPd",
+    "energy": -0.6883053999999991
+  },
+  "mp-1186962": {
+    "formula": "Sc2ZnPd",
+    "energy": -0.6345709899999994
+  },
+  "mp-1186972": {
+    "formula": "Sc3Nb",
+    "energy": 0.0997355537500004
+  },
+  "mp-1187139": {
+    "formula": "Sr3Zr",
+    "energy": 0.51889765
+  },
+  "mp-1187423": {
+    "formula": "Ti2BeTc",
+    "energy": -0.3055240854166667
+  },
+  "mp-1187428": {
+    "formula": "Ti2FeRu",
+    "energy": -0.5750275204166666
+  },
+  "mp-1187444": {
+    "formula": "Ti2RuRh",
+    "energy": -0.7358347854166674
+  },
+  "mp-1187671": {
+    "formula": "Ti3Ni",
+    "energy": -0.0766533625000001
+  },
+  "mp-1187704": {
+    "formula": "Y2ZnAg",
+    "energy": -0.3434322075000002
+  },
+  "mp-1187717": {
+    "formula": "Y",
+    "energy": 0.0069328833333335
+  },
+  "mp-1187719": {
+    "formula": "V3Ag",
+    "energy": 0.372452500833333
+  },
+  "mp-1187751": {
+    "formula": "Y2PdRh",
+    "energy": -0.8636520983333336
+  },
+  "mp-1187753": {
+    "formula": "V3Cu",
+    "energy": 0.1477339574999998
+  },
+  "mp-1187765": {
+    "formula": "Y2AlRu",
+    "energy": -0.3557228595833326
+  },
+  "mp-1187768": {
+    "formula": "Y2ZnGa",
+    "energy": -0.5109925027083335
+  },
+  "mp-1187812": {
+    "formula": "Zn",
+    "energy": 0.0108498166666664
+  },
+  "mp-1187836": {
+    "formula": "YCdRh2",
+    "energy": -0.5402425091666672
+  },
+  "mp-1187954": {
+    "formula": "ZnIn3",
+    "energy": 0.1070411174999996
+  },
+  "mp-1187969": {
+    "formula": "Zn3Ag",
+    "energy": -0.0411994679166667
+  },
+  "mp-1188017": {
+    "formula": "ZrScTc2",
+    "energy": -0.2238317712499995
+  },
+  "mp-1188021": {
+    "formula": "ZrGaRh2",
+    "energy": -0.8319622643750009
+  },
+  "mp-1188052": {
+    "formula": "ZrGaCo2",
+    "energy": -0.4419711993750006
+  },
+  "mp-1188059": {
+    "formula": "ZrGaRu2",
+    "energy": -0.5385582093750001
+  },
+  "mp-1188066": {
+    "formula": "ZrInCo2",
+    "energy": -0.2632423199999998
+  },
+  "mp-1188555": {
+    "formula": "Y6GaCo2",
+    "energy": -0.2806953225000007
+  },
+  "mp-1188794": {
+    "formula": "Y2Mn5Co12",
+    "energy": -0.0297511906836046
+  },
+  "mp-1189454": {
+    "formula": "Mg2Al4Zn3",
+    "energy": 0.0349965355555556
+  },
+  "mp-1192625": {
+    "formula": "Sr3(Cu2Sn)4",
+    "energy": -0.2632512866666663
+  },
+  "mp-1192673": {
+    "formula": "Zr6Al16Rh7",
+    "energy": -0.8283660468965518
+  },
+  "mp-1193227": {
+    "formula": "Co",
+    "energy": 0.1263407975000003
+  },
+  "mp-1193679": {
+    "formula": "Zr6Al16Ni7",
+    "energy": -0.6410309613793111
+  },
+  "mp-1194040": {
+    "formula": "Mn5Al8",
+    "energy": -0.1970212842042444
+  },
+  "mp-1194114": {
+    "formula": "Mg13Al16",
+    "energy": 0.019929784137931
+  },
+  "mp-1194154": {
+    "formula": "Sc6Al16Rh7",
+    "energy": -0.8293289617241373
+  },
+  "mp-1194261": {
+    "formula": "Sc6Al16Pd7",
+    "energy": -0.7319099475862066
+  },
+  "mp-1195250": {
+    "formula": "Zr(Zn10Co)2",
+    "energy": -0.1703334132608696
+  },
+  "mp-1196493": {
+    "formula": "Be3Ru2",
+    "energy": 0.0829768072500002
+  },
+  "mp-1198296": {
+    "formula": "Al12Ru",
+    "energy": -0.0448619632692309
+  },
+  "mp-1199133": {
+    "formula": "Y11Sn10",
+    "energy": -0.7738321923015873
+  },
+  "mp-1202900": {
+    "formula": "Al13Fe4",
+    "energy": -0.3267527576470592
+  },
+  "mp-1203283": {
+    "formula": "Sc(Ga5Mo)8",
+    "energy": -0.1527612845918361
+  },
+  "mp-1203494": {
+    "formula": "Y5Sn4",
+    "energy": -0.7795019423148146
+  },
+  "mp-1203833": {
+    "formula": "Ga31Mo6",
+    "energy": -0.1359133742567566
+  },
+  "mp-1205864": {
+    "formula": "Y2CdCu2",
+    "energy": -0.3007546826666669
+  },
+  "mp-1206714": {
+    "formula": "Al2Sn",
+    "energy": 0.3159268983333335
+  },
+  "mp-1207011": {
+    "formula": "ScInNi4",
+    "energy": -0.4086999491666662
+  },
+  "mp-1207421": {
+    "formula": "Zr3Zn2",
+    "energy": -0.1898735775000005
+  },
+  "mp-1207422": {
+    "formula": "Zr6Be15Cu8",
+    "energy": -0.2470272343103453
+  },
+  "mp-1207436": {
+    "formula": "Zr9Pd11",
+    "energy": -0.6446056824999999
+  },
+  "mp-1207454": {
+    "formula": "Zr4Mo",
+    "energy": 0.9099242639999986
+  },
+  "mp-1207608": {
+    "formula": "YZnRh",
+    "energy": -0.7226493688888892
+  },
+  "mp-1207711": {
+    "formula": "Y2(Al3Rh)3",
+    "energy": -0.8370344759523799
+  },
+  "mp-1207714": {
+    "formula": "Y2(Al3Pd)3",
+    "energy": -0.6949512848809525
+  },
+  "mp-1207775": {
+    "formula": "Y2(Ga3Rh)3",
+    "energy": -0.7134489318452378
+  },
+  "mp-1207806": {
+    "formula": "Y4Al",
+    "energy": 0.4618167876666668
+  },
+  "mp-1208176": {
+    "formula": "Zn61Pd8",
+    "energy": -0.1822455378260868
+  },
+  "mp-1208239": {
+    "formula": "Ti5CuSn3",
+    "energy": -0.3478968462962963
+  },
+  "mp-1208243": {
+    "formula": "Ti5NiSn3",
+    "energy": -0.3824194157407411
+  },
+  "mp-1208852": {
+    "formula": "Sn4Rh",
+    "energy": -0.267474396
+  },
+  "mp-1209130": {
+    "formula": "Sc2InPd2",
+    "energy": -0.8193979204999998
+  },
+  "mp-1210703": {
+    "formula": "Mg3Pd5",
+    "energy": -0.6484976462500001
+  },
+  "mp-1210753": {
+    "formula": "Li2Al",
+    "energy": -0.1629168355555551
+  },
+  "mp-1210982": {
+    "formula": "LiZn2",
+    "energy": 0.0882970980555555
+  },
+  "mp-1211157": {
+    "formula": "LiCa4",
+    "energy": 0.3149871703333332
+  },
+  "mp-1211673": {
+    "formula": "Li7Mg8Zn9",
+    "energy": -0.1482610833680556
+  },
+  "mp-1213948": {
+    "formula": "CaZnPd",
+    "energy": -0.6379041266666666
+  },
+  "mp-1214079": {
+    "formula": "Ca6Cd32Cu",
+    "energy": -0.184036165128205
+  },
+  "mp-1214241": {
+    "formula": "Be15(Nb3Cu4)2",
+    "energy": -0.1923897805172414
+  },
+  "mp-1214812": {
+    "formula": "Cs3(Na13In24)2",
+    "energy": -0.1407520776511421
+  },
+  "mp-1214872": {
+    "formula": "Al8V5",
+    "energy": -0.2030351196153842
+  },
+  "mp-1215239": {
+    "formula": "ZrSc(NiSn)2",
+    "energy": -0.6436186891666663
+  },
+  "mp-1215246": {
+    "formula": "ZrTiRh",
+    "energy": -0.5288234361111108
+  },
+  "mp-1215257": {
+    "formula": "ZrRh",
+    "energy": -0.7453580249999998
+  },
+  "mp-1215302": {
+    "formula": "ZrAlPd",
+    "energy": -0.6931395391666667
+  },
+  "mp-1215307": {
+    "formula": "ZrAlMo",
+    "energy": -0.3436173916666665
+  },
+  "mp-1215320": {
+    "formula": "ZrCrCo",
+    "energy": -0.1597152950000016
+  },
+  "mp-1215333": {
+    "formula": "ZrAlCo4",
+    "energy": -0.3300322316666673
+  },
+  "mp-1215354": {
+    "formula": "ZrInPd2",
+    "energy": -0.6068158974999998
+  },
+  "mp-1215473": {
+    "formula": "ZnFe",
+    "energy": -0.0086656000000004
+  },
+  "mp-1215509": {
+    "formula": "ZnPd2",
+    "energy": -0.4146558316666666
+  },
+  "mp-1215517": {
+    "formula": "Zr2MnFe3",
+    "energy": -0.2559635263218401
+  },
+  "mp-1215528": {
+    "formula": "Zr2Co3Mo",
+    "energy": -0.2446904908333328
+  },
+  "mp-1215586": {
+    "formula": "Zr2(PdRh)3",
+    "energy": -0.7115145200000006
+  },
+  "mp-1215662": {
+    "formula": "Zr2CrFe3",
+    "energy": -0.1811877225000001
+  },
+  "mp-1215735": {
+    "formula": "Zn10Fe3",
+    "energy": -0.0331949223076927
+  },
+  "mp-1215776": {
+    "formula": "Zr2Ga3Co",
+    "energy": -0.5185109662500006
+  },
+  "mp-1215796": {
+    "formula": "Zr2Co3Mo",
+    "energy": -0.257152155
+  },
+  "mp-1215872": {
+    "formula": "Zr3MnCo8",
+    "energy": -0.2293405689942531
+  },
+  "mp-1215964": {
+    "formula": "YAl7Fe5",
+    "energy": -0.3986962297435901
+  },
+  "mp-1216079": {
+    "formula": "YAlCo",
+    "energy": -0.3649547930555563
+  },
+  "mp-1216091": {
+    "formula": "Y2Ga3Ni",
+    "energy": -0.6336356426388896
+  },
+  "mp-1216095": {
+    "formula": "Y2Mn3Fe",
+    "energy": 0.1086103804789277
+  },
+  "mp-1216159": {
+    "formula": "Y(CrFe5)2",
+    "energy": 0.0059899433333338
+  },
+  "mp-1216238": {
+    "formula": "Y2(InSn)3",
+    "energy": -0.422545713541667
+  },
+  "mp-1216348": {
+    "formula": "VCrMo",
+    "energy": -0.0056775699999995
+  },
+  "mp-1216365": {
+    "formula": "Y14Ag51",
+    "energy": -0.2494975217435895
+  },
+  "mp-1216500": {
+    "formula": "Zr2Mn12GaSn11",
+    "energy": -0.1123783710643238
+  },
+  "mp-1216505": {
+    "formula": "V6Ga7",
+    "energy": -0.1781092328846151
+  },
+  "mp-1216513": {
+    "formula": "V9Ga4Fe3",
+    "energy": -0.2244523443749999
+  },
+  "mp-1216661": {
+    "formula": "TiZnCu2",
+    "energy": -0.0774422433333326
+  },
+  "mp-1216809": {
+    "formula": "TiNi4",
+    "energy": -0.0227115606666671
+  },
+  "mp-1216946": {
+    "formula": "TiMnCr",
+    "energy": -0.1899633395881229
+  },
+  "mp-1216986": {
+    "formula": "TiFe4",
+    "energy": 0.1258577053333326
+  },
+  "mp-1217040": {
+    "formula": "TiAlPd2",
+    "energy": -0.7306682758333327
+  },
+  "mp-1217072": {
+    "formula": "Ti3Al",
+    "energy": -0.125611385
+  },
+  "mp-1217093": {
+    "formula": "Ti2NbAl",
+    "energy": -0.2761334741666674
+  },
+  "mp-1217222": {
+    "formula": "Ti2CoNi",
+    "energy": -0.296742865416667
+  },
+  "mp-1217224": {
+    "formula": "Ti4Co5Ni",
+    "energy": -0.300700916833334
+  },
+  "mp-1218342": {
+    "formula": "SrCdSn",
+    "energy": -0.4943460305555553
+  },
+  "mp-1218397": {
+    "formula": "Sr5ZnCd4",
+    "energy": -0.2987692973333334
+  },
+  "mp-1218414": {
+    "formula": "Sr2Zn3Cd",
+    "energy": -0.2572599105555557
+  },
+  "mp-1219434": {
+    "formula": "Sc2Fe3Ru",
+    "energy": -0.3163296599999998
+  },
+  "mp-1219537": {
+    "formula": "Sc3(Ga4Fe5)4",
+    "energy": -0.2724337526923072
+  },
+  "mp-1219746": {
+    "formula": "ScZn6",
+    "energy": -0.2342144942857147
+  },
+  "mp-1220368": {
+    "formula": "NbPd4",
+    "energy": -0.1650324779999998
+  },
+  "mp-1220418": {
+    "formula": "Nb6RuRh",
+    "energy": -0.2192258318750006
+  },
+  "mp-1220484": {
+    "formula": "NbAlCu",
+    "energy": -0.2763553016666667
+  },
+  "mp-1220546": {
+    "formula": "NbCrFe",
+    "energy": -0.0629388008333341
+  },
+  "mp-1220678": {
+    "formula": "Nb2Pd",
+    "energy": -0.2320827199999998
+  },
+  "mp-1221630": {
+    "formula": "MnCuNiSn",
+    "energy": -0.0512059257327583
+  },
+  "mp-1221631": {
+    "formula": "MnCoSnPd",
+    "energy": -0.1782000769827592
+  },
+  "mp-1221640": {
+    "formula": "MnAlCuPd",
+    "energy": -0.3000069894827586
+  },
+  "mp-1221702": {
+    "formula": "MnAlRh2",
+    "energy": -0.6533019769827586
+  },
+  "mp-1222119": {
+    "formula": "MgAlCu",
+    "energy": -0.0992283177777781
+  },
+  "mp-1222127": {
+    "formula": "Mg4Sc",
+    "energy": 0.027905917
+  },
+  "mp-1222270": {
+    "formula": "LiMg",
+    "energy": -0.0318118316666666
+  },
+  "mp-1222443": {
+    "formula": "Li4ZnCd3",
+    "energy": -0.2338611629166667
+  },
+  "mp-1222549": {
+    "formula": "Li9Ag4",
+    "energy": -0.1686376228205128
+  },
+  "mp-1222588": {
+    "formula": "Mg8Ni3Pd",
+    "energy": -0.2597710583333328
+  },
+  "mp-1222608": {
+    "formula": "Li2SnPd",
+    "energy": -0.5863519804166666
+  },
+  "mp-1222617": {
+    "formula": "Li2ZnCu3",
+    "energy": -0.1268129444444448
+  },
+  "mp-1224313": {
+    "formula": "In9Cu11",
+    "energy": 0.0198240850000004
+  },
+  "mp-1225169": {
+    "formula": "Ga2FeNi9",
+    "energy": -0.2189223187499998
+  },
+  "mp-1226177": {
+    "formula": "CrRu",
+    "energy": 0.1296792925000005
+  },
+  "mp-1227351": {
+    "formula": "Ca2Ga7Ag",
+    "energy": -0.3669775239166665
+  },
+  "mp-1227375": {
+    "formula": "Be4CrMo",
+    "energy": -0.248998816666667
+  },
+  "mp-1227417": {
+    "formula": "Ca2MgAg3",
+    "energy": -0.2844152449999999
+  },
+  "mp-1227571": {
+    "formula": "Ca4GaSn3",
+    "energy": -0.6189765990625
+  },
+  "mp-1227971": {
+    "formula": "BaCdSn",
+    "energy": -0.5281476116666664
+  },
+  "mp-1228005": {
+    "formula": "BaGaSn",
+    "energy": -0.5128021291666668
+  },
+  "mp-1228096": {
+    "formula": "K4Cu4Sn7",
+    "energy": -0.203103808411111
+  },
+  "mp-1228135": {
+    "formula": "Al5CuMo2",
+    "energy": -0.2757583074999994
+  },
+  "mp-1228156": {
+    "formula": "Ba2(AlAg)5",
+    "energy": -0.2795629169444448
+  },
+  "mp-1228287": {
+    "formula": "Ba7Cd31",
+    "energy": -0.2362876568421052
+  },
+  "mp-1228777": {
+    "formula": "Al4Fe5Rh",
+    "energy": -0.2386687519999995
+  },
+  "mp-1228973": {
+    "formula": "Al3ZnCr8",
+    "energy": -0.07563847
+  },
+  "mp-1229280": {
+    "formula": "Cd5Ni",
+    "energy": 0.0463579268749999
+  },
+  "mp-1245067": {
+    "formula": "Al",
+    "energy": 0.1143086865000003
+  },
+  "mp-1245184": {
+    "formula": "Zn",
+    "energy": 0.0488518926999998
+  },
+  "mp-1245266": {
+    "formula": "Zn",
+    "energy": 0.0523159747999999
+  },
+  "mp-1255847": {
+    "formula": "NaAl3",
+    "energy": 0.223424970862069
+  },
+  "mp-1261855": {
+    "formula": "Al2FeRh",
+    "energy": 2.2467093175
+  },
+  "mp-1271128": {
+    "formula": "Fe",
+    "energy": 0.0991218400000004
+  },
+  "mp-13909": {
+    "formula": "K4Sn23",
+    "energy": -0.120511815259259
+  },
+  "mp-1977495": {
+    "formula": "Sc",
+    "energy": 0.0653224049999998
+  },
+  "mp-3": {
+    "formula": "Cs",
+    "energy": 0.0963971820689655
+  },
+  "mp-571056": {
+    "formula": "CsSn",
+    "energy": -0.3076297395905172
+  },
+  "mp-573579": {
+    "formula": "Cs",
+    "energy": 0.0539760020689655
+  },
+  "mp-604325": {
+    "formula": "K",
+    "energy": 0.0735411169999999
+  },
+  "mp-973265": {
+    "formula": "K3Zr",
+    "energy": 0.9782274927499996
+  },
+  "mp-973271": {
+    "formula": "K3Y",
+    "energy": 0.5724162710833332
+  },
+  "mp-974789": {
+    "formula": "Rb3Sn",
+    "energy": 0.012934338125
+  },
+  "mp-974882": {
+    "formula": "Rb3Mo",
+    "energy": 1.2124800043749997
+  },
+  "mp-975015": {
+    "formula": "Rb3Ga",
+    "energy": 0.2154213324999998
+  },
+  "mp-975050": {
+    "formula": "Rb3Co",
+    "energy": 0.8509901931249999
+  },
+  "mp-975053": {
+    "formula": "Rb3Ba",
+    "energy": 0.1501695168749999
+  }
+}

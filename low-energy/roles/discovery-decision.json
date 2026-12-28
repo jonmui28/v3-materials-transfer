@@ -1,0 +1,1542 @@
+{
+  "trace": {
+    "historical": true,
+    "role_id": "next_step_proposer",
+    "status": "valid",
+    "id": "next_step_proposer",
+    "version": 9,
+    "provider": "codex",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "input_schema": "proposal-input.v4",
+    "output_schema": "experiment-proposal.v3",
+    "role_sha256": "cb494b976dbb3b45822df548583fe7b240f240bd18ef3e508ba6ba77480d9ec3",
+    "web_search": "disabled",
+    "input_sha256": "94ad495ca6fda36408ebf10931cbc9a87c68e09689ec3275aea5672cade535bb",
+    "exit_code": 0
+  },
+  "input": {
+    "snapshot": {
+      "schema_version": 1,
+      "source": "replay",
+      "question": "We want to find promising low-energy alloy candidates. Which structures should we calculate to maximize the number of genuinely low formation energies we discover? How should our choices adapt if the measurements contradict us? Judge whether this design achieved the stated screening goal and what the evidence shows about changing priorities and using corrections.",
+      "remaining_measurements": 0,
+      "actions": [],
+      "evidence": [
+        {
+          "id": "Q1",
+          "kind": "measurement",
+          "details": {
+            "batch": 1,
+            "outcomes": [
+              {
+                "id": "mp-1095628",
+                "formula": "YSnPd",
+                "prediction": {
+                  "rf": -0.8716088664359274,
+                  "ridge": -1.0140692838815282,
+                  "boost": -0.7187533245912656
+                },
+                "score": -0.8681438249695738,
+                "predicted_hit": true,
+                "measured": -0.9386545847222224,
+                "hit": true
+              },
+              {
+                "id": "mp-1078242",
+                "formula": "YAlPd2",
+                "prediction": {
+                  "rf": -0.853564974667009,
+                  "ridge": -1.0192062987916497,
+                  "boost": -0.723279719146486
+                },
+                "score": -0.8653503308683815,
+                "predicted_hit": true,
+                "measured": -0.9431980004166656,
+                "hit": true
+              },
+              {
+                "id": "mp-1101849",
+                "formula": "YGaPd",
+                "prediction": {
+                  "rf": -0.7509181281166294,
+                  "ridge": -0.9910657342054432,
+                  "boost": -0.7588074971428314
+                },
+                "score": -0.8335971198216346,
+                "predicted_hit": true,
+                "measured": -0.8975002505555558,
+                "hit": true
+              },
+              {
+                "id": "mp-1079112",
+                "formula": "Y2InPd2",
+                "prediction": {
+                  "rf": -0.8043718315819692,
+                  "ridge": -0.9189051562748568,
+                  "boost": -0.688662313197463
+                },
+                "score": -0.8039797670180963,
+                "predicted_hit": true,
+                "measured": -0.8665640556666666,
+                "hit": true
+              },
+              {
+                "id": "mp-1087485",
+                "formula": "YInPd",
+                "prediction": {
+                  "rf": -0.713537542139385,
+                  "ridge": -0.9589336971508011,
+                  "boost": -0.7280463274577283
+                },
+                "score": -0.8001725222493049,
+                "predicted_hit": true,
+                "measured": -0.8223868444444449,
+                "hit": true
+              },
+              {
+                "id": "mp-1066136",
+                "formula": "YPd",
+                "prediction": {
+                  "rf": -0.8862598337214165,
+                  "ridge": -0.7488025865149668,
+                  "boost": -0.6691860519654225
+                },
+                "score": -0.7680828240672687,
+                "predicted_hit": true,
+                "measured": -0.9104060608333332,
+                "hit": true
+              },
+              {
+                "id": "mp-1209130",
+                "formula": "Sc2InPd2",
+                "prediction": {
+                  "rf": -0.7912902251909726,
+                  "ridge": -0.7872540937738377,
+                  "boost": -0.659762052112759
+                },
+                "score": -0.746102123692523,
+                "predicted_hit": true,
+                "measured": -0.8193979204999998,
+                "hit": true
+              },
+              {
+                "id": "mp-1095544",
+                "formula": "ScGaPd",
+                "prediction": {
+                  "rf": -0.6493235409017293,
+                  "ridge": -0.9019950544637433,
+                  "boost": -0.6869515711965875
+                },
+                "score": -0.7460900555206867,
+                "predicted_hit": true,
+                "measured": -0.8289366133333331,
+                "hit": true
+              },
+              {
+                "id": "mp-1078827",
+                "formula": "YSnRh",
+                "prediction": {
+                  "rf": -0.8468067016737352,
+                  "ridge": -0.642847962920849,
+                  "boost": -0.7132465173883943
+                },
+                "score": -0.7343003939943261,
+                "predicted_hit": true,
+                "measured": -0.8948583850000007,
+                "hit": true
+              },
+              {
+                "id": "mp-1102458",
+                "formula": "YGaRh",
+                "prediction": {
+                  "rf": -0.805586109351268,
+                  "ridge": -0.6757338530808015,
+                  "boost": -0.7188071929174097
+                },
+                "score": -0.7333757184498264,
+                "predicted_hit": true,
+                "measured": -0.8900322105555555,
+                "hit": true
+              }
+            ],
+            "hits": 10,
+            "predicted": 10,
+            "false_positives": 0,
+            "next_rule": "mean",
+            "offset": {
+              "rf": 0.0,
+              "ridge": 0.0,
+              "boost": 0.0
+            },
+            "policy": "mean"
+          }
+        },
+        {
+          "id": "Q2",
+          "kind": "measurement",
+          "details": {
+            "batch": 2,
+            "outcomes": [
+              {
+                "id": "mp-1095684",
+                "formula": "SrInPd",
+                "prediction": {
+                  "rf": -0.7209676173752482,
+                  "ridge": -0.6676849804163516,
+                  "boost": -0.6485651779148244
+                },
+                "score": -0.74160909821203,
+                "predicted_hit": true,
+                "measured": -0.6529348180555553,
+                "hit": true
+              },
+              {
+                "id": "mp-1079075",
+                "formula": "YGa2Pd",
+                "prediction": {
+                  "rf": -0.7106214543551566,
+                  "ridge": -0.6624368871891809,
+                  "boost": -0.6377569378373368
+                },
+                "score": -0.7328082661037799,
+                "predicted_hit": true,
+                "measured": -0.808026142916666,
+                "hit": true
+              },
+              {
+                "id": "mp-1183551",
+                "formula": "CaYPd2",
+                "prediction": {
+                  "rf": -0.6468114309726564,
+                  "ridge": -0.6681774995155347,
+                  "boost": -0.6643067749701592
+                },
+                "score": -0.7223017414626721,
+                "predicted_hit": true,
+                "measured": -0.7846657741666663,
+                "hit": true
+              },
+              {
+                "id": "mp-1215354",
+                "formula": "ZrInPd2",
+                "prediction": {
+                  "rf": -0.6551232400149447,
+                  "ridge": -0.7693273682015115,
+                  "boost": -0.5295078940894795
+                },
+                "score": -0.7138560070785339,
+                "predicted_hit": true,
+                "measured": -0.6068158974999998,
+                "hit": true
+              },
+              {
+                "id": "mp-1062893",
+                "formula": "YPd2",
+                "prediction": {
+                  "rf": -0.5933672412188871,
+                  "ridge": -0.7778968026625418,
+                  "boost": -0.5722579068918823
+                },
+                "score": -0.710377156567659,
+                "predicted_hit": true,
+                "measured": -0.6021203688888891,
+                "hit": true
+              },
+              {
+                "id": "mp-1095522",
+                "formula": "YZnPd",
+                "prediction": {
+                  "rf": -0.7321709562026286,
+                  "ridge": -0.5500867746166718,
+                  "boost": -0.6604924178023724
+                },
+                "score": -0.7101198891837796,
+                "predicted_hit": true,
+                "measured": -0.754097765555556,
+                "hit": true
+              },
+              {
+                "id": "mp-1188021",
+                "formula": "ZrGaRh2",
+                "prediction": {
+                  "rf": -0.8212535253369296,
+                  "ridge": -0.4529678174471592,
+                  "boost": -0.6255150121666889
+                },
+                "score": -0.6957819579601479,
+                "predicted_hit": true,
+                "measured": -0.8319622643750009,
+                "hit": true
+              },
+              {
+                "id": "mp-1080815",
+                "formula": "ZrSnRh",
+                "prediction": {
+                  "rf": -0.761437988613518,
+                  "ridge": -0.4338447454200045,
+                  "boost": -0.6898836967046678
+                },
+                "score": -0.6909253165559521,
+                "predicted_hit": true,
+                "measured": -0.7578167138888889,
+                "hit": true
+              },
+              {
+                "id": "mp-1078231",
+                "formula": "Sr(GaRh)2",
+                "prediction": {
+                  "rf": -0.6321396864129726,
+                  "ridge": -0.473042559094196,
+                  "boost": -0.7728297424086581
+                },
+                "score": -0.688540502281831,
+                "predicted_hit": true,
+                "measured": -0.7008528483333336,
+                "hit": true
+              },
+              {
+                "id": "mp-1217040",
+                "formula": "TiAlPd2",
+                "prediction": {
+                  "rf": -0.6496782463069268,
+                  "ridge": -0.7645489727264998,
+                  "boost": -0.4557902337290726
+                },
+                "score": -0.6858756572307216,
+                "predicted_hit": true,
+                "measured": -0.7306682758333327,
+                "hit": true
+              }
+            ],
+            "hits": 10,
+            "predicted": 10,
+            "false_positives": 0,
+            "next_rule": "mean",
+            "offset": {
+              "rf": -0.07574590974529127,
+              "ridge": 0.06269977086930018,
+              "boost": -0.17456338005367472
+            },
+            "policy": "mean"
+          }
+        },
+        {
+          "id": "Q3",
+          "kind": "measurement",
+          "details": {
+            "batch": 3,
+            "outcomes": [
+              {
+                "id": "mp-1186943",
+                "formula": "Sc2GaPd",
+                "prediction": {
+                  "rf": -0.6842213171782867,
+                  "ridge": -0.6165068600043591,
+                  "boost": -0.5576433030413827
+                },
+                "score": -0.6941659129514003,
+                "predicted_hit": true,
+                "measured": -0.749673589375,
+                "hit": true
+              },
+              {
+                "id": "mp-1215302",
+                "formula": "ZrAlPd",
+                "prediction": {
+                  "rf": -0.6825968466205448,
+                  "ridge": -0.5603195150272673,
+                  "boost": -0.6115582710441728
+                },
+                "score": -0.6928669637740524,
+                "predicted_hit": true,
+                "measured": -0.6931395391666667,
+                "hit": true
+              },
+              {
+                "id": "mp-1227971",
+                "formula": "BaCdSn",
+                "prediction": {
+                  "rf": -0.4830311814723536,
+                  "ridge": -0.7470866054702037,
+                  "boost": -0.6206562819912996
+                },
+                "score": -0.6916334425213431,
+                "predicted_hit": true,
+                "measured": -0.5281476116666664,
+                "hit": true
+              },
+              {
+                "id": "mp-1078756",
+                "formula": "ZrGaRh",
+                "prediction": {
+                  "rf": -0.685165614395439,
+                  "ridge": -0.48428114115440324,
+                  "boost": -0.6808178266178535
+                },
+                "score": -0.6914636135992893,
+                "predicted_hit": true,
+                "measured": -0.8235517869444445,
+                "hit": true
+              },
+              {
+                "id": "mp-1199133",
+                "formula": "Y11Sn10",
+                "prediction": {
+                  "rf": -0.6654134718260591,
+                  "ridge": -0.6288204918998177,
+                  "boost": -0.532176458714205
+                },
+                "score": -0.6835122270234182,
+                "predicted_hit": true,
+                "measured": -0.7738321923015873,
+                "hit": true
+              },
+              {
+                "id": "mp-1078280",
+                "formula": "Ca2GaPd2",
+                "prediction": {
+                  "rf": -0.6672588741941406,
+                  "ridge": -0.520671592734149,
+                  "boost": -0.6081152129431622
+                },
+                "score": -0.6733906461672081,
+                "predicted_hit": true,
+                "measured": -0.7839132944999996,
+                "hit": true
+              },
+              {
+                "id": "mp-1203494",
+                "formula": "Y5Sn4",
+                "prediction": {
+                  "rf": -0.6673776062709913,
+                  "ridge": -0.612413782310103,
+                  "boost": -0.5161816981607517
+                },
+                "score": -0.6733664484573394,
+                "predicted_hit": true,
+                "measured": -0.7795019423148146,
+                "hit": true
+              },
+              {
+                "id": "mp-1104965",
+                "formula": "Y3Ga8Rh3",
+                "prediction": {
+                  "rf": -0.5959551687576177,
+                  "ridge": -0.48331049610041177,
+                  "boost": -0.7079923963359924
+                },
+                "score": -0.6704614399413981,
+                "predicted_hit": true,
+                "measured": -0.7108803950000008,
+                "hit": true
+              },
+              {
+                "id": "mp-1072802",
+                "formula": "CaZnSn",
+                "prediction": {
+                  "rf": -0.49443080411158924,
+                  "ridge": -0.6064358944127826,
+                  "boost": -0.6714364093487795
+                },
+                "score": -0.6654764555011079,
+                "predicted_hit": true,
+                "measured": -0.4822693283333332,
+                "hit": false
+              },
+              {
+                "id": "mp-1218342",
+                "formula": "SrCdSn",
+                "prediction": {
+                  "rf": -0.4760095201913696,
+                  "ridge": -0.650261914747579,
+                  "boost": -0.6351403085164906
+                },
+                "score": -0.6618460006952038,
+                "predicted_hit": true,
+                "measured": -0.4943460305555553,
+                "hit": false
+              }
+            ],
+            "hits": 8,
+            "predicted": 10,
+            "false_positives": 2,
+            "next_rule": "mean",
+            "offset": {
+              "rf": -0.0646189711854962,
+              "ridge": -0.008696832182682912,
+              "boost": -0.15081045526199327
+            },
+            "policy": "mean"
+          }
+        },
+        {
+          "id": "Q4",
+          "kind": "measurement",
+          "details": {
+            "batch": 4,
+            "outcomes": [
+              {
+                "id": "mp-1071737",
+                "formula": "YZnGa",
+                "prediction": {
+                  "rf": -0.48415963261501743,
+                  "ridge": -0.717112045118296,
+                  "boost": -0.5716657105489908
+                },
+                "score": -0.7020666780502474,
+                "predicted_hit": true,
+                "measured": -0.586434846388889,
+                "hit": true
+              },
+              {
+                "id": "mp-1094898",
+                "formula": "ZrSn",
+                "prediction": {
+                  "rf": -0.4697147918623244,
+                  "ridge": -0.6982348537895248,
+                  "boost": -0.6017643183511169
+                },
+                "score": -0.700992203290468,
+                "predicted_hit": true,
+                "measured": -0.336706737500001,
+                "hit": false
+              },
+              {
+                "id": "mp-1078813",
+                "formula": "YZnPd",
+                "prediction": {
+                  "rf": -0.6860798536494721,
+                  "ridge": -0.44351827790919574,
+                  "boost": -0.6107923694252626
+                },
+                "score": -0.6912177156174563,
+                "predicted_hit": true,
+                "measured": -0.7501890644444447,
+                "hit": true
+              },
+              {
+                "id": "mp-1186962",
+                "formula": "Sc2ZnPd",
+                "prediction": {
+                  "rf": -0.6965817558286829,
+                  "ridge": -0.4983404687664732,
+                  "boost": -0.5441294170201375
+                },
+                "score": -0.6907714291612438,
+                "predicted_hit": true,
+                "measured": -0.6345709899999994,
+                "hit": true
+              },
+              {
+                "id": "mp-1094260",
+                "formula": "ZrSn",
+                "prediction": {
+                  "rf": -0.4442449828466995,
+                  "ridge": -0.6928268648576273,
+                  "boost": -0.6017643183511169
+                },
+                "score": -0.6906996039746272,
+                "predicted_hit": true,
+                "measured": -0.3978208025000009,
+                "hit": false
+              },
+              {
+                "id": "mp-1227571",
+                "formula": "Ca4GaSn3",
+                "prediction": {
+                  "rf": -0.5701670586253393,
+                  "ridge": -0.6001310854682536,
+                  "boost": -0.5649101785883848
+                },
+                "score": -0.6894903228501384,
+                "predicted_hit": true,
+                "measured": -0.6189765990625,
+                "hit": true
+              },
+              {
+                "id": "mp-1094874",
+                "formula": "ZrSn",
+                "prediction": {
+                  "rf": -0.4694481124984854,
+                  "ridge": -0.667153528820815,
+                  "boost": -0.5917605939037113
+                },
+                "score": -0.6872082936971499,
+                "predicted_hit": true,
+                "measured": -0.2591873325000007,
+                "hit": false
+              },
+              {
+                "id": "mp-1207436",
+                "formula": "Zr9Pd11",
+                "prediction": {
+                  "rf": -0.6831815037614086,
+                  "ridge": -0.4500393888442591,
+                  "boost": -0.5938544845330023
+                },
+                "score": -0.6867793410023694,
+                "predicted_hit": true,
+                "measured": -0.6446056824999999,
+                "hit": true
+              },
+              {
+                "id": "mp-1071720",
+                "formula": "ScZnPd",
+                "prediction": {
+                  "rf": -0.6578279374023609,
+                  "ridge": -0.40593213621127755,
+                  "boost": -0.6339980437663595
+                },
+                "score": -0.6770069210828119,
+                "predicted_hit": true,
+                "measured": -0.7225227683333332,
+                "hit": true
+              },
+              {
+                "id": "mp-1187836",
+                "formula": "YCdRh2",
+                "prediction": {
+                  "rf": -0.6567727925260417,
+                  "ridge": -0.4971697253832097,
+                  "boost": -0.5287780777440637
+                },
+                "score": -0.6719944138405843,
+                "predicted_hit": true,
+                "measured": -0.5402425091666672,
+                "hit": true
+              }
+            ],
+            "hits": 7,
+            "predicted": 10,
+            "false_positives": 3,
+            "next_rule": "mean",
+            "offset": {
+              "rf": -0.06624899524150413,
+              "ridge": -0.12465414939526548,
+              "boost": -0.14235950123166835
+            },
+            "policy": "mean"
+          }
+        },
+        {
+          "id": "Q5",
+          "kind": "measurement",
+          "details": {
+            "batch": 5,
+            "outcomes": [
+              {
+                "id": "mp-1207711",
+                "formula": "Y2(Al3Rh)3",
+                "prediction": {
+                  "rf": -0.736922474155175,
+                  "ridge": -0.4019742051856994,
+                  "boost": -0.6302712337122929
+                },
+                "score": -0.666140752300447,
+                "predicted_hit": true,
+                "measured": -0.8370344759523799,
+                "hit": true
+              },
+              {
+                "id": "mp-1228005",
+                "formula": "BaGaSn",
+                "prediction": {
+                  "rf": -0.5039862115185578,
+                  "ridge": -0.6013295361463702,
+                  "boost": -0.5667488073239633
+                },
+                "score": -0.6337729662790217,
+                "predicted_hit": true,
+                "measured": -0.5128021291666668,
+                "hit": true
+              },
+              {
+                "id": "mp-1207775",
+                "formula": "Y2(Ga3Rh)3",
+                "prediction": {
+                  "rf": -0.5986964584834829,
+                  "ridge": -0.39805975101256763,
+                  "boost": -0.6689127303930475
+                },
+                "score": -0.6316410945790906,
+                "predicted_hit": true,
+                "measured": -0.7134489318452378,
+                "hit": true
+              },
+              {
+                "id": "mp-1194154",
+                "formula": "Sc6Al16Rh7",
+                "prediction": {
+                  "rf": -0.6433197153230928,
+                  "ridge": -0.307367143093459,
+                  "boost": -0.7084596495360801
+                },
+                "score": -0.6294669506002685,
+                "predicted_hit": true,
+                "measured": -0.8293289617241373,
+                "hit": true
+              },
+              {
+                "id": "mp-1207714",
+                "formula": "Y2(Al3Pd)3",
+                "prediction": {
+                  "rf": -0.5894232377228521,
+                  "ridge": -0.46962311847427607,
+                  "boost": -0.5976535417898884
+                },
+                "score": -0.6286514139450633,
+                "predicted_hit": true,
+                "measured": -0.6949512848809525,
+                "hit": true
+              },
+              {
+                "id": "mp-1207608",
+                "formula": "YZnRh",
+                "prediction": {
+                  "rf": -0.7395765347703993,
+                  "ridge": -0.3434007292992671,
+                  "boost": -0.5691275049017633
+                },
+                "score": -0.6271197042732012,
+                "predicted_hit": true,
+                "measured": -0.7226493688888892,
+                "hit": true
+              },
+              {
+                "id": "mp-1188059",
+                "formula": "ZrGaRu2",
+                "prediction": {
+                  "rf": -0.6273039061186362,
+                  "ridge": -0.4089655922205573,
+                  "boost": -0.6013330478957729
+                },
+                "score": -0.6222856300277132,
+                "predicted_hit": true,
+                "measured": -0.5385582093750001,
+                "hit": true
+              },
+              {
+                "id": "mp-1095491",
+                "formula": "YCoSn",
+                "prediction": {
+                  "rf": -0.6144228061548236,
+                  "ridge": -0.4408137083173096,
+                  "boost": -0.5734853223033033
+                },
+                "score": -0.6193253935412033,
+                "predicted_hit": true,
+                "measured": -0.4948058188888886,
+                "hit": false
+              },
+              {
+                "id": "mp-1216091",
+                "formula": "Y2Ga3Ni",
+                "prediction": {
+                  "rf": -0.5269621736894835,
+                  "ridge": -0.5055140017331681,
+                  "boost": -0.5955026004719157
+                },
+                "score": -0.6190777065809135,
+                "predicted_hit": true,
+                "measured": -0.6336356426388896,
+                "hit": true
+              },
+              {
+                "id": "mp-1192673",
+                "formula": "Zr6Al16Rh7",
+                "prediction": {
+                  "rf": -0.7424204135124101,
+                  "ridge": -0.2165020748903168,
+                  "boost": -0.6689229766040689
+                },
+                "score": -0.6190332696183231,
+                "predicted_hit": true,
+                "measured": -0.8283660468965518,
+                "hit": true
+              }
+            ],
+            "hits": 9,
+            "predicted": 10,
+            "false_positives": 1,
+            "next_rule": null,
+            "offset": {
+              "rf": -0.05550088226092903,
+              "ridge": -0.0797805292172945,
+              "boost": -0.09397293236995002
+            },
+            "policy": "mean"
+          }
+        },
+        {
+          "id": "TEST",
+          "kind": "comparison",
+          "details": {
+            "criterion_eV_per_atom": -0.5,
+            "rounds": [
+              {
+                "batch": 1,
+                "policy": "mean",
+                "overlap_with_current_rf": 7,
+                "hits": 10,
+                "predicted": 10,
+                "false_positives": 0,
+                "next_rule": "mean"
+              },
+              {
+                "batch": 2,
+                "policy": "mean",
+                "overlap_with_current_rf": 4,
+                "hits": 10,
+                "predicted": 10,
+                "false_positives": 0,
+                "next_rule": "mean"
+              },
+              {
+                "batch": 3,
+                "policy": "mean",
+                "overlap_with_current_rf": 0,
+                "hits": 8,
+                "predicted": 10,
+                "false_positives": 2,
+                "next_rule": "mean"
+              },
+              {
+                "batch": 4,
+                "policy": "mean",
+                "overlap_with_current_rf": 1,
+                "hits": 7,
+                "predicted": 10,
+                "false_positives": 3,
+                "next_rule": "mean"
+              },
+              {
+                "batch": 5,
+                "policy": "mean",
+                "overlap_with_current_rf": 3,
+                "hits": 9,
+                "predicted": 10,
+                "false_positives": 1,
+                "next_rule": null
+              }
+            ],
+            "trajectories": {
+              "discovery": [
+                {
+                  "budget": 10,
+                  "hits": 10,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 10,
+                  "minimum": -0.9431980004166656,
+                  "mean_energy": -0.8811934926027778
+                },
+                {
+                  "budget": 20,
+                  "hits": 20,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 20,
+                  "minimum": -0.9431980004166656,
+                  "mean_energy": -0.8020947897770833
+                },
+                {
+                  "budget": 30,
+                  "hits": 28,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 28,
+                  "minimum": -0.9431980004166656,
+                  "mean_energy": -0.7620383835233244
+                },
+                {
+                  "budget": 40,
+                  "hits": 35,
+                  "eligible_formulas": 37,
+                  "hit_formulas": 34,
+                  "minimum": -0.9431980004166656,
+                  "mean_energy": -0.7088102209523892
+                },
+                {
+                  "budget": 50,
+                  "hits": 44,
+                  "eligible_formulas": 47,
+                  "hit_formulas": 43,
+                  "minimum": -0.9431980004166656,
+                  "mean_energy": -0.7031597941670633
+                }
+              ],
+              "previous": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": 0.4917374734094827,
+                  "mean_energy": 2.0789180627080457
+                },
+                {
+                  "budget": 20,
+                  "hits": 0,
+                  "eligible_formulas": 19,
+                  "hit_formulas": 0,
+                  "minimum": 0.0,
+                  "mean_energy": 2.296136912332112
+                },
+                {
+                  "budget": 30,
+                  "hits": 0,
+                  "eligible_formulas": 29,
+                  "hit_formulas": 0,
+                  "minimum": 0.0,
+                  "mean_energy": 2.3961192974297414
+                },
+                {
+                  "budget": 40,
+                  "hits": 0,
+                  "eligible_formulas": 39,
+                  "hit_formulas": 0,
+                  "minimum": 0.0,
+                  "mean_energy": 2.497042329970474
+                },
+                {
+                  "budget": 50,
+                  "hits": 0,
+                  "eligible_formulas": 49,
+                  "hit_formulas": 0,
+                  "minimum": 0.0,
+                  "mean_energy": 2.5790911142821265
+                }
+              ],
+              "fixed_rf": [
+                {
+                  "budget": 10,
+                  "hits": 10,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 10,
+                  "minimum": -0.9530694349999996,
+                  "mean_energy": -0.8911795015402778
+                },
+                {
+                  "budget": 20,
+                  "hits": 17,
+                  "eligible_formulas": 19,
+                  "hit_formulas": 17,
+                  "minimum": -0.9530694349999996,
+                  "mean_energy": -0.47790563943382935
+                },
+                {
+                  "budget": 30,
+                  "hits": 23,
+                  "eligible_formulas": 28,
+                  "hit_formulas": 23,
+                  "minimum": -0.9530694349999996,
+                  "mean_energy": -0.23369841506499112
+                },
+                {
+                  "budget": 40,
+                  "hits": 31,
+                  "eligible_formulas": 37,
+                  "hit_formulas": 30,
+                  "minimum": -0.9530694349999996,
+                  "mean_energy": -0.23121216483400434
+                },
+                {
+                  "budget": 50,
+                  "hits": 40,
+                  "eligible_formulas": 47,
+                  "hit_formulas": 39,
+                  "minimum": -0.9530694349999996,
+                  "mean_energy": -0.28047767448125105
+                }
+              ],
+              "101": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": -0.267474396,
+                  "mean_energy": 0.1977695241788913
+                },
+                {
+                  "budget": 20,
+                  "hits": 1,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 1,
+                  "minimum": -0.6785921412499993,
+                  "mean_energy": 0.2578644268210369
+                },
+                {
+                  "budget": 30,
+                  "hits": 1,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 1,
+                  "minimum": -0.6785921412499993,
+                  "mean_energy": 0.14162327881898937
+                },
+                {
+                  "budget": 40,
+                  "hits": 1,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 1,
+                  "minimum": -0.6785921412499993,
+                  "mean_energy": 0.23605232665454373
+                },
+                {
+                  "budget": 50,
+                  "hits": 1,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 1,
+                  "minimum": -0.6785921412499993,
+                  "mean_energy": 0.27643497481570456
+                }
+              ],
+              "102": [
+                {
+                  "budget": 10,
+                  "hits": 2,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 2,
+                  "minimum": -0.6965426849999998,
+                  "mean_energy": 0.023987388193930256
+                },
+                {
+                  "budget": 20,
+                  "hits": 2,
+                  "eligible_formulas": 19,
+                  "hit_formulas": 2,
+                  "minimum": -0.6965426849999998,
+                  "mean_energy": 0.2935205044884582
+                },
+                {
+                  "budget": 30,
+                  "hits": 3,
+                  "eligible_formulas": 29,
+                  "hit_formulas": 3,
+                  "minimum": -0.8223868444444449,
+                  "mean_energy": 0.2843220363222224
+                },
+                {
+                  "budget": 40,
+                  "hits": 4,
+                  "eligible_formulas": 39,
+                  "hit_formulas": 4,
+                  "minimum": -0.8223868444444449,
+                  "mean_energy": 0.18382005953607838
+                },
+                {
+                  "budget": 50,
+                  "hits": 5,
+                  "eligible_formulas": 49,
+                  "hit_formulas": 5,
+                  "minimum": -0.8223868444444449,
+                  "mean_energy": 0.20612874208301865
+                }
+              ],
+              "103": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": -0.4780332068749997,
+                  "mean_energy": 0.40004702080058663
+                },
+                {
+                  "budget": 20,
+                  "hits": 0,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 0,
+                  "minimum": -0.4780332068749997,
+                  "mean_energy": 0.16531974078261133
+                },
+                {
+                  "budget": 30,
+                  "hits": 2,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 2,
+                  "minimum": -0.8900322105555555,
+                  "mean_energy": 0.3853119628431808
+                },
+                {
+                  "budget": 40,
+                  "hits": 2,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 2,
+                  "minimum": -0.8900322105555555,
+                  "mean_energy": 0.3001505997936206
+                },
+                {
+                  "budget": 50,
+                  "hits": 2,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 2,
+                  "minimum": -0.8900322105555555,
+                  "mean_energy": 0.38711263555764547
+                }
+              ],
+              "104": [
+                {
+                  "budget": 10,
+                  "hits": 2,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 2,
+                  "minimum": -0.5337715675000005,
+                  "mean_energy": -0.013693080756250163
+                },
+                {
+                  "budget": 20,
+                  "hits": 2,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 2,
+                  "minimum": -0.5337715675000005,
+                  "mean_energy": 0.08648079557875944
+                },
+                {
+                  "budget": 30,
+                  "hits": 3,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 3,
+                  "minimum": -0.5402425091666672,
+                  "mean_energy": 0.06310058761019366
+                },
+                {
+                  "budget": 40,
+                  "hits": 6,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 6,
+                  "minimum": -0.8289366133333331,
+                  "mean_energy": 0.0364907671174792
+                },
+                {
+                  "budget": 50,
+                  "hits": 6,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 6,
+                  "minimum": -0.8289366133333331,
+                  "mean_energy": 0.10995927041905038
+                }
+              ],
+              "105": [
+                {
+                  "budget": 10,
+                  "hits": 2,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 2,
+                  "minimum": -0.7115145200000006,
+                  "mean_energy": 0.01909168181666677
+                },
+                {
+                  "budget": 20,
+                  "hits": 3,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 3,
+                  "minimum": -0.7319099475862066,
+                  "mean_energy": 0.22338873548236354
+                },
+                {
+                  "budget": 30,
+                  "hits": 3,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 3,
+                  "minimum": -0.7319099475862066,
+                  "mean_energy": 0.34695411689504313
+                },
+                {
+                  "budget": 40,
+                  "hits": 3,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 3,
+                  "minimum": -0.7319099475862066,
+                  "mean_energy": 0.3912181291599976
+                },
+                {
+                  "budget": 50,
+                  "hits": 3,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 3,
+                  "minimum": -0.7319099475862066,
+                  "mean_energy": 0.29906891714455053
+                }
+              ],
+              "106": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": -0.1703334132608696,
+                  "mean_energy": 0.09255365630455231
+                },
+                {
+                  "budget": 20,
+                  "hits": 0,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 0,
+                  "minimum": -0.2757583074999994,
+                  "mean_energy": 0.3002397265897762
+                },
+                {
+                  "budget": 30,
+                  "hits": 0,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 0,
+                  "minimum": -0.2757583074999994,
+                  "mean_energy": 0.27462061633244417
+                },
+                {
+                  "budget": 40,
+                  "hits": 1,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 1,
+                  "minimum": -0.5750275204166666,
+                  "mean_energy": 0.19045196323430136
+                },
+                {
+                  "budget": 50,
+                  "hits": 2,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 2,
+                  "minimum": -0.7304981799999998,
+                  "mean_energy": 0.25826326663473276
+                }
+              ],
+              "107": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": -0.4887212479166667,
+                  "mean_energy": 0.36960996812092695
+                },
+                {
+                  "budget": 20,
+                  "hits": 0,
+                  "eligible_formulas": 19,
+                  "hit_formulas": 0,
+                  "minimum": -0.4887212479166667,
+                  "mean_energy": 0.5340927584882292
+                },
+                {
+                  "budget": 30,
+                  "hits": 0,
+                  "eligible_formulas": 29,
+                  "hit_formulas": 0,
+                  "minimum": -0.4887212479166667,
+                  "mean_energy": 0.44835136003030734
+                },
+                {
+                  "budget": 40,
+                  "hits": 0,
+                  "eligible_formulas": 39,
+                  "hit_formulas": 0,
+                  "minimum": -0.4887212479166667,
+                  "mean_energy": 0.429814871655543
+                },
+                {
+                  "budget": 50,
+                  "hits": 0,
+                  "eligible_formulas": 48,
+                  "hit_formulas": 0,
+                  "minimum": -0.4887212479166667,
+                  "mean_energy": 0.3784655583243925
+                }
+              ],
+              "108": [
+                {
+                  "budget": 10,
+                  "hits": 1,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 1,
+                  "minimum": -0.8293289617241373,
+                  "mean_energy": -0.06765444031373316
+                },
+                {
+                  "budget": 20,
+                  "hits": 1,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 1,
+                  "minimum": -0.8293289617241373,
+                  "mean_energy": 0.0633999273146851
+                },
+                {
+                  "budget": 30,
+                  "hits": 2,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 2,
+                  "minimum": -0.8293289617241373,
+                  "mean_energy": 0.10107485838078367
+                },
+                {
+                  "budget": 40,
+                  "hits": 2,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 2,
+                  "minimum": -0.8293289617241373,
+                  "mean_energy": 0.19600188007794286
+                },
+                {
+                  "budget": 50,
+                  "hits": 2,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 2,
+                  "minimum": -0.8293289617241373,
+                  "mean_energy": 0.156043343781415
+                }
+              ],
+              "109": [
+                {
+                  "budget": 10,
+                  "hits": 0,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 0,
+                  "minimum": -0.3986962297435901,
+                  "mean_energy": 0.034036877521206994
+                },
+                {
+                  "budget": 20,
+                  "hits": 2,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 2,
+                  "minimum": -0.6436186891666663,
+                  "mean_energy": 0.21150287244422278
+                },
+                {
+                  "budget": 30,
+                  "hits": 2,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 2,
+                  "minimum": -0.6436186891666663,
+                  "mean_energy": 0.22647728341526016
+                },
+                {
+                  "budget": 40,
+                  "hits": 3,
+                  "eligible_formulas": 39,
+                  "hit_formulas": 3,
+                  "minimum": -0.6533019769827586,
+                  "mean_energy": 0.13410940495534276
+                },
+                {
+                  "budget": 50,
+                  "hits": 4,
+                  "eligible_formulas": 49,
+                  "hit_formulas": 4,
+                  "minimum": -0.6533019769827586,
+                  "mean_energy": 0.12868791976009317
+                }
+              ],
+              "110": [
+                {
+                  "budget": 10,
+                  "hits": 1,
+                  "eligible_formulas": 10,
+                  "hit_formulas": 1,
+                  "minimum": -0.6021203688888891,
+                  "mean_energy": 0.47621322627054224
+                },
+                {
+                  "budget": 20,
+                  "hits": 1,
+                  "eligible_formulas": 20,
+                  "hit_formulas": 1,
+                  "minimum": -0.6021203688888891,
+                  "mean_energy": 0.6225438525762861
+                },
+                {
+                  "budget": 30,
+                  "hits": 2,
+                  "eligible_formulas": 30,
+                  "hit_formulas": 2,
+                  "minimum": -0.6021203688888891,
+                  "mean_energy": 0.48029246222772515
+                },
+                {
+                  "budget": 40,
+                  "hits": 2,
+                  "eligible_formulas": 40,
+                  "hit_formulas": 2,
+                  "minimum": -0.6021203688888891,
+                  "mean_energy": 0.33185884886961764
+                },
+                {
+                  "budget": 50,
+                  "hits": 2,
+                  "eligible_formulas": 50,
+                  "hit_formulas": 2,
+                  "minimum": -0.6021203688888891,
+                  "mean_energy": 0.2977366248753189
+                }
+              ]
+            },
+            "best_id": "mp-1078242",
+            "best_pick": {
+              "formula": "YAlPd2",
+              "energy": -0.9431980004166656
+            },
+            "control_hits": [
+              1,
+              5,
+              2,
+              6,
+              3,
+              2,
+              0,
+              2,
+              4,
+              2
+            ],
+            "uniform_mean": 2.7,
+            "uniform_sd": 1.8287822299126937,
+            "uniform_curve": [
+              0.8,
+              1.2,
+              1.8,
+              2.4,
+              2.7
+            ],
+            "hit_gain": 41.3,
+            "more_than_uniform_runs": 10,
+            "vs_old": 44,
+            "vs_fixed": 4,
+            "common_with_previous": 0,
+            "common_with_fixed": 30,
+            "frozen_mean_overlap": 46
+          }
+        },
+        {
+          "id": "AUDIT",
+          "kind": "diagnostic",
+          "details": {
+            "sampling": "Verified pool membership on all arms, IDs and budgets on each, no grader IDs, same archived DFT eV/atom labels and observed formula match. Random 101 through 110 match numpy.default_rng(seed).choice(4431,50,replace=False) without replacement. Same eligible pool with independent seed streams. They can share IDs and all use one fixed outcome archive. Descriptive SD. Earlier policy and fixed RF orders verified. Normalized stoichiometry by elemental fractions.",
+            "execution": "Selections recomputed from saved scores. Starting rf, ridge, boost shared. 90 archived descriptors. Only prior and acquired data feed refits. Chooser uses no unreleased results. Archive known to curator, not to the design roles. One deterministic acquisition path. Synthetic credits for archived results only. No live DFT or stability modeling.",
+            "adaptation": "For the initial mean overlap, compare set of 50 queries with first 50 by unrevised original arithmetic mean. This diagnostic is added after design. A scalar offset cannot affect the mean ranking. The fixed-forest comparison changes both estimator combination and refitting. Keep attribution narrow."
+          }
+        }
+      ],
+      "context": {
+        "scientific_goal": {
+          "target": "Find as many promising low-energy crystalline alloy candidates as possible in 50 archived DFT queries. Candidate means distinct eligible Materials Project structure ID. Favor lower DFT formation energy per atom relative to elemental references. Endpoint is actual measured hits among the chosen structures. No new hull or synthesizability claims.",
+          "unit": "eV/atom",
+          "criterion": "Count queried structures at or below -0.500 eV/atom, including equality. Negative formation energies of at least this magnitude are a screening preference chosen for this exercise. Primary comparison is total hits at 50 versus the mean of ten pre-existing uniform 50-query runs. Secondary comparisons include earlier policy, fixed initial RF ranking, discovery trajectory and distinct formulas. Lower prediction error is not the objective.",
+          "decision": {
+            "rationale": "Select for a substantial negative energy relative to the pure elements. This operational screening cutoff was chosen by the coordinator before agents saw any pool labels. It cannot establish stability versus all decomposition products.",
+            "tolerance": 0.0,
+            "kind": "threshold",
+            "boundary": -0.5,
+            "tie": "below"
+          }
+        },
+        "approved": {
+          "methods": [
+            "DFT archive replay"
+          ],
+          "controls": [
+            "Before selection, verify that the 4,431 eligible Materials Project structure IDs are distinct, exclude the grading set, and confirm that the initial predictions use only the 69,239 earlier structures. Check that archived labels are formation energies relative to elemental references in eV/atom and that each release matches the ten requested IDs. Keep unreleased labels and comparator outcomes hidden from the acquisition rule.",
+            "In round 1, score each eligible ID by the arithmetic mean of its random forest, ridge and histogram gradient boosting predictions. In every round, sort by ascending score, break ties by ascending ID and take the first ten unrevealed IDs. Before release, save the three raw predictions, corrections, acquisition score and selected order for each ID. The initial per-ID predictions are needed to name the first ten IDs.",
+            "After each release, refit the same 32-tree random forest, ridge and histogram gradient boosting models on the original data plus all released labels. For each model, calculate each released ID’s measured energy minus its saved raw prediction from the round of selection. Add the median of all such residuals for that model to its current refitted predictions. Use zero corrections in round 1. The mean correction shifts every mean score equally, so it affects predicted hit status while refitting can change the ranking.",
+            "For each batch, count IDs whose saved acquisition score was ≤ −0.500 eV/atom and whose measured energy was > −0.500 eV/atom. If the count exceeds five, use the maximum of the three corrected predictions for each ID as the next round’s score, lowest first. If the count is five or fewer, use the corrected mean. This proposed trigger tests whether requiring agreement after frequent false positives improves subsequent yield. Record each switch and the next batch’s hits and false positives. These observations alone cannot isolate the effect of switching.",
+            "Count each distinct queried structure ID once, including IDs that share a formula. Apply the cutoff to archived values at their supplied precision with zero tolerance. Check for missing labels, inconsistent units or references, duplicate IDs and ambiguous boundary values. A complete verified set establishes the exact observed count for those 50 structures. The cutoff alone cannot establish stability against all decomposition products or synthesizability.",
+            "For the primary comparison, verify that each of the ten pre-existing runs sampled 50 distinct IDs uniformly without replacement from the same pool under the same energy definition. Check run independence and document any dependence. Show all ten hit counts, their arithmetic mean, their sample standard deviation with divisor 9, and the adaptive count minus their mean in hits. A positive difference supports the stated hypothesis for these recorded runs, zero is a tie and a negative difference favors the recorded uniform mean. If sampling provenance is incomplete, label the result as a comparison with the recorded runs and identify the unverified assumptions. The standard deviation describes observed run-to-run variation. One adaptive replay leaves performance across other pools unresolved.",
+            "Compare final hits separately with the earlier policy and the first 50 IDs in the frozen initial RF ranking. Verify the same pool, cutoff, distinct-ID budget and archived outcomes for each. Reconstruct the frozen ranking from initial RF predictions with ascending ID ties and verify its outcomes using existing records only. At 10, 20, 30, 40 and 50 queries, report cumulative hits, distinct formulas queried and distinct formulas with hits for every available ordered run. Use a common reduced stoichiometric formula from archive metadata, ignoring element order and grouping polymorphs. Verify consistent formula identifiers across runs. Mark unsupported checkpoints or formula counts unresolved.",
+            "Use residuals and false-positive rates only to describe adaptively selected batches. Their transfer to future selections remains an assumption. L1 motivates sequential utility-based selection and L2 describes structure-based prediction from DFT records. Only curator digests were supplied. Neither establishes the benefit of this correction, reversal rule or any measurement savings. Leave execution setup and approval to the factory and researcher."
+          ],
+          "primary_metric": "Total distinct eligible structure IDs among the 50 queried with archived DFT formation energy relative to elemental references ≤ −0.500 eV/atom, including equality at zero tolerance. Maximize this measured hit count. The primary comparison is the count minus the mean hit count of the ten pre-existing uniform 50-query runs, in hits.",
+          "measurement_budget": 50,
+          "stopping_rule": "Stop after five rounds of ten distinct previously unrevealed IDs, regardless of yield. All three models share the same 50 releases. Use existing comparator records only. If eligibility, label identity, energy comparability or selection integrity fails, pause for reconciliation before the next round. If unresolved, flag the affected estimate or policy attribution as invalid. For 50 verified eligible selections with h confirmed hits and u unresolved labels, report the observed bound of h to h + u hits out of 50. For an incomplete replay, report verified hits and the actual number queried. Missing comparator records, formula metadata or evidence for broader generalization leave those claims unresolved while preserving any valid measured count. Do not extend the budget."
+        },
+        "budget": "Five batches complete. Assess the actual observed hit counts, release checkpoint changes, recalibration and false-positive trigger, separate reference tactics, shortlist and limitations. Compact answer, up to five findings citing supplied IDs. Quantify the most informative failure or ambiguity. No code execution or extra measurements requested. No causal generalizations from a single run."
+      }
+    },
+    "analysis": {
+      "evidence_sufficiency": "adequate",
+      "findings": [
+        {
+          "claim": "The replay met the declared screening criterion. Exactly 44 of 50 distinct eligible structure IDs (88%) had archived DFT formation energy relative to elemental references ≤ −0.500 eV/atom, counting equality at zero tolerance. All 50 labels were available. The five lowest-energy selections were YAlPd2 (mp-1078242, −0.943198), YSnPd (mp-1095628, −0.938655), YPd (mp-1066136, −0.910406), YGaPd (mp-1101849, −0.897500) and YSnRh (mp-1078827, −0.894858), all in eV/atom and all from the first batch.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "TEST",
+            "AUDIT"
+          ]
+        },
+        {
+          "claim": "The replay exceeded all ten uniform runs and beat their mean by 41.3 hits at 50 queries. Seeds 101–110 produced 1, 5, 2, 6, 3, 2, 0, 2, 4 and 2 hits, averaging 2.7 with a sample SD of 1.83 hits (divisor 9). The audit verified independent seed streams, sampling without replacement, the same 4,431-ID pool, budget, cutoff and archive labels. At 10/20/30/40/50 queries, mean cumulative hits were 0.8/1.2/1.8/2.4/2.7. Individual trajectories in seed order were 0/1/1/1/1, 2/2/3/4/5, 0/0/2/2/2, 2/2/3/6/6, 2/3/3/3/3, 0/0/0/1/2, 0/0/0/0/0, 1/1/2/2/2, 0/2/2/3/4 and 1/1/2/2/2. Each hit had a distinct formula within its run. Distinct formulas queried equaled the checkpoint budget except for seeds 102 (10/19/29/39/49), 107 (10/19/29/39/48) and 109 (10/20/30/39/49).",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "TEST",
+            "AUDIT"
+          ]
+        },
+        {
+          "claim": "At the same five checkpoints, the adaptive replay found 10/20/28/35/44 hits, queried 10/20/30/37/47 distinct formulas and found hits in 10/20/28/34/43 formulas. The frozen initial random forest (RF) found 10/17/23/31/40 hits, queried 10/19/28/37/47 formulas and found hits in 10/17/23/30/39 formulas. The earlier policy queried 10/19/29/39/49 formulas and found zero hits throughout. The audit verified both reference orders and a common formula definition. At 50 queries the replay gained 4 hits over frozen RF with 30 shared IDs, and 44 over the earlier policy with zero shared IDs.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "TEST",
+            "AUDIT"
+          ]
+        },
+        {
+          "claim": "The hindsight maximum was 50 hits, six above the replay’s 44. At most 30 of frozen RF’s 40 hits could lie among the 30 shared IDs. Frozen RF therefore contributed at least 10 hits outside the replay, establishing at least 54 distinct eligible hits across the two selections. With archived labels visible, a selection of 50 hits existed.",
+          "claim_type": "interpretation",
+          "evidence_ids": [
+            "TEST",
+            "AUDIT"
+          ]
+        },
+        {
+          "claim": "All five batches used the mean of the RF, ridge and boosting predictions. After each release, refitting used prior data and released labels. Each model’s correction was its median measured-minus-saved-raw residual. The resulting shifts to the mean score were 0.0000/−0.0625/−0.0747/−0.1111/−0.0764 eV/atom. Each shift was constant across IDs within its round, preserving their rank. All 50 selected raw means already met the cutoff. Overlap with the current RF top ten was 7/4/0/1/3 IDs. Measured batch hits were 10/10/8/7/9 and false positives were 0/0/2/3/1 out of ten, always below the trigger of more than five. All three fourth-batch misses were distinct ZrSn structures. The largest miss, mp-1094874, measured −0.2592 eV/atom against a score of −0.6872 eV/atom, a difference of +0.4280 eV/atom.",
+          "claim_type": "observation",
+          "evidence_ids": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "TEST",
+            "AUDIT"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "The post hoc frozen initial three-model mean shared 46 of the replay’s 50 IDs. Refitting changed four selections, bounding the replay’s gain relative to that mean at −4 to +4 hits. Its exact gain requires identifying the four IDs unique to each set and comparing their archived hit counts. [TEST, AUDIT]",
+        "No batch triggered the planned switch to the maximum corrected prediction. Its effect on subsequent yield is unmeasured. The residuals describe only the adaptively selected batches. [Q1, Q2, Q3, Q4, Q5]",
+        "The hindsight maximum does not identify which policy would maximize yield while unreleased labels are hidden. The 44 hits are exact for one deterministic replay, and the uniform SD describes ten draws from one archive. Performance on other pools, stability against decomposition and synthesizability remain unresolved. [TEST, AUDIT]"
+      ],
+      "competing_explanations": [
+        "Combining the three starting predictors could explain the four-hit advantage over frozen RF even if refitting contributed zero net hits. [TEST, AUDIT]",
+        "Refitting on released labels could have increased or decreased yield through the four replacements relative to the frozen initial mean. The frozen RF comparison changes both model combination and refitting. [TEST, AUDIT]"
+      ]
+    },
+    "analysis_review": {
+      "verdict": "accept",
+      "issues": [],
+      "requested_changes": [],
+      "unresolved_questions": [
+        "How much did refitting change the final yield? The replay gained four hits over frozen RF, but that comparison also changed the model combination. The frozen three-model mean shared 46 of 50 IDs with the replay, bounding the gain from refitting at −4 to +4 hits. Comparing archived hit counts for the four IDs unique to each selection would settle the difference. [TEST, AUDIT]",
+        "Would switching to the maximum corrected prediction improve yield after more than five false positives in a batch? The observed counts were 0, 0, 2, 3 and 1, so the trigger never fired. Assessing its effect would require comparable outcomes under both scoring rules after a qualifying batch. [Q1, Q2, Q3, Q4, Q5]",
+        "How well would the observed advantage transfer to another pool? The replay found 44 hits in 50 queries, exceeding the ten uniform runs’ mean of 2.7 by 41.3 hits. Their sample SD of 1.83 hits describes variation within this archive. Transfer would require comparable results from other eligible pools. [TEST, AUDIT]"
+      ]
+    },
+    "revision": null,
+    "open_proposals": false
+  },
+  "answer": {
+    "decision": {
+      "rationale": "Stop after the five planned batches. All 50 queries are spent.\n\n1. The replay found 44 hits among 50 distinct eligible structures (88%). Each hit had archived DFT formation energy ≤ −0.500 eV/atom relative to elemental references, counting equality at zero tolerance. The ten matched uniform runs averaged 2.7 hits (sample SD 1.83). The replay exceeded every run, and its +41.3-hit margin met the prespecified positive-difference criterion. A hindsight selection could reach 50 hits. [Q1, Q2, Q3, Q4, Q5, TEST, AUDIT]\n\n2. The five lowest-energy replay selections all came from the first ten queries. In ascending energy order they were YAlPd2 (mp-1078242, −0.943198), YSnPd (mp-1095628, −0.938655), YPd (mp-1066136, −0.910406), YGaPd (mp-1101849, −0.897500) and YSnRh (mp-1078827, −0.894858), all in eV/atom. [Q1, TEST]\n\n3. At 10, 20, 30, 40 and 50 queries, cumulative hits were 10/20/28/35/44 for the replay, 10/17/23/31/40 for the frozen initial random forest (RF), and zero throughout for the earlier policy. Uniform-run means were 0.8/1.2/1.8/2.4/2.7. At 50 queries, hits covered 43 of 47 queried formulas for the replay, 39 of 47 for frozen RF and 0 of 49 for the earlier policy. [TEST, AUDIT]\n\n4. Each round used the mean of the RF, ridge and boosting predictions. Median residual corrections shifted that mean by 0.0000/−0.0625/−0.0747/−0.1111/−0.0764 eV/atom across rounds. Each shift preserved the within-round ranking, and all 50 selected raw means already met the cutoff. Batch false positives were 0/0/2/3/1, so the planned switch to the maximum corrected prediction after more than five false positives was never tested. All three fourth-batch misses were ZrSn structures. The largest miss, mp-1094874, measured −0.2592 against a score of −0.6872 eV/atom, a +0.4280 eV/atom error. [Q1, Q2, Q3, Q4, Q5, TEST, AUDIT]\n\n5. The four-hit advantage over frozen RF combines two changes: averaging three predictors and refitting after releases. Holding the model combination fixed, the frozen initial mean shared 46 of 50 selections with the replay. Refitting therefore changed four selections, with a net yield difference bounded at −4 to +4 hits. The exact difference requires the archived hit counts for the four IDs unique to each selection. The observed advantage applies to this archive. Transfer to other pools, stability against decomposition and synthesizability remain open. [TEST, AUDIT]",
+      "evidence_ids": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "TEST",
+        "AUDIT"
+      ],
+      "action": "stop"
+    }
+  }
+}

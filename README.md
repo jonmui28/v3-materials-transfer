@@ -1,5 +1,7 @@
 # Which 50 alloys should we calculate next?
 
+**Discovery objective.** Given a 50-structure budget, v3 selected 44 structures with formation energy at or below −0.500 eV/atom. Its earlier error-reduction policy selected zero. [Read the low-energy screening study and shortlist](low-energy/README.md).
+
 **Follow-up with the first 20 labels held fixed.** The final 30 tree-spread selections lowered MAE by an additional 12.3% versus ten uniform continuations. Most of the original lead preceded this switch. [Continuation results, limitations and per-material forecasts](continuations/README.md)
 
 **The v3 policy beat all ten equal-budget random controls on the held-out set.** Mean absolute error in formation energy fell from 0.36583 to 0.14021 eV/atom. The average random control ended at 0.25498 eV/atom. With 20 acquired labels, v3 already had lower error than the best of the ten controls at 50.

@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 from statistics import mean,stdev
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
 from model import fractions
 
 def read(path):

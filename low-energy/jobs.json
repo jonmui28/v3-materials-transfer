@@ -1,0 +1,31 @@
+[
+  {
+    "round": 1,
+    "model_job": "transfer-wave-1",
+    "sha256": "910f8c96fea57417855d6402ca2de8e72eceed795f18d41e03e027c192a786c8"
+  },
+  {
+    "round": 2,
+    "model_job": "discovery-low-2",
+    "sha256": "63e6fb9aa09f18749082c486e30409481705449bcd42505f228e2785d47b02d0",
+    "job": "196737"
+  },
+  {
+    "round": 3,
+    "model_job": "discovery-low-3",
+    "sha256": "ae68e44bbb27b49b3cecbb61e397a1e51685bdedd63170e3b145292e3c159e0d",
+    "job": "196738"
+  },
+  {
+    "round": 4,
+    "model_job": "discovery-low-4",
+    "sha256": "e1f5847ed41829d127116bb72e60d8deb218332ceac344b3c7811912ce813e6f",
+    "job": "196739"
+  },
+  {
+    "round": 5,
+    "model_job": "discovery-low-5",
+    "sha256": "e575e25ca3bd08d6790607f15449a0a8bed9a77de4c0830f4135d030cb9b9bb7",
+    "job": "196740"
+  }
+]
