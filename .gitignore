@@ -5,3 +5,5 @@
 __pycache__/
 .venv/
 *.env
+!scores/grading.csv
+!continuations/predictions.csv
